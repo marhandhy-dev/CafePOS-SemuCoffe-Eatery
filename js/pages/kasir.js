@@ -844,7 +844,7 @@ function tampilErrorTutup(msg) {
 function renderMember() {
   $("#member-chip-text").textContent = S.member
     ? `${S.member.nama} - ${S.member.poin} poin`
-    : "+ Tambah Member";
+    : "Tambah Member";
   $("#member-chip-icon").textContent = S.member ? "person" : "person_add";
 }
 function pasangUmum() {

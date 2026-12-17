@@ -31,6 +31,8 @@ import {
   avatarInisial,
 } from "../lib/ui.js";
 
+import { animasi, denyut, goyang, kedip, getar } from "../lib/ui.js";
+
 const S = {
   profil: null,
   set: {},
@@ -305,7 +307,12 @@ function renderKeranjang() {
     (S.set.harga_termasuk_pajak ? " (termasuk)" : "");
   $("#summary-tax").textContent = rupiah(tot.pajak);
   $("#summary-rounding").textContent = rupiah(tot.pembulatan);
-  $("#summary-total").textContent = rupiah(tot.total);
+  const elTotal = $("#summary-total"),
+    totalBaru = rupiah(tot.total);
+  if (elTotal.textContent !== totalBaru) {
+    elTotal.textContent = totalBaru;
+    denyut(elTotal);
+  }
   $("#pay-button-label").textContent = `Bayar ${rupiah(tot.total)}`;
   const pb = $("#pay-button");
   pb.disabled = kosong;
@@ -620,7 +627,9 @@ async function selesaikanBayar() {
     tampilErrorBayar("Uang diterima kurang dari total tagihan");
     return;
   }
+  const labelAsli = btn.innerHTML;
   btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>&nbsp; Memproses…';
   try {
     const items = S.keranjang.map((l, i) => ({
       menu_item_id: l.menu.id,
@@ -657,6 +666,7 @@ async function selesaikanBayar() {
     tampilErrorBayar(pesanError(x));
   } finally {
     btn.disabled = false;
+    btn.innerHTML = labelAsli;
   }
 }
 function tampilErrorBayar(msg) {
@@ -673,8 +683,13 @@ function tampilErrorBayar(msg) {
   }
   e.textContent = msg;
   e.hidden = false;
+  goyang($("#payment-overlay > *"));
+  getar([30, 40, 30]);
 }
 function pasangBayar() {
+  $$("#payment-overlay .num-key, #payment-overlay .quick-chip").forEach((b) =>
+    b.classList.add("tekan"),
+  );
   $("#pay-button").addEventListener("click", bukaBayar);
   $("#pay-close").addEventListener("click", tutupBayar);
   $("#pay-cancel").addEventListener("click", tutupBayar);

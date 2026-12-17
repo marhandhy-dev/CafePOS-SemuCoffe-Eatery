@@ -111,3 +111,46 @@ export function avatarInisial(img, nama) {
   img.src = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   img.alt = nama || "";
 }
+
+/** Jalankan animasi kelas sekali pada elemen (bisa diulang). */
+export function animasi(el, kelas) {
+  if (!el) return;
+  el.classList.remove(kelas);
+  void el.offsetWidth; // paksa reflow supaya animasi bisa diulang
+  el.classList.add(kelas);
+  el.addEventListener("animationend", () => el.classList.remove(kelas), {
+    once: true,
+  });
+}
+
+export const denyut = (el) =>
+  el &&
+  el.animate(
+    [
+      { transform: "scale(1)" },
+      { transform: "scale(1.06)" },
+      { transform: "scale(1)" },
+    ],
+    { duration: 280, easing: "ease-out" },
+  );
+export const goyang = (el) =>
+  el &&
+  el.animate(
+    [
+      { transform: "translateX(0)" },
+      { transform: "translateX(-6px)" },
+      { transform: "translateX(6px)" },
+      { transform: "translateX(-6px)" },
+      { transform: "translateX(6px)" },
+      { transform: "translateX(0)" },
+    ],
+    { duration: 320, easing: "ease-in-out" },
+  );
+export const kedip = (el) => animasi(el, "anim-kedip");
+
+/** Getar singkat di perangkat yang mendukung (diabaikan di desktop). */
+export const getar = (pola = 15) => {
+  try {
+    navigator.vibrate && navigator.vibrate(pola);
+  } catch {}
+};

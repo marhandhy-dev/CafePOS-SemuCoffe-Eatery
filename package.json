@@ -9,6 +9,12 @@
     "test": "node --test tests/logic.test.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/material-symbols-outlined": "^5.3.13",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/material-symbols-outlined": "^5.3.13",
+    "@fontsource/outfit": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
     "@tailwindcss/container-queries": "^0.1.1",
     "@tailwindcss/forms": "^0.5.9",
     "tailwindcss": "^3.4.17"

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.min.js -diff
+js/vendor/*.js -diff linguist-vendored
+css/app.css -diff linguist-generated

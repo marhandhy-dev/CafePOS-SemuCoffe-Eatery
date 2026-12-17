@@ -1,0 +1,16 @@
+{
+  "name": "cafepos-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "css": "tailwindcss -c tailwind.config.cjs -i src/input.css -o css/app.css --minify",
+    "test": "node --test tests/logic.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "tailwindcss": "^3.4.17"
+  }
+}

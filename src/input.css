@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[hidden] { display: none !important; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Cetak struk: hanya kartu struk yang tercetak */
+@media print {
+  body * { visibility: hidden !important; }
+  #receipt, #receipt * { visibility: visible !important; }
+  #receipt { position: absolute; left: 0; top: 0; width: 80mm; box-shadow: none !important; }
+}

@@ -1,0 +1,38 @@
+import { sb, ambilProfil } from '../lib/api.js';
+import { tanggalWib } from '../lib/format.js';
+
+const HALAMAN_AWAL = { kasir: 'kasir.html', admin: 'kasir.html' }; // admin: ganti ke halaman dasbor bila sudah dibuat
+const $ = (s) => document.querySelector(s);
+
+const err = $('#form-error'), errText = $('#form-error-text');
+err.hidden = true;
+const tgl = $('#login-date'); if (tgl) tgl.textContent = tanggalWib();
+
+$('#toggle-password').addEventListener('click', () => {
+  const inp = $('#password-input'); const lihat = inp.type === 'password';
+  inp.type = lihat ? 'text' : 'password';
+  $('#toggle-password-icon').textContent = lihat ? 'visibility_off' : 'visibility';
+});
+
+function tampilError(msg) { errText.textContent = msg; err.hidden = false; }
+
+(async () => {
+  const sudah = await ambilProfil();
+  if (sudah) location.replace(HALAMAN_AWAL[sudah.role] || 'kasir.html');
+})();
+
+$('#login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  err.hidden = true;
+  const btn = e.submitter || $('#login-form [type=submit]');
+  btn.disabled = true;
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email: $('#email-input').value.trim(), password: $('#password-input').value });
+    if (error) { tampilError('Email atau kata sandi salah'); return; }
+    const profil = await ambilProfil();
+    if (!profil) { await sb.auth.signOut(); tampilError('Akun tidak aktif atau belum memiliki profil. Hubungi admin.'); return; }
+    location.replace(HALAMAN_AWAL[profil.role] || 'kasir.html');
+  } catch (x) {
+    tampilError('Tidak dapat terhubung ke server. Periksa koneksi internet.');
+  } finally { btn.disabled = false; }
+});

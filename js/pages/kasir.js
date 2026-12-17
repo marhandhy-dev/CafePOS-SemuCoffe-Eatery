@@ -128,6 +128,28 @@ function lencanaMenu(m) {
 const SVG_CANGKIR =
   '<svg viewBox="0 0 24 24" class="w-10 h-10 text-on-surface-muted" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>';
 
+/** Pasang foto ke <img>: lazy, shimmer saat memuat, ikon cangkir kalau gagal. */
+function pasangFoto(foto, kotak, url, nama) {
+  const selesai = () => kotak.classList.remove("foto-skeleton");
+  const cadangan = () => {
+    selesai();
+    foto.remove();
+    if (!kotak.querySelector("[data-cangkir]")) {
+      kotak.insertAdjacentHTML(
+        "afterbegin",
+        `<div data-cangkir class="absolute inset-0 flex items-center justify-center">${SVG_CANGKIR}</div>`,
+      );
+    }
+  };
+  kotak.classList.add("foto-skeleton");
+  foto.addEventListener("load", selesai, { once: true });
+  foto.addEventListener("error", cadangan, { once: true });
+  foto.loading = "lazy";
+  foto.decoding = "async";
+  foto.alt = nama;
+  foto.src = url;
+}
+
 function menuTersaring() {
   const kw = S.cari.trim().toLowerCase();
   return S.menu.filter((m) => {
@@ -184,8 +206,7 @@ function renderGrid() {
     const foto = c.querySelector("img"),
       kotak = foto.parentElement;
     if (m.foto_url) {
-      foto.src = m.foto_url;
-      foto.alt = m.nama;
+      pasangFoto(foto, kotak, m.foto_url, m.nama);
     } else {
       foto.remove();
       kotak.insertAdjacentHTML(
@@ -437,9 +458,13 @@ function bukaVarian(menu) {
     );
   const foto = $("#variant-img");
   if (menu.foto_url) {
-    foto.src = menu.foto_url;
-    foto.alt = menu.nama;
     foto.hidden = false;
+    foto.loading = "lazy";
+    foto.alt = menu.nama;
+    foto.onerror = () => {
+      foto.hidden = true;
+    };
+    foto.src = menu.foto_url;
   } else {
     foto.hidden = true;
     foto.removeAttribute("src");

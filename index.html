@@ -1,139 +1,361 @@
-<!DOCTYPE html>
-<html lang="id"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Masuk — CafePOS</title>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Masuk — CafePOS</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
-<style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
-<link href="css/app.css" rel="stylesheet"/></head>
-<body class="bg-surface-canvas text-on-surface font-body antialiased">
-<main class="min-h-[1024px] w-full p-lg lg:p-page-margin grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-lg items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
-<!-- Left 55%: Brand & Floating Menu Showcase -->
-<section aria-label="Ringkasan menu CafePOS" class="bg-surface-tile rounded-2xl p-xl lg:p-2xl flex flex-col justify-between gap-xl overflow-hidden">
-<!-- Brand Header -->
-<header class="flex flex-wrap items-baseline gap-sm">
-<h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight font-bold" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg">CafePOS</h1>
-<p class="font-editorial italic text-editorial-tagline text-on-surface-muted" data-design-text-token="editorial-tagline">kopi dan dapur</p>
-</header>
-<!-- Soft Illustration Area: 3 Floating Menu Cards -->
-<div class="relative flex-1 flex items-center justify-center py-md">
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-md lg:gap-lg w-full max-w-[600px] items-center">
-<!-- Card 1: Es Kopi Susu Aren (Iced Coffee) -->
-<article class="bg-surface rounded-xl p-md shadow-[0_14px_34px_rgba(17,17,17,0.06)] flex flex-col gap-sm lg:-translate-y-sm" data-component-id="card-product-showcase" data-component-type="card" data-component-variant="elevated">
-<div class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center">
-<img alt="Es Kopi Susu Aren" class="w-full h-full object-cover"/>
-<span aria-label="Menu promo" class="absolute top-sm right-sm w-2.5 h-2.5 rounded-full bg-status-error"></span>
-</div>
-<div class="flex flex-col gap-xs">
-<h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Kopi Susu Aren</h2>
-<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Espresso &amp; gula aren</p>
-<div class="flex items-center justify-between gap-sm pt-xs">
-<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Rp 28.000</span>
-<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-tile text-on-surface">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</span>
-</div>
-</div>
-</article>
-<!-- Card 2: Croissant Butter (elevated center) -->
-<article class="bg-surface rounded-xl p-md shadow-[0_18px_42px_rgba(17,17,17,0.08)] flex flex-col gap-sm lg:translate-y-md" data-component-id="card-product-showcase" data-component-type="card" data-component-variant="elevated">
-<div class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center">
-<img alt="Croissant Butter" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD1lRr3_qurW_g8PgkYMpYRGof6e7i1EPbM2cGY_39FtMLDl6Z8gVkDYTHNKI-OSxey4YNQD_nFhG98Gv5nX05Dg6H842CsuJGpgALj3Whr7x-maSuQMw7lhK10ooe_ZP4H6uu0NW6LJTCrRqJSUcCHk-Q73D6w7RZay8aDSaQqPcH9emxoCRz9QvfeObJJZ_0SpB76z7XftTt6ZR6CRIt4x78vjBnS8f4-cRG7f5Us02lDTVry3FiW1g"/>
-</div>
-<div class="flex flex-col gap-xs">
-<h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Croissant</h2>
-<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Panggang mentega renyah</p>
-<div class="flex items-center justify-between gap-sm pt-xs">
-<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Rp 22.000</span>
-<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-tile text-on-surface">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</span>
-</div>
-</div>
-</article>
-<!-- Card 3: Roti Bakar Cokelat (Toast) -->
-<article class="bg-surface rounded-xl p-md shadow-[0_14px_34px_rgba(17,17,17,0.06)] flex flex-col gap-sm lg:-translate-y-xs" data-component-id="card-product-showcase" data-component-type="card" data-component-variant="elevated">
-<div class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center">
-<img alt="Roti Bakar Cokelat" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAPlKsAkribxPZBGFA3wce036EIKb9911QdPkuTfKPxNDnJ8JJAit0uLQb1nVYdkv2cFT_RKzXhVEZaqPR6TQfDk7U-ej1ggctKmvtpjrp55gHOVqtZeBSycMkHWHRWyuCMdeaUbl8WhsA3CmjBNNeAlPFwy0u2jblNtByr3pv38gldsacz1QXbnFm4Q6WSiefYtX2Q9fEdEEOoKk-qF8gMGeag7SEFkoe8j5uHuuc-aYBLvi5NQmGxkWM"/>
-</div>
-<div class="flex flex-col gap-xs">
-<h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Roti Bakar</h2>
-<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Selai cokelat lumer</p>
-<div class="flex items-center justify-between gap-sm pt-xs">
-<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Rp 22.000</span>
-<span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-tile text-on-surface">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</span>
-</div>
-</div>
-</article>
-</div>
-</div>
-<!-- Bottom Subtle Date/Store Context -->
-<footer class="flex items-center justify-between gap-md text-on-surface-muted">
-<span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm" id="login-date">Senin, 14 Des 2026 - 14.30 WIB</span>
-</footer>
-</section>
-<!-- Right 45%: Centered White Login Card -->
-<section aria-label="Formulir masuk CafePOS" class="flex flex-col items-center justify-center gap-md py-lg">
-<article class="w-full max-w-[440px] bg-surface rounded-2xl p-xl lg:p-2xl shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-lg" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
-<header class="flex flex-col gap-xs">
-<h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Selamat datang kembali</h2>
-<p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Masuk untuk mulai melayani pesanan</p>
-</header>
-<form class="flex flex-col gap-md" id="login-form" novalidate="">
-<!-- Email Field -->
-<label class="flex flex-col gap-xs w-full" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text">
-<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</span>
-<input autocomplete="email" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change" fdprocessedid="uqed66" id="email-input" inputmode="email" name="email" placeholder="kasir@cafepos.id" type="email"/>
-</label>
-<!-- Password Field -->
-<div class="flex flex-col gap-xs w-full" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon">
-<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="password-input">Kata sandi</label>
-<div class="relative flex items-center">
-<input autocomplete="current-password" class="w-full min-h-[48px] pl-md pr-2xl py-sm rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change" fdprocessedid="mxvdv9" id="password-input" name="password" placeholder="Masukkan kata sandi" type="password"/>
-<button aria-label="Tampilkan kata sandi" class="absolute right-xs inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" fdprocessedid="le60y" id="toggle-password" type="button">
-<span aria-hidden="true" class="material-symbols-outlined text-[20px]" id="toggle-password-icon">visibility</span>
-</button>
-</div>
-</div>
-<!-- Primary Submit Button -->
-<button class="w-full inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" fdprocessedid="sksy8i" type="submit">
-<span data-design-text-token="label-lg">Masuk</span>
-</button>
-<!-- Error Message (Hidden by default, shown on invalid submit) -->
-<div class="flex items-center gap-xs text-status-error pt-xs" hidden="" id="form-error" role="alert">
-<span aria-hidden="true" class="material-symbols-outlined text-[18px]">error</span>
-<span class="font-body text-body-sm text-status-error" data-design-text-token="body-sm" id="form-error-text">Email atau kata sandi salah</span>
-</div>
-</form>
-<div class="flex flex-col items-center gap-xs pt-xs">
-<p class="font-body text-body-sm text-on-surface-muted text-center" data-design-text-token="body-sm">
-            Lupa kata sandi? Hubungi admin
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <link href="css/app.css" rel="stylesheet" />
+  </head>
+  <body class="bg-surface-canvas text-on-surface font-body antialiased">
+    <main
+      class="min-h-[1024px] w-full p-lg lg:p-page-margin grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-lg items-stretch"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Left 55%: Brand & Floating Menu Showcase -->
+      <section
+        aria-label="Ringkasan menu CafePOS"
+        class="bg-surface-tile rounded-2xl p-xl lg:p-2xl flex flex-col justify-between gap-xl overflow-hidden"
+      >
+        <!-- Brand Header -->
+        <header class="flex flex-wrap items-baseline gap-sm">
+          <h1
+            class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight font-bold"
+            data-component-id="typography-display"
+            data-component-type="typography"
+            data-component-variant="display"
+            data-design-text-token="display-lg"
+          >
+            CafePOS
+          </h1>
+          <p
+            class="font-editorial italic text-editorial-tagline text-on-surface-muted"
+            data-design-text-token="editorial-tagline"
+          >
+            kopi dan dapur
           </p>
-</div>
-</article>
-<!-- Role note below card -->
-<p class="font-body text-body-sm text-on-surface-muted text-center max-w-[360px] text-pretty" data-design-text-token="body-sm">
-        Peran Anda (Kasir/Admin) menentukan menu yang tampil
-      </p>
-</section>
-</main>
+        </header>
+        <!-- Soft Illustration Area: 3 Floating Menu Cards -->
+        <div class="relative flex-1 flex items-center justify-center py-md">
+          <div
+            class="grid grid-cols-1 sm:grid-cols-3 gap-md lg:gap-lg w-full max-w-[600px] items-center"
+          >
+            <!-- Card 1: Es Kopi Susu Aren (Iced Coffee) -->
+            <article
+              class="bg-surface rounded-xl p-md shadow-[0_14px_34px_rgba(17,17,17,0.06)] flex flex-col gap-sm lg:-translate-y-sm"
+              data-component-id="card-product-showcase"
+              data-component-type="card"
+              data-component-variant="elevated"
+            >
+              <div
+                class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center"
+              >
+                <div
+                  class="absolute inset-0 flex items-center justify-center"
+                  role="img"
+                  aria-label="Es Kopi Susu Aren"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-10 h-10 text-on-surface-muted"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+                    <path d="M16 9h2a2 2 0 0 1 0 4h-2" />
+                    <path d="M8 3v2M12 3v2" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h2
+                  class="font-title text-title-md text-on-surface leading-snug"
+                  data-design-text-token="title-md"
+                >
+                  Kopi Susu Aren
+                </h2>
+                <p
+                  class="font-body text-body-sm text-on-surface-muted"
+                  data-design-text-token="body-sm"
+                >
+                  Espresso &amp; gula aren
+                </p>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  </span>
+                </div>
+              </div>
+            </article>
+            <!-- Card 2: Croissant Butter (elevated center) -->
+            <article
+              class="bg-surface rounded-xl p-md shadow-[0_18px_42px_rgba(17,17,17,0.08)] flex flex-col gap-sm lg:translate-y-md"
+              data-component-id="card-product-showcase"
+              data-component-type="card"
+              data-component-variant="elevated"
+            >
+              <div
+                class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center"
+              >
+                <div
+                  class="absolute inset-0 flex items-center justify-center"
+                  role="img"
+                  aria-label="Croissant Butter"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-10 h-10 text-on-surface-muted"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+                    <path d="M16 9h2a2 2 0 0 1 0 4h-2" />
+                    <path d="M8 3v2M12 3v2" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h2
+                  class="font-title text-title-md text-on-surface leading-snug"
+                  data-design-text-token="title-md"
+                >
+                  Croissant
+                </h2>
+                <p
+                  class="font-body text-body-sm text-on-surface-muted"
+                  data-design-text-token="body-sm"
+                >
+                  Panggang mentega renyah
+                </p>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                </div>
+              </div>
+            </article>
+            <!-- Card 3: Roti Bakar Cokelat (Toast) -->
+            <article
+              class="bg-surface rounded-xl p-md shadow-[0_14px_34px_rgba(17,17,17,0.06)] flex flex-col gap-sm lg:-translate-y-xs"
+              data-component-id="card-product-showcase"
+              data-component-type="card"
+              data-component-variant="elevated"
+            >
+              <div
+                class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center"
+              >
+                <div
+                  class="absolute inset-0 flex items-center justify-center"
+                  role="img"
+                  aria-label="Roti Bakar Cokelat"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-10 h-10 text-on-surface-muted"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+                    <path d="M16 9h2a2 2 0 0 1 0 4h-2" />
+                    <path d="M8 3v2M12 3v2" />
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h2
+                  class="font-title text-title-md text-on-surface leading-snug"
+                  data-design-text-token="title-md"
+                >
+                  Roti Bakar
+                </h2>
+                <p
+                  class="font-body text-body-sm text-on-surface-muted"
+                  data-design-text-token="body-sm"
+                >
+                  Selai cokelat lumer
+                </p>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Right 45%: Centered White Login Card -->
+      <section
+        aria-label="Formulir masuk CafePOS"
+        class="flex flex-col items-center justify-center gap-md py-lg"
+      >
+        <article
+          class="w-full max-w-[440px] bg-surface rounded-2xl p-xl lg:p-2xl shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-lg"
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+        >
+          <header class="flex flex-col gap-xs">
+            <h2
+              class="font-headline text-headline-lg text-on-surface text-balance"
+              data-design-text-token="headline-lg"
+            >
+              Selamat datang kembali
+            </h2>
+            <p
+              class="font-body text-body-md text-on-surface-muted text-pretty"
+              data-design-text-token="body-md"
+            >
+              Masuk untuk mulai melayani pesanan
+            </p>
+          </header>
+          <form class="flex flex-col gap-md" id="login-form" novalidate="">
+            <!-- Email Field -->
+            <label
+              class="flex flex-col gap-xs w-full"
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+            >
+              <span
+                class="font-label text-label-md text-on-surface"
+                data-design-text-token="label-md"
+                >Email</span
+              >
+              <input
+                autocomplete="email"
+                class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
+                fdprocessedid="uqed66"
+                id="email-input"
+                inputmode="email"
+                name="email"
+                placeholder="kasir@cafepos.id"
+                type="email"
+              />
+            </label>
+            <!-- Password Field -->
+            <div
+              class="flex flex-col gap-xs w-full"
+              data-component-id="input-field-icon"
+              data-component-type="input-field"
+              data-component-variant="with-icon"
+            >
+              <label
+                class="font-label text-label-md text-on-surface"
+                data-design-text-token="label-md"
+                for="password-input"
+                >Kata sandi</label
+              >
+              <div class="relative flex items-center">
+                <input
+                  autocomplete="current-password"
+                  class="w-full min-h-[48px] pl-md pr-2xl py-sm rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
+                  fdprocessedid="mxvdv9"
+                  id="password-input"
+                  name="password"
+                  placeholder="Masukkan kata sandi"
+                  type="password"
+                />
+                <button
+                  aria-label="Tampilkan kata sandi"
+                  class="absolute right-xs inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  fdprocessedid="le60y"
+                  id="toggle-password"
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-[20px]"
+                    id="toggle-password-icon"
+                    >visibility</span
+                  >
+                </button>
+              </div>
+            </div>
+            <!-- Primary Submit Button -->
+            <button
+              class="w-full inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              fdprocessedid="sksy8i"
+              type="submit"
+            >
+              <span data-design-text-token="label-lg">Masuk</span>
+            </button>
+            <!-- Error Message (Hidden by default, shown on invalid submit) -->
+            <div
+              class="flex items-center gap-xs text-status-error pt-xs"
+              hidden=""
+              id="form-error"
+              role="alert"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[18px]"
+                >error</span
+              >
+              <span
+                class="font-body text-body-sm text-status-error"
+                data-design-text-token="body-sm"
+                id="form-error-text"
+                >Email atau kata sandi salah</span
+              >
+            </div>
+          </form>
+          <div class="flex flex-col items-center gap-xs pt-xs">
+            <p
+              class="font-body text-body-sm text-on-surface-muted text-center"
+              data-design-text-token="body-sm"
+            >
+              Lupa kata sandi? Hubungi admin
+            </p>
+          </div>
+        </article>
+        <!-- Role note below card -->
+        <p
+          class="font-body text-body-sm text-on-surface-muted text-center max-w-[360px] text-pretty"
+          data-design-text-token="body-sm"
+        >
+          Peran Anda (Kasir/Admin) menentukan menu yang tampil
+        </p>
+      </section>
+    </main>
 
-<script src="js/config.js"></script><script src="js/vendor/supabase.js"></script><script src="js/pages/login.js" type="module"></script></body></html>
+    <script src="js/config.js"></script>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/pages/login.js" type="module"></script>
+  </body>
+</html>

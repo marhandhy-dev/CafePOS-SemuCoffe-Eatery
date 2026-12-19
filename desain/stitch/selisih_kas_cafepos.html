@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selisih Kas — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-lg items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT VERTICAL NAVIGATION (Admin shell, Keuangan active) -->
+    <aside aria-label="Navigasi Admin" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-lg">
+        <div class="px-sm pt-xs flex flex-col gap-xs">
+          <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold">CafePOS</span>
+          <span data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none">kopi dan dapur</span>
+        </div>
+
+        <nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+          <a href="#dasbor" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dasbor</span>
+          </a>
+          <a href="#kasir" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-md">Kasir</span>
+          </a>
+          <a href="#produk" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md">Menu &amp; Resep</span>
+          </a>
+          <a href="#stok" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shelves</span>
+            <span data-design-text-token="label-md">Bahan &amp; Stok</span>
+          </a>
+          <a href="#promo" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>
+            <span data-design-text-token="label-md">Promo</span>
+          </a>
+          <a href="#transaksi" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Transaksi</span>
+          </a>
+          <a href="#keuangan" aria-current="page" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-md">Keuangan</span>
+          </a>
+          <a href="#laporan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Laporan</span>
+          </a>
+          <a href="#pengaturan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+        <div class="flex items-center gap-sm px-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUORz-kgNBNjG4V4cxHQgnt3T9kQQLVHV_xQZGsuyAJYARaWeWgzjhfW33HuY--iUkEEZ1FNPN80tjagYGQEWUkMbr1_laSIvJu9dU0qcGTcTfEKFjcEzRTUTosePAzZliDpGWneL9Pbir-59JqiDqdKM8jytahQ07kuZ0UkRpCnBvumtrFUx542IeYFep__h2w1q8FM_N-cnBPD1rgdYtGQ8_U4f0bMGJCNWkl97xXVaUYviU" alt="Pak Budi - Admin" class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Pak Budi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Admin</span>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex flex-col gap-md min-w-0">
+
+      <!-- Top Header -->
+      <header class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex flex-wrap items-center gap-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Selisih Kas</h1>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface-muted border border-outline-subtle shadow-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Hanya terlihat oleh Admin</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Senin, 14 Des 2026 - 14.30 WIB</p>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm min-h-[44px]">
+            <span class="material-symbols-outlined text-[18px] text-on-surface" aria-label="Wi-Fi terhubung">wifi</span>
+            <span class="text-outline-subtle" aria-hidden="true">|</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">14.30</span>
+          </div>
+          <button type="button" aria-label="Pengaturan cepat" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm hover:bg-surface-tile transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sub-navigation & Filters Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <nav aria-label="Sub-menu Keuangan" class="inline-flex items-center gap-xs bg-surface rounded-full p-xs shadow-sm">
+          <a href="../keuangan/Keuangan.html" class="inline-flex items-center min-h-[40px] px-md rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-tile font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Ringkasan &amp; Beban</span>
+          </a>
+          <a href="#selisih-kas" aria-current="page" class="inline-flex items-center min-h-[40px] px-md rounded-full bg-primary text-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Selisih Kas</span>
+          </a>
+        </nav>
+
+        <!-- Date Range Picker & Filters -->
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-full bg-surface border border-outline-subtle text-on-surface font-label text-label-md shadow-sm hover:bg-surface-container-low transition-colors duration-state-change tabular-nums">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md">08 Des – 14 Des 2026</span>
+          </button>
+
+          <label class="inline-flex items-center gap-xs min-h-[44px] pl-md pr-sm rounded-full bg-surface border border-outline-subtle shadow-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Kasir</span>
+            <select id="filter-kasir" aria-label="Filter Kasir" class="border-0 bg-transparent py-xs pr-lg pl-xs font-label text-label-md text-on-surface focus:ring-0 focus:outline-none">
+              <option value="semua">Semua</option>
+              <option value="Rina">Rina</option>
+              <option value="Dina">Dina</option>
+            </select>
+          </label>
+
+          <div role="group" aria-label="Filter Status" class="inline-flex items-center gap-xs bg-surface rounded-full p-xs border border-outline-subtle shadow-sm">
+            <button type="button" data-status-filter="semua" class="status-chip min-h-[36px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">Semua</button>
+            <button type="button" data-status-filter="Lebih" class="status-chip min-h-[36px] px-md rounded-full bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Lebih</button>
+            <button type="button" data-status-filter="Kurang" class="status-chip min-h-[36px] px-md rounded-full bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Kurang</button>
+            <button type="button" data-status-filter="Pas" class="status-chip min-h-[36px] px-md rounded-full bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Pas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI CARDS (4) -->
+      <section aria-label="Ringkasan Selisih Kas" class="grid grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+        <article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Total Selisih</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-status-error tabular-nums">-Rp 5.000</span>
+        </article>
+
+        <article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Shift Kurang</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1</span>
+        </article>
+
+        <article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Shift Lebih</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1</span>
+        </article>
+
+        <article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Shift Pas</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">3</span>
+        </article>
+      </section>
+
+      <!-- MAIN SPLIT: Table (Left) + Selected Shift Detail Drawer (Right) -->
+      <div class="flex-1 grid grid-cols-1 xl:grid-cols-[1fr_288px] gap-md items-start">
+
+        <!-- TABLE CARD -->
+        <section aria-label="Daftar Selisih Kas per Shift" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md min-w-0">
+          <div class="flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Riwayat Tutup Shift</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Pilih baris untuk melihat rincian</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-subtle text-on-surface-muted">
+                  <th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Shift</th>
+                  <th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Kasir</th>
+                  <th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Dibuka</th>
+                  <th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Ditutup</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Modal Awal</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Kas Diharapkan</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Kas Dihitung</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Selisih</th>
+                  <th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Status</th>
+                  <th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="shift-table-body" class="divide-y divide-outline-subtle">
+                <tr data-shift-id="5" data-kasir="Rina" data-status="Kurang" class="shift-row bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#5</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Rina</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">08.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">404.700</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">399.700</td>
+                  <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums whitespace-nowrap">-5.000</td>
+                  <td class="py-sm px-xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Kurang</span>
+                  </td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">salah kembalian</td>
+                </tr>
+
+                <tr data-shift-id="4" data-kasir="Dina" data-status="Lebih" class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#4</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Dina</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">22.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">560.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">562.000</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-status-warning text-right tabular-nums whitespace-nowrap">+2.000</td>
+                  <td class="py-sm px-xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-status-warning/20 text-on-status-warning font-label text-label-sm">Lebih</span>
+                  </td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+                </tr>
+
+                <tr data-shift-id="3" data-kasir="Rina" data-status="Pas" class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#3</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Rina</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">08.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">485.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">485.000</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface-muted text-right tabular-nums whitespace-nowrap">0</td>
+                  <td class="py-sm px-xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface-muted font-label text-label-sm">Pas</span>
+                  </td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+                </tr>
+
+                <tr data-shift-id="2" data-kasir="Dina" data-status="Pas" class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#2</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Dina</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">22.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">610.500</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">610.500</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface-muted text-right tabular-nums whitespace-nowrap">0</td>
+                  <td class="py-sm px-xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface-muted font-label text-label-sm">Pas</span>
+                  </td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+                </tr>
+
+                <tr data-shift-id="1" data-kasir="Rina" data-status="Pas" class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#1</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Rina</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">08.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">420.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">420.000</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface-muted text-right tabular-nums whitespace-nowrap">0</td>
+                  <td class="py-sm px-xs whitespace-nowrap">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface-muted font-label text-label-sm">Pas</span>
+                  </td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RIGHT DRAWER: Detail Shift Terpilih -->
+        <aside aria-label="Detail Shift Terpilih" class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <h2 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Shift #5</h2>
+              <p id="drawer-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Rina • 08.00 – 16.00</p>
+            </div>
+            <span id="drawer-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Kurang</span>
+          </div>
+
+          <!-- Breakdown Card (Receipt style) -->
+          <div class="rounded-lg bg-surface-container-low border border-outline-subtle p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Modal awal</span>
+              <span id="drawer-modal" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Rp 300.000</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">+ Penjualan tunai</span>
+              <span id="drawer-tunai" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Rp 104.700</span>
+            </div>
+
+            <div class="border-t border-dashed border-outline pt-sm flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">= Kas diharapkan</span>
+              <span id="drawer-diharapkan" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Rp 404.700</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Uang fisik</span>
+              <span id="drawer-fisik" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Rp 399.700</span>
+            </div>
+
+            <div class="border-t border-dashed border-outline pt-sm flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Selisih</span>
+              <span id="drawer-selisih" data-design-text-token="title-md" class="font-title text-title-md text-status-error tabular-nums">-Rp 5.000</span>
+            </div>
+          </div>
+
+          <!-- Catatan Kasir -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Catatan Kasir</span>
+            <p id="drawer-catatan" data-design-text-token="body-md" class="font-body text-body-md text-on-surface bg-surface-canvas rounded-md px-md py-sm">salah kembalian</p>
+          </div>
+
+          <!-- Pengendalian Notes -->
+          <div class="flex flex-col gap-sm pt-sm border-t border-outline-subtle">
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-status-info shrink-0 mt-xs" aria-hidden="true">info</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Pesanan QRIS dan kartu tidak dihitung dalam kas laci.</p>
+            </div>
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0 mt-xs" aria-hidden="true">verified_user</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Selisih bersifat informasi pengendalian dan tidak otomatis menjadi beban.</p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var shifts = {
+        '5': {
+          title: 'Shift #5',
+          meta: 'Rina • 08.00 – 16.00',
+          status: 'Kurang',
+          badgeClass: 'bg-status-error-surface text-on-status-error-surface',
+          modal: 'Rp 300.000',
+          tunai: 'Rp 104.700',
+          diharapkan: 'Rp 404.700',
+          fisik: 'Rp 399.700',
+          selisih: '-Rp 5.000',
+          selisihClass: 'text-status-error',
+          catatan: 'salah kembalian'
+        },
+        '4': {
+          title: 'Shift #4',
+          meta: 'Dina • 16.00 – 22.00',
+          status: 'Lebih',
+          badgeClass: 'bg-status-warning/20 text-on-status-warning',
+          modal: 'Rp 300.000',
+          tunai: 'Rp 260.000',
+          diharapkan: 'Rp 560.000',
+          fisik: 'Rp 562.000',
+          selisih: '+Rp 2.000',
+          selisihClass: 'text-on-status-warning',
+          catatan: 'Tidak ada catatan'
+        },
+        '3': {
+          title: 'Shift #3',
+          meta: 'Rina • 08.00 – 16.00',
+          status: 'Pas',
+          badgeClass: 'bg-surface-tile text-on-surface-muted',
+          modal: 'Rp 300.000',
+          tunai: 'Rp 185.000',
+          diharapkan: 'Rp 485.000',
+          fisik: 'Rp 485.000',
+          selisih: 'Rp 0',
+          selisihClass: 'text-on-surface-muted',
+          catatan: 'Tidak ada catatan'
+        },
+        '2': {
+          title: 'Shift #2',
+          meta: 'Dina • 16.00 – 22.00',
+          status: 'Pas',
+          badgeClass: 'bg-surface-tile text-on-surface-muted',
+          modal: 'Rp 300.000',
+          tunai: 'Rp 310.500',
+          diharapkan: 'Rp 610.500',
+          fisik: 'Rp 610.500',
+          selisih: 'Rp 0',
+          selisihClass: 'text-on-surface-muted',
+          catatan: 'Tidak ada catatan'
+        },
+        '1': {
+          title: 'Shift #1',
+          meta: 'Rina • 08.00 – 16.00',
+          status: 'Pas',
+          badgeClass: 'bg-surface-tile text-on-surface-muted',
+          modal: 'Rp 300.000',
+          tunai: 'Rp 120.000',
+          diharapkan: 'Rp 420.000',
+          fisik: 'Rp 420.000',
+          selisih: 'Rp 0',
+          selisihClass: 'text-on-surface-muted',
+          catatan: 'Tidak ada catatan'
+        }
+      };
+
+      var rows = document.querySelectorAll('.shift-row');
+      var statusChips = document.querySelectorAll('.status-chip');
+      var kasirSelect = document.getElementById('filter-kasir');
+      var activeStatus = 'semua';
+
+      function updateDrawer(id) {
+        var d = shifts[id];
+        if (!d) return;
+        document.getElementById('drawer-title').textContent = d.title;
+        document.getElementById('drawer-meta').textContent = d.meta;
+        var badge = document.getElementById('drawer-badge');
+        badge.textContent = d.status;
+        badge.className = 'inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm ' + d.badgeClass;
+        document.getElementById('drawer-modal').textContent = d.modal;
+        document.getElementById('drawer-tunai').textContent = d.tunai;
+        document.getElementById('drawer-diharapkan').textContent = d.diharapkan;
+        document.getElementById('drawer-fisik').textContent = d.fisik;
+        var selisihEl = document.getElementById('drawer-selisih');
+        selisihEl.textContent = d.selisih;
+        selisihEl.className = 'font-title text-title-md tabular-nums ' + d.selisihClass;
+        document.getElementById('drawer-catatan').textContent = d.catatan;
+      }
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) { r.classList.remove('bg-surface-container-low'); });
+          row.classList.add('bg-surface-container-low');
+          updateDrawer(row.getAttribute('data-shift-id'));
+        });
+      });
+
+      function applyFilters() {
+        var kasirVal = kasirSelect ? kasirSelect.value : 'semua';
+        rows.forEach(function (row) {
+          var rowKasir = row.getAttribute('data-kasir');
+          var rowStatus = row.getAttribute('data-status');
+          var matchKasir = kasirVal === 'semua' || rowKasir === kasirVal;
+          var matchStatus = activeStatus === 'semua' || rowStatus === activeStatus;
+          row.hidden = !(matchKasir && matchStatus);
+        });
+      }
+
+      if (kasirSelect) {
+        kasirSelect.addEventListener('change', applyFilters);
+      }
+
+      statusChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeStatus = chip.getAttribute('data-status-filter');
+          statusChips.forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-transparent', 'text-on-surface-muted');
+          });
+          chip.classList.remove('bg-transparent', 'text-on-surface-muted');
+          chip.classList.add('bg-primary', 'text-on-primary');
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

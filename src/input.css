@@ -139,3 +139,14 @@
     box-shadow: none !important;
   }
 }
+
+/* Cetak laporan admin: sembunyikan navigasi dan kontrol */
+@media print {
+  body aside,
+  #adm-tools {
+    display: none !important;
+  }
+}
+input[type="range"] {
+  accent-color: #111111;
+}

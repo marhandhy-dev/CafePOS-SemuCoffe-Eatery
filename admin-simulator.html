@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Simulator What-if — CafePOS</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+      [hidden] { display: none !important; }
+    </style>
+    <link href="css/app.css" rel="stylesheet" />
+  </head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+<div class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-lg items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+<aside aria-label="Navigasi Admin" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg">
+<div class="flex flex-col gap-lg">
+<div class="px-sm pt-xs flex flex-col gap-xs">
+<span class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold" data-design-text-token="headline-lg">CafePOS</span>
+<span class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none" data-design-text-token="editorial-tagline">kopi dan dapur</span>
+</div>
+<nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-dasbor.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Dasbor</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="kasir.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">point_of_sale</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Kasir</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-menu.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Menu &amp; Resep</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-bahan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">shelves</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Bahan &amp; Stok</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-promo.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">local_offer</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Promo</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-transaksi.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Transaksi</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-keuangan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Keuangan</span>
+</a>
+<a aria-current="page" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md" href="admin-laporan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Laporan</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-pengaturan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+<div class="flex items-center gap-sm px-xs">
+<img alt="Pak Budi - Admin" class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0" id="nav-avatar" loading="lazy"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md" id="nav-nama">Pak Budi</span>
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm" id="nav-peran">Admin</span>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change" id="nav-keluar" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Keluar</span>
+</button>
+</div>
+</aside>
+
+<main class="flex flex-col gap-md min-w-0">
+
+<header class="flex flex-wrap items-center justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg" id="adm-judul">Simulasi BEP</h1>
+<p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm" id="adm-tanggal">Senin, 14 Des 2026 - 14.30 WIB</p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm min-h-[44px]">
+<span aria-label="Wi-Fi terhubung" class="material-symbols-outlined text-[18px] text-on-surface">wifi</span>
+<span aria-hidden="true" class="text-outline-subtle">|</span>
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">14.30</span>
+</div>
+<button aria-label="Pengaturan cepat" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm hover:bg-surface-tile transition-colors duration-state-change" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+
+<div class="flex flex-wrap items-center justify-between gap-md">
+<nav aria-label="Sub-menu Laporan" class="inline-flex flex-wrap items-center gap-xs bg-surface rounded-full p-xs shadow-sm">
+<a class="inline-flex items-center min-h-[40px] px-md rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-tile font-label text-label-md transition-colors duration-state-change" href="../laporan/Laporan.html">Laporan Keuangan</a>
+<a class="inline-flex items-center min-h-[40px] px-md rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-tile font-label text-label-md transition-colors duration-state-change" href="../laporan/AnalisisMenu.html">Analisis Menu</a>
+<a aria-current="page" class="inline-flex items-center min-h-[40px] px-md rounded-full bg-primary text-on-primary font-label text-label-md" href="admin-simulator.html">Simulasi BEP</a>
+</nav>
+</div>
+
+<div class="flex flex-wrap items-center justify-between gap-md bg-surface rounded-2xl px-lg py-sm shadow-[0_12px_36px_rgba(17,17,17,0.05)]">
+<div class="flex flex-wrap items-center gap-sm">
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Data dasar: 1 Des - 15 Des 2026</span>
+<label class="inline-flex items-center gap-xs min-h-[40px] px-md rounded-full bg-surface-container-low border border-outline-subtle text-on-surface font-body text-body-sm cursor-pointer">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted">date_range</span>
+<select aria-label="Pilih rentang tanggal data dasar" class="bg-transparent border-0 p-0 pr-lg font-label text-label-sm text-on-surface focus:ring-0 focus:outline-none cursor-pointer" id="period-select">
+<option selected="" value="dec1-15">1 Des - 15 Des 2026</option>
+<option value="nov1-30">1 Nov - 30 Nov 2026</option>
+<option value="empty">1 Jan - 15 Jan 2027 (Kosong)</option>
+</select>
+</label>
+</div>
+<div aria-label="Preset skenario" class="flex flex-wrap items-center gap-xs" role="group">
+<button class="preset-chip min-h-[40px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change" data-preset="pesimis" type="button">Pesimis</button>
+<button class="preset-chip min-h-[40px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change" data-preset="realistis" type="button">Realistis</button>
+<button class="preset-chip min-h-[40px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change" data-preset="optimis" type="button">Optimis</button>
+<button aria-pressed="true" class="preset-chip min-h-[40px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" data-preset="kustom" type="button">Kustom</button>
+</div>
+</div>
+
+<section aria-label="Status data kosong" class="bg-surface rounded-2xl p-2xl shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col items-center justify-center text-center gap-sm" hidden="" id="empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-tile flex items-center justify-center text-on-surface-muted">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]">analytics</span>
+</div>
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Belum ada data penjualan pada periode ini</h2>
+<p class="font-body text-body-sm text-on-surface-muted max-w-md" data-design-text-token="body-sm">Pilih rentang tanggal lain yang memiliki transaksi penjualan untuk menjalankan simulasi skenario.</p>
+</section>
+
+<section aria-label="Simulator Skenario" class="grid grid-cols-1 lg:grid-cols-[0.88fr_1.42fr] gap-lg items-start" id="simulator-workspace">
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md" data-component-id="card-elevated" data-component-type="card">
+<div class="flex items-center justify-between gap-sm">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Asumsi Skenario</h2>
+<button class="min-h-[44px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change shrink-0" id="reset-sim-btn" type="button">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Reset</span>
+</button>
+</div>
+<div class="flex flex-col gap-md">
+
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between gap-sm">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="input-price-pct">Perubahan Harga</label>
+<div class="relative flex items-center w-[92px]">
+<input class="w-full min-h-[40px] pl-sm pr-lg rounded-md bg-surface-container-low border border-outline-subtle font-label text-label-md text-on-surface text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="input-price-pct" max="50" min="-30" step="1" type="number" value="5"/>
+<span class="absolute right-sm font-label text-label-sm text-on-surface-muted pointer-events-none" data-design-text-token="label-sm">%</span>
+</div>
+</div>
+<input aria-label="Slider Perubahan Harga" class="w-full cursor-pointer" id="range-price-pct" max="50" min="-30" step="1" type="range" value="5"/>
+</div>
+
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between gap-sm">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="input-disc-pct">Diskon Tambahan</label>
+<div class="relative flex items-center w-[92px]">
+<input class="w-full min-h-[40px] pl-sm pr-lg rounded-md bg-surface-container-low border border-outline-subtle font-label text-label-md text-on-surface text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="input-disc-pct" max="30" min="0" step="1" type="number" value="0"/>
+<span class="absolute right-sm font-label text-label-sm text-on-surface-muted pointer-events-none" data-design-text-token="label-sm">%</span>
+</div>
+</div>
+<input aria-label="Slider Diskon Tambahan" class="w-full cursor-pointer" id="range-disc-pct" max="30" min="0" step="1" type="range" value="0"/>
+</div>
+
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between gap-sm">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="input-vol-pct">Perubahan Volume</label>
+<div class="relative flex items-center w-[92px]">
+<input class="w-full min-h-[40px] pl-sm pr-lg rounded-md bg-surface-container-low border border-outline-subtle font-label text-label-md text-on-surface text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="input-vol-pct" max="50" min="-50" step="1" type="number" value="-3"/>
+<span class="absolute right-sm font-label text-label-sm text-on-surface-muted pointer-events-none" data-design-text-token="label-sm">%</span>
+</div>
+</div>
+<input aria-label="Slider Perubahan Volume" class="w-full cursor-pointer" id="range-vol-pct" max="50" min="-50" step="1" type="range" value="-3"/>
+</div>
+
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between gap-sm">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="input-cost-pct">Perubahan Harga Bahan</label>
+<div class="relative flex items-center w-[92px]">
+<input class="w-full min-h-[40px] pl-sm pr-lg rounded-md bg-surface-container-low border border-outline-subtle font-label text-label-md text-on-surface text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="input-cost-pct" max="50" min="-30" step="1" type="number" value="8"/>
+<span class="absolute right-sm font-label text-label-sm text-on-surface-muted pointer-events-none" data-design-text-token="label-sm">%</span>
+</div>
+</div>
+<input aria-label="Slider Perubahan Harga Bahan" class="w-full cursor-pointer" id="range-cost-pct" max="50" min="-30" step="1" type="range" value="8"/>
+</div>
+
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between gap-sm">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="input-fixed-pct">Perubahan Biaya Tetap</label>
+<div class="relative flex items-center w-[92px]">
+<input class="w-full min-h-[40px] pl-sm pr-lg rounded-md bg-surface-container-low border border-outline-subtle font-label text-label-md text-on-surface text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="input-fixed-pct" max="50" min="-30" step="1" type="number" value="0"/>
+<span class="absolute right-sm font-label text-label-sm text-on-surface-muted pointer-events-none" data-design-text-token="label-sm">%</span>
+</div>
+</div>
+<input aria-label="Slider Perubahan Biaya Tetap" class="w-full cursor-pointer" id="range-fixed-pct" max="50" min="-30" step="1" type="range" value="0"/>
+</div>
+</div>
+<p class="font-body text-body-sm text-on-surface-muted pt-sm border-t border-outline-subtle" data-design-text-token="body-sm">
+            Volume adalah asumsi Anda, bukan prediksi otomatis
+          </p>
+</article>
+
+<div class="flex flex-col gap-md min-w-0">
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-subtle text-on-surface-muted">
+<th class="py-sm pr-md font-label text-label-sm" data-design-text-token="label-sm">Indikator</th>
+<th class="py-sm px-md font-label text-label-sm text-right" data-design-text-token="label-sm">Dasar</th>
+<th class="py-sm px-md font-label text-label-sm text-right" data-design-text-token="label-sm">Skenario</th>
+<th class="py-sm pl-md font-label text-label-sm text-right" data-design-text-token="label-sm">Selisih</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-subtle">
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">Porsi</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums">151</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums" id="sc-porsi">146,5</td>
+<td class="py-xs pl-md font-label text-label-sm text-status-error text-right tabular-nums" id="dl-porsi">-4,5</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">Harga per Porsi</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 25.192</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-harga">Rp 26.452</td>
+<td class="py-xs pl-md font-label text-label-sm text-status-success-text text-right tabular-nums whitespace-nowrap" id="dl-harga">+Rp 1.260</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">Biaya Bahan per Porsi</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 7.696</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-bahan">Rp 8.312</td>
+<td class="py-xs pl-md font-label text-label-sm text-status-error text-right tabular-nums whitespace-nowrap" id="dl-bahan">+Rp 616</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">Penjualan Neto</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 3.804.000</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-neto">Rp 3.874.374</td>
+<td class="py-xs pl-md font-label text-label-sm text-status-success-text text-right tabular-nums whitespace-nowrap" id="dl-neto">+Rp 70.374</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">HPP</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 1.162.075</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-hpp">Rp 1.217.390</td>
+<td class="py-xs pl-md font-label text-label-sm text-status-error text-right tabular-nums whitespace-nowrap" id="dl-hpp">+Rp 55.315</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">Laba Kotor</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 2.641.925</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-kotor">Rp 2.656.984</td>
+<td class="py-xs pl-md font-label text-label-sm text-status-success-text text-right tabular-nums whitespace-nowrap" id="dl-kotor">+Rp 15.059</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">Biaya Tetap</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 3.500.000</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-tetap">Rp 3.500.000</td>
+<td class="py-xs pl-md font-label text-label-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap" id="dl-tetap">Rp 0</td>
+</tr>
+<tr class="bg-surface-container-low">
+<td class="py-sm pr-md font-label text-label-md text-on-surface">Laba Bersih</td>
+<td class="py-sm px-md font-label text-label-md text-on-surface-muted text-right tabular-nums whitespace-nowrap">(Rp 858.075)</td>
+<td class="py-sm px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-bersih">(Rp 843.016)</td>
+<td class="py-sm pl-md font-label text-label-md text-status-success-text text-right tabular-nums whitespace-nowrap" id="dl-bersih">+Rp 15.059</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">BEP Porsi</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums">200,0</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums" id="sc-bep-porsi">192,9</td>
+<td class="py-xs pl-md font-label text-label-sm text-status-success-text text-right tabular-nums" id="dl-bep-porsi">-7,1</td>
+</tr>
+<tr>
+<td class="py-xs pr-md font-body text-body-sm text-on-surface">BEP Rupiah</td>
+<td class="py-xs px-md font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 5.039.507</td>
+<td class="py-xs px-md font-label text-label-md text-on-surface text-right tabular-nums whitespace-nowrap" id="sc-bep-rp">Rp 5.103.647</td>
+<td class="py-xs pl-md font-label text-label-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap" id="dl-bep-rp">+Rp 64.140</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md">
+<div class="flex flex-wrap items-center justify-between gap-sm">
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Grafik Titik Impas: Dasar vs Skenario</h2>
+<div class="flex flex-wrap items-center gap-md">
+<div class="flex items-center gap-xs">
+<span class="w-4 h-0.5 bg-on-surface-muted inline-block"></span>
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dasar (abu-abu)</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-4 h-0.5 bg-primary inline-block"></span>
+<span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Skenario (hitam)</span>
+</div>
+</div>
+</div>
+<div class="w-full overflow-x-auto">
+<svg aria-label="Grafik garis pendapatan dan total biaya dasar vs skenario" class="w-full h-auto min-w-[460px]" role="img" viewbox="0 0 640 246">
+
+<line stroke="#E2E2E3" stroke-width="1" x1="72" x2="610" y1="210" y2="210"></line>
+<line stroke="#E2E2E3" stroke-dasharray="4 4" stroke-width="1" x1="72" x2="610" y1="165" y2="165"></line>
+<line stroke="#E2E2E3" stroke-dasharray="4 4" stroke-width="1" x1="72" x2="610" y1="120" y2="120"></line>
+<line stroke="#E2E2E3" stroke-dasharray="4 4" stroke-width="1" x1="72" x2="610" y1="75" y2="75"></line>
+<line stroke="#E2E2E3" stroke-dasharray="4 4" stroke-width="1" x1="72" x2="610" y1="30" y2="30"></line>
+
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="64" y="214">Rp 0</text>
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="64" y="169">Rp 2 jt</text>
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="64" y="124">Rp 4 jt</text>
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="64" y="79">Rp 6 jt</text>
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="64" y="34">Rp 8 jt</text>
+
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="72" y="232">0</text>
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="251" y="232">100 porsi</text>
+<text fill="#111111" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="431" y="232">200 porsi</text>
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="610" y="232">300 porsi</text>
+
+<line stroke="#9CA3AF" stroke-dasharray="5 4" stroke-linecap="round" stroke-width="2" x1="72" x2="610" y1="131" y2="79"></line>
+<line stroke="#9CA3AF" stroke-linecap="round" stroke-width="2" x1="72" x2="610" y1="210" y2="40"></line>
+
+<line stroke="#111111" stroke-dasharray="5 4" stroke-linecap="round" stroke-width="2.5" x1="72" x2="610" y1="131" y2="75"></line>
+<line stroke="#111111" stroke-linecap="round" stroke-width="2.5" x1="72" x2="610" y1="210" y2="31"></line>
+
+<text fill="#111111" font-family="Inter, sans-serif" font-size="10" font-weight="600" text-anchor="end" x="606" y="24">Pendapatan</text>
+<text fill="#5D5E60" font-family="Inter, sans-serif" font-size="10" text-anchor="end" x="606" y="70">Total Biaya</text>
+
+<line stroke="#9CA3AF" stroke-width="1" x1="431" x2="462" y1="97" y2="124"></line>
+<circle cx="431" cy="97" fill="#9CA3AF" r="4.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<rect fill="#EDEDEE" height="22" rx="6" width="84" x="444" y="124"></rect>
+<text fill="#111111" font-family="Inter, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="486" y="139">BEP Dasar</text>
+
+<line stroke="#111111" stroke-width="1" x1="418" x2="386" y1="95" y2="66"></line>
+<circle cx="418" cy="95" fill="#111111" r="5" stroke="#FFFFFF" stroke-width="2"></circle>
+<rect fill="#111111" height="24" rx="6" width="96" x="330" y="42"></rect>
+<text fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="378" y="58">BEP Skenario</text>
+</svg>
+</div>
+</article>
+
+<article class="bg-surface-container-low border border-outline-subtle rounded-2xl px-lg py-md flex items-center gap-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-status-info shrink-0">lightbulb</span>
+<p class="font-body text-body-md text-on-surface" data-design-text-token="body-md" id="insight-text">
+              Kenaikan harga memperbaiki laba <strong class="font-label">Rp 15.059</strong>, tetapi periode ini masih di bawah titik impas.
+            </p>
+</article>
+</div>
+</section>
+</main>
+</div>
+
+    <script src="js/config.js"></script>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/pages/admin-simulator.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih Varian — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- BACKGROUND: Cashier Screen (Dimmed Underneath) -->
+    <div aria-hidden="true" class="min-h-[1024px] w-full p-md lg:p-lg flex flex-col gap-md select-none pointer-events-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Header Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-md px-xs">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-baseline gap-sm">
+            <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight font-bold">CafePOS</span>
+            <span data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted">kopi dan dapur</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Hai, Rina. Siap melayani pesanan?</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm">
+            <span class="material-symbols-outlined text-[18px] text-on-surface">wifi</span>
+            <span class="text-outline-subtle">|</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">14.30</span>
+          </div>
+          <div class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </div>
+          <span data-design-text-token="label-md" class="inline-flex items-center min-h-[44px] px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm tabular-nums">Shift terbuka 08.00 - Modal Rp 300.000</span>
+          <span class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full border border-outline bg-surface text-on-surface font-label text-label-md">Tutup Shift</span>
+        </div>
+      </header>
+
+      <!-- Main 3-Column Workspace -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-[1.55fr_0.95fr_60px] gap-md items-stretch">
+
+        <!-- Left Catalog -->
+        <section class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <div class="flex-1 min-h-[44px] px-md rounded-full bg-surface-canvas flex items-center gap-sm text-on-surface-muted">
+              <span class="material-symbols-outlined text-[20px]">search</span>
+              <span class="font-body text-body-md">Cari menu</span>
+            </div>
+            <div class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-canvas text-status-error">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm overflow-hidden">
+            <span class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md">Semua</span>
+            <span class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md">Kopi</span>
+            <span class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md">Non-Kopi</span>
+            <span class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md">Makanan Berat</span>
+            <span class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md">Snack</span>
+            <span class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md">Pastry &amp; Roti</span>
+            <span class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md">Promo</span>
+          </div>
+
+          <h2 class="font-headline text-headline-md text-on-surface">Kopi</h2>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="IMG_B64" alt="Americano" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Americano</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 24.000</span>
+            </div>
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa87TkXLfMy7klRUKSvA-gC0CSdhVPGokvuNlgAspZTMvhlJ7X5QxW5JHjTB9Td3cC3ZwFkLWZoyHX4ReaAPlni4H6z-tzwCcQ9fNkNydmZI1I_leCpBpUF4dlqlzVe4V6xONozvuSgfjG9eA5FrZrq7SDetkGRaB5uPHnR0WAvaM8NDFTdnSr8GnCY-UQ2r7IXODVpjtVYZhE0XXOU0E4uFubC-FHk0g84ym6RVfsbEhrxL-iQ-Ilxg" alt="Es Kopi Susu Aren" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Es Kopi Susu Aren</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 28.000</span>
+            </div>
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWz-EUokKw60iP6HoT1nGarsKQ7jFW_i7bU87mWk_qWlb59bRlMDbm42vXGdpbikHZzaf_PO7Q-8doZXDDL_Y3eaZDuynOS7ajNXkCQ1jPr5WrY6hthYSt38CLvMuh5f4BMCfECq-aipCVLZ4rBKP5ENUVgl_DyT-RWKgDZP2HjLTsx7HLEMmgKU1pG9rlWZfY9KJObo7dv26hEso6FdmJ_9v01O8nCn3MuRR581_TxExyoNFFP7-9MBcoN0o" alt="Vanilla Latte" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Vanilla Latte</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 30.000</span>
+            </div>
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG2yWTk85wBf_eRJahY6MrsdpWWWKPVog5QcvTaTEiVzOGJ6xT_v-6XQtuFNIue4gt4u1SrvTTS5KhASccyuplYjPJ1MtqLaFs5AvKxc75YRdM0e6dgMMdL0ic-vmSTzWYlhnQrap69EvtvGZ6RssbgLMR4en--D1xt0_9zJob25tKs4Vf4UsbToSvnPw9TbtOMLNrsqtCe-86hUB_yOUhG4KOWnjCNcwGt13kA2KA0P3J4RnEdR3RqbAC" alt="Matcha Latte" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Matcha Latte</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 30.000</span>
+            </div>
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy43s-ZwUSaNZYn2ol0s_vF0mhcPpAvt6gECSuQ6_tAtiNfb88IQbr6EofZOgu6ctK0r6iWvlmq0v19Gx8wtIT-AI5E0JdMrpgTss7Q5bM1xAKgO4AxgPhpjj--5nHklfgQWdBbJuyLLnGZd_otIdk2xLlF3uMxr0UgS-XAaKYssWbGEjHLl8FYvtBLG5di2XZY8_edcmP8VWVxjuXJDxbuEgi2secs8K5VYdsH-gjEb7vpGIbwxZYo1A70Y22" alt="Cokelat Dingin" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Cokelat Dingin</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 27.000</span>
+            </div>
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1lRr3_qurW_g8PgkYMpYRGof6e7i1EPbM2cGY_39FtMLDl6Z8gVkDYTHNKI-OSxey4YNQD_nFhG98Gv5nX05Dg6H842CsuJGpgALj3Whr7x-maSuQMw7lhK10ooe_ZP4H6uu0NW6LJTCrRqJSUcCHk-Q73D6w7RZay8aDSaQqPcH9emxoCRz9QvfeObJJZ_0SpB76z7XftTt6ZR6CRIt4x78vjBnS8f4-cRG7f5Us02lDTVry3FiW1g" alt="Croissant Butter" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Croissant Butter</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 22.000</span>
+            </div>
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPlKsAkribxPZBGFA3wce036EIKb9911QdPkuTfKPxNDnJ8JJAit0uLQb1nVYdkv2cFT_RKzXhVEZaqPR6TQfDk7U-ej1ggctKmvtpjrp55gHOVqtZeBSycMkHWHRWyuCMdeaUbl8WhsA3CmjBNNeAlPFwy0u2jblNtByr3pv38gldsacz1QXbnFm4Q6WSiefYtX2Q9fEdEEOoKk-qF8gMGeag7SEFkoe8j5uHuuc-aYBLvi5NQmGxkWM" alt="Roti Bakar Cokelat" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Roti Bakar Cokelat</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 22.000</span>
+            </div>
+            <div class="flex flex-col justify-between gap-sm rounded-xl p-sm bg-surface-container-low">
+              <div class="bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdkq6EDkTT2rLeTp_gu2p61gJ6hGmdVcEoYldlXPoWrNQD0LQ3Qb7CA1Zy1qWXZFpfsWO9KvOvVymbj4Fw7ZOqaF3EKTxGoD5sfoABPiqI7cVcxn81GibcmyBPjYRdcaKEVUXIQIeRPKxEZb-TKwijkAVRxvM-X6peyzV2Iv9s23bF_LIitUTwJfuwIHFhPxqwxzsXb-zZJQgXaaCrX1_WdVFGSR4wxipAAGaYjChNHUBbTC_abeWu-jtndsA" alt="Kentang Goreng" class="w-full h-full object-cover">
+              </div>
+              <p class="font-label text-label-lg text-on-surface">Kentang Goreng</p>
+              <span class="inline-flex items-center w-fit px-sm h-[32px] rounded-full bg-surface-tile font-label text-label-sm">Rp 20.000</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Receipt Cart -->
+        <aside class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-md">
+            <div class="pb-md border-b border-dashed border-outline flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">TRX261214-00001</span>
+                <span class="font-label text-label-sm text-on-surface-muted">[Kasir] Rina</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Senin, 14 Des 2026 - 14.30 WIB</p>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface">Croissant Butter x3</span>
+                <span class="font-label text-label-md text-on-surface">Rp 66.000</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-md border-t border-dashed border-outline flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface">Total</span>
+            <span class="font-headline text-headline-lg text-on-surface">Rp 44.000</span>
+          </div>
+        </aside>
+
+        <!-- Far-right Icon Rail -->
+        <aside class="hidden lg:flex flex-col items-center justify-end gap-md pb-sm">
+          <div class="bg-surface rounded-2xl p-sm shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col items-center gap-md">
+            <div class="w-[44px] h-[44px] rounded-full bg-surface-canvas flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">notifications</span>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdu4X40hN0zADB-PXW0w7CO_QWxpiWWO5HQQhqTvdQHCji47X_judS2lTXqdW2GQKitpzp5GjZhVoQ69HYXD1CO2k9NDJsSXVPysU6w_Txw1AcXV4zFNnRoppeH_ztOY24M3zOaNrY8Dp_L9YPySTYWEKMZ0y6wdpapR7u8A4nqTC7mPKk6rF7LEPT1JTXMyjBiumlm68bTs6BPklcIm_6dQr4Ii1KZKv2ylmklmDVOucehOec" alt="Rina" class="w-[44px] h-[44px] rounded-full object-cover">
+            <div class="w-[44px] h-[44px] rounded-full bg-surface-canvas flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+            </div>
+            <div class="w-[44px] h-[44px] rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- DIMMED OVERLAY + CENTERED VARIANT PICKER SHEET (~560px wide) -->
+    <div class="absolute inset-0 z-40 flex items-center justify-center p-md lg:p-lg bg-primary/45">
+      <main role="dialog" aria-modal="true" aria-labelledby="variant-modal-title" class="w-full max-w-[560px] bg-surface rounded-2xl p-lg shadow-[0_24px_64px_rgba(17,17,17,0.22)] flex flex-col gap-lg">
+
+        <!-- Sheet Header: Photo, Name, Description, Base Price, Close -->
+        <header class="flex items-start justify-between gap-md pb-md border-b border-outline-subtle">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-20 h-20 rounded-lg bg-surface-tile overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa87TkXLfMy7klRUKSvA-gC0CSdhVPGokvuNlgAspZTMvhlJ7X5QxW5JHjTB9Td3cC3ZwFkLWZoyHX4ReaAPlni4H6z-tzwCcQ9fNkNydmZI1I_leCpBpUF4dlqlzVe4V6xONozvuSgfjG9eA5FrZrq7SDetkGRaB5uPHnR0WAvaM8NDFTdnSr8GnCY-UQ2r7IXODVpjtVYZhE0XXOU0E4uFubC-FHk0g84ym6RVfsbEhrxL-iQ-Ilxg" alt="Es Kopi Susu Aren" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <h1 id="variant-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Es Kopi Susu Aren</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Espresso, gula aren, susu segar</p>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Rp 28.000</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Tutup pilihan varian" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Variant Sections -->
+        <div class="flex flex-col gap-md">
+
+          <!-- 1. Ukuran (wajib) -->
+          <section aria-labelledby="label-ukuran" class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-baseline gap-xs">
+                <h2 id="label-ukuran" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ukuran</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">(wajib)</span>
+              </div>
+            </div>
+            <div id="ukuran-group" role="radiogroup" aria-labelledby="label-ukuran" class="flex flex-wrap items-center gap-sm">
+              <button type="button" data-size-option="Regular" data-extra="0" aria-checked="true" role="radio" class="size-chip inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Regular</span>
+              </button>
+              <button type="button" data-size-option="Large" data-extra="4000" aria-checked="false" role="radio" class="size-chip inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Large  +Rp 4.000</span>
+              </button>
+            </div>
+            <p id="ukuran-error" data-design-text-token="body-sm" class="font-body text-body-sm text-status-error flex items-center gap-xs" hidden>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span>Pilih ukuran terlebih dahulu</span>
+            </p>
+          </section>
+
+          <!-- 2. Level Gula (wajib) -->
+          <section aria-labelledby="label-gula" class="flex flex-col gap-sm">
+            <div class="flex items-baseline gap-xs">
+              <h2 id="label-gula" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Level Gula</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">(wajib)</span>
+            </div>
+            <div id="gula-group" role="radiogroup" aria-labelledby="label-gula" class="flex flex-wrap items-center gap-sm">
+              <button type="button" data-sugar-option="Normal" aria-checked="true" role="radio" class="sugar-chip inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Normal</span>
+              </button>
+              <button type="button" data-sugar-option="Less Sugar" aria-checked="false" role="radio" class="sugar-chip inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Less Sugar</span>
+              </button>
+              <button type="button" data-sugar-option="No Sugar" aria-checked="false" role="radio" class="sugar-chip inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">No Sugar</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 3. Tambahan (opsional) -->
+          <section aria-labelledby="label-tambahan" class="flex flex-col gap-sm">
+            <div class="flex items-baseline gap-xs">
+              <h2 id="label-tambahan" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tambahan</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">(opsional)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <label class="flex items-center justify-between gap-sm min-h-[44px] px-md py-xs rounded-lg bg-surface-container-low border border-outline-subtle cursor-pointer hover:bg-surface-tile transition-colors duration-state-change">
+                <span class="flex items-center gap-sm">
+                  <input type="checkbox" data-addon-price="5000" class="addon-checkbox w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Extra Shot</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">+Rp 5.000</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-sm min-h-[44px] px-md py-xs rounded-lg bg-surface-container-low border border-outline-subtle cursor-pointer hover:bg-surface-tile transition-colors duration-state-change">
+                <span class="flex items-center gap-sm">
+                  <input type="checkbox" data-addon-price="3000" class="addon-checkbox w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Extra Sirup Vanila</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">+Rp 3.000</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 4. Catatan -->
+          <section aria-labelledby="label-catatan" class="flex flex-col gap-xs">
+            <label id="label-catatan" for="variant-note" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Catatan</label>
+            <input id="variant-note" type="text" placeholder="Contoh: less ice" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full min-h-[44px] px-md py-sm rounded-md bg-surface-canvas border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+          </section>
+
+        </div>
+
+        <!-- Footer: Stepper (- 2 +) + Primary CTA -->
+        <footer class="flex items-center gap-md pt-md border-t border-outline-subtle">
+          <div class="inline-flex items-center gap-xs p-xs rounded-full bg-surface-tile shrink-0">
+            <button id="qty-dec" type="button" aria-label="Kurangi jumlah" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="qty-val" data-design-text-token="label-lg" class="w-8 text-center font-label text-label-lg text-on-surface tabular-nums">2</span>
+            <button id="qty-inc" type="button" aria-label="Tambah jumlah" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+
+          <button id="add-to-cart-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 active:scale-[0.99] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span id="add-to-cart-label" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Tambah ke Keranjang  Rp 64.000</span>
+          </button>
+        </footer>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var basePrice = 28000;
+      var sizeExtra = 4000;
+      var selectedSize = 'Regular';
+      var selectedSugar = 'Normal';
+      var qty = 2;
+
+      var sizeChips = document.querySelectorAll('.size-chip');
+      var sugarChips = document.querySelectorAll('.sugar-chip');
+      var addonBoxes = document.querySelectorAll('.addon-checkbox');
+      var qtyVal = document.getElementById('qty-val');
+      var qtyDec = document.getElementById('qty-dec');
+      var qtyInc = document.getElementById('qty-inc');
+      var ctaLabel = document.getElementById('add-to-cart-label');
+      var ctaBtn = document.getElementById('add-to-cart-btn');
+      var ukuranError = document.getElementById('ukuran-error');
+
+      function formatRp(num) {
+        return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function updateTotal() {
+        var addons = 0;
+        addonBoxes.forEach(function (box) {
+          if (box.checked) {
+            addons += parseInt(box.getAttribute('data-addon-price') || '0', 10);
+          }
+        });
+        var unitPrice = basePrice + (selectedSize ? sizeExtra : 0) + addons;
+        var total = unitPrice * qty;
+        if (ctaLabel) {
+          ctaLabel.textContent = 'Tambah ke Keranjang  ' + formatRp(total);
+        }
+      }
+
+      sizeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var opt = chip.getAttribute('data-size-option');
+          if (selectedSize === opt) {
+            selectedSize = '';
+            sizeExtra = 0;
+            chip.setAttribute('aria-checked', 'false');
+            chip.classList.remove('bg-primary', 'text-on-primary');
+            chip.classList.add('bg-surface-tile', 'text-on-surface');
+            if (ukuranError) ukuranError.hidden = false;
+          } else {
+            selectedSize = opt;
+            sizeExtra = parseInt(chip.getAttribute('data-extra') || '0', 10);
+            sizeChips.forEach(function (c) {
+              var active = c === chip;
+              c.setAttribute('aria-checked', active ? 'true' : 'false');
+              c.classList.toggle('bg-primary', active);
+              c.classList.toggle('text-on-primary', active);
+              c.classList.toggle('bg-surface-tile', !active);
+              c.classList.toggle('text-on-surface', !active);
+            });
+            if (ukuranError) ukuranError.hidden = true;
+          }
+          updateTotal();
+        });
+      });
+
+      sugarChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedSugar = chip.getAttribute('data-sugar-option');
+          sugarChips.forEach(function (c) {
+            var active = c === chip;
+            c.setAttribute('aria-checked', active ? 'true' : 'false');
+            c.classList.toggle('bg-primary', active);
+            c.classList.toggle('text-on-primary', active);
+            c.classList.toggle('bg-surface-tile', !active);
+            c.classList.toggle('text-on-surface', !active);
+          });
+        });
+      });
+
+      addonBoxes.forEach(function (box) {
+        box.addEventListener('change', updateTotal);
+      });
+
+      if (qtyDec) {
+        qtyDec.addEventListener('click', function () {
+          if (qty > 1) {
+            qty -= 1;
+            if (qtyVal) qtyVal.textContent = String(qty);
+            updateTotal();
+          }
+        });
+      }
+
+      if (qtyInc) {
+        qtyInc.addEventListener('click', function () {
+          qty += 1;
+          if (qtyVal) qtyVal.textContent = String(qty);
+          updateTotal();
+        });
+      }
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', function () {
+          if (!selectedSize && ukuranError) {
+            ukuranError.hidden = false;
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

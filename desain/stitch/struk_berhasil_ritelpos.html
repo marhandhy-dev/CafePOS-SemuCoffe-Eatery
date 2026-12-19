@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struk Berhasil — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full p-md lg:p-lg flex flex-col gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header Bar (matching Kasir shell) -->
+    <header class="flex flex-wrap items-center justify-between gap-md px-xs">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-baseline gap-sm">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight font-bold">CafePOS</h1>
+          <span data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted">kopi dan dapur</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+          Transaksi selesai — siap untuk pelanggan berikutnya
+        </p>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <span data-design-text-token="label-md" class="inline-flex items-center px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm tabular-nums">Shift terbuka 08.00 - Modal Rp 300.000</span>
+
+        <div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-surface" aria-label="Wi-Fi terhubung">wifi</span>
+          <span class="text-outline-subtle" aria-hidden="true">|</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">14.30</span>
+        </div>
+
+        <button type="button" aria-label="Pengaturan kasir" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content: Left Success Card | Right Tall Paper Receipt | Far-Right Icon Rail -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[1.25fr_0.95fr_60px] gap-md items-stretch">
+
+      <!-- LEFT: Large White Success Card -->
+      <section aria-label="Status Pembayaran" class="bg-surface rounded-2xl p-xl lg:p-2xl shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col items-center justify-center text-center gap-lg">
+        <!-- Green Check Circle -->
+        <div class="w-[72px] h-[72px] rounded-full bg-status-success-text text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-sm">
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">Pembayaran Berhasil</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">
+            TRX261214-00001 • Tunai
+          </p>
+        </div>
+
+        <!-- Change Highlight Pill -->
+        <div class="inline-flex items-center gap-md px-xl py-md rounded-2xl bg-surface-canvas">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-muted">Kembalian</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-success-text tabular-nums">Rp 5.300</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="w-full max-w-[420px] flex flex-col gap-sm pt-sm">
+          <div class="grid grid-cols-2 gap-sm">
+            <button id="btn-print" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md py-sm rounded-md bg-surface-tile text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
+              <span data-design-text-token="label-lg">Cetak Struk</span>
+            </button>
+            <button id="btn-pdf" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md py-sm rounded-md bg-surface-tile text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>
+              <span data-design-text-token="label-lg">Unduh PDF</span>
+            </button>
+          </div>
+
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 active:scale-[0.99] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span>
+            <span data-design-text-token="label-lg">Pesanan Baru</span>
+          </button>
+
+          <p id="action-feedback" role="status" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text pt-xs"></p>
+        </div>
+      </section>
+
+      <!-- RIGHT: Tall Paper-Style Digital Receipt Card -->
+      <aside aria-label="Struk Digital" class="bg-surface rounded-2xl p-xl shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-md">
+          <!-- Centered Store Header -->
+          <header class="flex flex-col items-center text-center gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface tracking-wide font-bold">CAFEPOS KOPI &amp; KITCHEN</h2>
+            <p data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none">kopi dan dapur</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pt-xs">Jl. Melati Raya No. 24, Jakarta Selatan</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Senin, 14 Des 2026 - 14.30 WIB</p>
+          </header>
+
+          <!-- Dashed Divider -->
+          <div class="border-t border-dashed border-outline"></div>
+
+          <!-- Transaction Metadata -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">[No] TRX261214-00001</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">[Bayar] Tunai</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">[Kasir] Rina</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">[Member] Budi Santoso</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">[Tipe] Dine-in - Meja A3</span>
+            </div>
+          </div>
+
+          <!-- Dashed Divider -->
+          <div class="border-t border-dashed border-outline"></div>
+
+          <!-- PESANAN Items -->
+          <div class="flex flex-col gap-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tracking-wider">PESANAN</h3>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-baseline justify-between gap-sm">
+                <div class="flex-1 min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Es Kopi Susu Aren</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Large, Normal</p>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums w-8 text-center">2</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums w-20 text-right">64.000</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-sm pl-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text">Happy Hour 20%</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text tabular-nums w-20 text-right">-12.800</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-baseline justify-between gap-sm">
+                <div class="flex-1 min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Croissant Butter</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Original, Hangat</p>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums w-8 text-center">3</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums w-20 text-right">66.000</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-sm pl-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text">Beli 2 Gratis 1</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text tabular-nums w-20 text-right">-22.000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashed Divider -->
+          <div class="border-t border-dashed border-outline"></div>
+
+          <!-- Totals Breakdown -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Subtotal</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">130.000</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text">Diskon</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-status-success-text tabular-nums">-34.800</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">DPP</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">95.200</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Pajak 10%</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">9.520</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Pembulatan</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">-20</span>
+            </div>
+            <div class="flex items-baseline justify-between pt-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">TOTAL</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">104.700</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tunai</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">110.000</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text">Kembali</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-status-success-text tabular-nums">5.300</span>
+            </div>
+          </div>
+
+          <!-- Dashed Divider -->
+          <div class="border-t border-dashed border-outline"></div>
+
+          <!-- Points & Footer -->
+          <footer class="flex flex-col items-center text-center gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Poin didapat: 10</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Terima kasih, sampai jumpa lagi</p>
+
+            <!-- Small Barcode -->
+            <svg width="160" height="36" viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Barcode struk TRX261214-00001">
+              <rect x="4" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="8" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="12" y="2" width="3" height="32" fill="#111111"></rect>
+              <rect x="18" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="22" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="27" y="2" width="4" height="32" fill="#111111"></rect>
+              <rect x="34" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="38" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="43" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="47" y="2" width="3" height="32" fill="#111111"></rect>
+              <rect x="53" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="58" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="62" y="2" width="4" height="32" fill="#111111"></rect>
+              <rect x="69" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="73" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="78" y="2" width="3" height="32" fill="#111111"></rect>
+              <rect x="84" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="88" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="93" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="97" y="2" width="4" height="32" fill="#111111"></rect>
+              <rect x="104" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="109" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="113" y="2" width="3" height="32" fill="#111111"></rect>
+              <rect x="119" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="124" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="128" y="2" width="3" height="32" fill="#111111"></rect>
+              <rect x="134" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="139" y="2" width="1" height="32" fill="#111111"></rect>
+              <rect x="143" y="2" width="4" height="32" fill="#111111"></rect>
+              <rect x="150" y="2" width="2" height="32" fill="#111111"></rect>
+              <rect x="154" y="2" width="2" height="32" fill="#111111"></rect>
+            </svg>
+          </footer>
+        </div>
+      </aside>
+
+      <!-- FAR-RIGHT VERTICAL ICON RAIL (matching Kasir shell) -->
+      <aside aria-label="Menu cepat kasir" class="hidden lg:flex flex-col items-center justify-end gap-md pb-sm">
+        <div class="bg-surface rounded-2xl p-sm shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col items-center gap-md">
+          <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-canvas text-on-surface hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-status-error"></span>
+          </button>
+
+          <div class="flex flex-col items-center gap-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdu4X40hN0zADB-PXW0w7CO_QWxpiWWO5HQQhqTvdQHCji47X_judS2lTXqdW2GQKitpzp5GjZhVoQ69HYXD1CO2k9NDJsSXVPysU6w_Txw1AcXV4zFNnRoppeH_ztOY24M3zOaNrY8Dp_L9YPySTYWEKMZ0y6wdpapR7u8A4nqTC7mPKk6rF7LEPT1JTXMyjBiumlm68bTs6BPklcIm_6dQr4Ii1KZKv2ylmklmDVOucehOec" alt="Rina (Kasir)" class="w-[44px] h-[44px] rounded-full object-cover border border-outline-subtle">
+            <div class="flex items-center gap-0.5 text-on-surface">
+              <span class="material-symbols-outlined text-[14px] text-status-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">126</span>
+            </div>
+          </div>
+
+          <button type="button" aria-label="Laci kas dan pembayaran" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-canvas text-on-surface hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          </button>
+
+          <button type="button" aria-label="Beranda kasir" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-primary text-on-primary hover:opacity-90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </button>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var printBtn = document.getElementById('btn-print');
+      var pdfBtn = document.getElementById('btn-pdf');
+      var feedback = document.getElementById('action-feedback');
+
+      function showFeedback(msg) {
+        if (!feedback) return;
+        feedback.textContent = msg;
+        feedback.hidden = false;
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          showFeedback('Struk TRX261214-00001 dikirim ke printer kasir.');
+        });
+      }
+      if (pdfBtn) {
+        pdfBtn.addEventListener('click', function () {
+          showFeedback('Pratinjau PDF struk siap diunduh.');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

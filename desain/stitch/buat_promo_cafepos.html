@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Promo — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-lg items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT VERTICAL NAVIGATION (Admin shell, Promo active) -->
+    <aside aria-label="Navigasi Admin" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-lg">
+        <div class="px-sm pt-xs flex flex-col gap-xs">
+          <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold">CafePOS</span>
+          <span data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none">kopi dan dapur</span>
+        </div>
+
+        <nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+          <a href="#dasbor" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dasbor</span>
+          </a>
+          <a href="#kasir" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-md">Kasir</span>
+          </a>
+          <a href="#menu" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md">Menu &amp; Resep</span>
+          </a>
+          <a href="#bahan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shelves</span>
+            <span data-design-text-token="label-md">Bahan &amp; Stok</span>
+          </a>
+          <a href="#promo" aria-current="page" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_offer</span>
+            <span data-design-text-token="label-md">Promo</span>
+          </a>
+          <a href="#transaksi" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Transaksi</span>
+          </a>
+          <a href="#keuangan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-md">Keuangan</span>
+          </a>
+          <a href="#laporan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Laporan</span>
+          </a>
+          <a href="#pengaturan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+        <div class="flex items-center gap-sm px-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUORz-kgNBNjG4V4cxHQgnt3T9kQQLVHV_xQZGsuyAJYARaWeWgzjhfW33HuY--iUkEEZ1FNPN80tjagYGQEWUkMbr1_laSIvJu9dU0qcGTcTfEKFjcEzRTUTosePAzZliDpGWneL9Pbir-59JqiDqdKM8jytahQ07kuZ0UkRpCnBvumtrFUx542IeYFep__h2w1q8FM_N-cnBPD1rgdYtGQ8_U4f0bMGJCNWkl97xXVaUYviU" alt="Pak Budi - Admin" class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Pak Budi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Admin</span>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex flex-col gap-md min-w-0">
+
+      <!-- Top Header -->
+      <header class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Buat Promo Baru</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Senin, 14 Des 2026 - 14.30 WIB</p>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm min-h-[44px]">
+            <span class="material-symbols-outlined text-[18px] text-on-surface" aria-label="Wi-Fi terhubung">wifi</span>
+            <span class="text-outline-subtle" aria-hidden="true">|</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">14.30</span>
+          </div>
+          <button type="button" aria-label="Pengaturan cepat" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TWO COLUMNS: Left Stepped Form (White Card) | Right Live Simulator (Light Gray Card) -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-[1.35fr_0.85fr] gap-md items-start">
+
+        <!-- LEFT: Stepped Promo Builder Form -->
+        <section aria-label="Formulir aturan promo" class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md">
+          <!-- 1. Jenis Promo -->
+          <div class="flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1. Jenis Promo</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-xs">
+              <button type="button" data-type="Diskon Persen" class="type-tile min-h-[44px] px-sm py-xs rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change text-left flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">percent</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Diskon Persen</span>
+              </button>
+              <button type="button" data-type="Potongan Nominal" class="type-tile min-h-[44px] px-sm py-xs rounded-md bg-surface-canvas text-on-surface font-label text-label-md hover:bg-surface-tile transition-colors duration-state-change text-left flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Potongan Nominal</span>
+              </button>
+              <button type="button" data-type="Beli X Gratis Y" class="type-tile min-h-[44px] px-sm py-xs rounded-md bg-surface-canvas text-on-surface font-label text-label-md hover:bg-surface-tile transition-colors duration-state-change text-left flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">redeem</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Beli X Gratis Y</span>
+              </button>
+              <button type="button" data-type="Harga Member" class="type-tile min-h-[44px] px-sm py-xs rounded-md bg-surface-canvas text-on-surface font-label text-label-md hover:bg-surface-tile transition-colors duration-state-change text-left flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Harga Member</span>
+              </button>
+              <button type="button" data-type="Bundling" class="type-tile min-h-[44px] px-sm py-xs rounded-md bg-surface-canvas text-on-surface font-label text-label-md hover:bg-surface-tile transition-colors duration-state-change text-left flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">package_2</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Bundling</span>
+              </button>
+              <button type="button" data-type="Minimal Belanja" class="type-tile min-h-[44px] px-sm py-xs rounded-md bg-surface-canvas text-on-surface font-label text-label-md hover:bg-surface-tile transition-colors duration-state-change text-left flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Minimal Belanja</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Aturan -->
+          <div class="flex flex-col gap-xs pt-sm border-t border-outline-subtle">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2. Aturan</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-sm items-end">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Persen</span>
+                <div class="relative flex items-center">
+                  <input id="rule-percent" type="number" min="1" max="100" value="20" class="w-full min-h-[44px] pl-md pr-10 rounded-md bg-surface-container-low border border-outline-subtle font-label text-label-lg text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <span data-design-text-token="label-md" class="absolute right-md font-label text-label-md text-on-surface-muted pointer-events-none">%</span>
+                </div>
+              </label>
+              <span id="rule-helper" data-design-text-token="label-md" class="inline-flex items-center min-h-[44px] px-md rounded-md bg-surface-canvas text-on-surface font-label text-label-md tabular-nums">
+                Diskon 20% otomatis
+              </span>
+            </div>
+          </div>
+
+          <!-- 3. Cakupan & 4. Target -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md pt-sm border-t border-outline-subtle">
+            <!-- 3. Cakupan -->
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">3. Cakupan</h2>
+              <div class="grid grid-cols-3 gap-xs p-xs rounded-xl bg-surface-tile">
+                <button type="button" class="scope-seg min-h-[36px] rounded-lg text-on-surface font-label text-label-sm hover:bg-surface-container-high">Menu</button>
+                <button type="button" class="scope-seg min-h-[36px] rounded-lg bg-primary text-on-primary font-label text-label-sm">Kategori</button>
+                <button type="button" class="scope-seg min-h-[36px] rounded-lg text-on-surface font-label text-label-sm hover:bg-surface-container-high">Semua Belanja</button>
+              </div>
+              <div class="min-h-[44px] px-sm py-xs rounded-md bg-surface-container-low border border-outline-subtle flex flex-wrap items-center gap-xs">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Kopi</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- 4. Target -->
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">4. Target</h2>
+              <div class="grid grid-cols-2 gap-xs p-xs rounded-xl bg-surface-tile">
+                <button type="button" class="target-seg min-h-[36px] rounded-lg bg-primary text-on-primary font-label text-label-sm">Semua Pelanggan</button>
+                <button type="button" class="target-seg min-h-[36px] rounded-lg text-on-surface font-label text-label-sm hover:bg-surface-container-high">Khusus Member</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Jadwal -->
+          <div class="flex flex-col gap-xs pt-sm border-t border-outline-subtle">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">5. Jadwal</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Periode tanggal</span>
+                <input type="text" value="14 Des 2026 - 14 Jan 2027" aria-label="Rentang tanggal" class="w-full min-h-[40px] px-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Jam Happy Hour</span>
+                <input id="happy-hour-range" type="text" value="14.00 - 17.00" aria-label="Jam Happy Hour" class="w-full min-h-[40px] px-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs pt-xs">
+              <button type="button" class="day-chip min-h-[36px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">Sen</button>
+              <button type="button" class="day-chip min-h-[36px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">Sel</button>
+              <button type="button" class="day-chip min-h-[36px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">Rab</button>
+              <button type="button" class="day-chip min-h-[36px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">Kam</button>
+              <button type="button" class="day-chip min-h-[36px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">Jum</button>
+              <button type="button" class="day-chip min-h-[36px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">Sab</button>
+              <button type="button" class="day-chip min-h-[36px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">Min</button>
+            </div>
+          </div>
+
+          <!-- 6. Prioritas & Aktif -->
+          <div class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-outline-subtle">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">6. Prioritas</span>
+              <div class="flex items-center gap-xs">
+                <button id="prio-dec" type="button" aria-label="Kurangi prioritas" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[16px]">remove</span></button>
+                <span id="prio-val" data-design-text-token="label-lg" class="w-8 text-center font-label text-label-lg text-on-surface tabular-nums">10</span>
+                <button id="prio-inc" type="button" aria-label="Tambah prioritas" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[16px]">add</span></button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Aktif</span>
+              <button id="active-switch" type="button" role="switch" aria-checked="true" aria-label="Aktifkan promo" class="relative inline-flex items-center w-12 h-7 rounded-full bg-primary p-1 transition-colors duration-state-change">
+                <span class="w-5 h-5 rounded-full bg-surface translate-x-5 transition-transform duration-state-change"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <footer class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-outline-subtle">
+            <button type="button" class="min-h-[44px] px-lg rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Batal</span>
+            </button>
+            <button type="button" class="min-h-[44px] px-lg rounded-md bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-canvas transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Simpan Draf</span>
+            </button>
+            <button type="button" class="min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Aktifkan Promo</span>
+            </button>
+          </footer>
+        </section>
+
+        <!-- RIGHT: Light Gray Live Simulator Card -->
+        <aside aria-label="Simulasi Promo" class="bg-surface-tile rounded-2xl p-lg flex flex-col justify-between gap-lg">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Simulasi Promo</h2>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">calculate</span>
+            </header>
+
+            <!-- Time Simulation Toggle & Status Pill -->
+            <div class="bg-surface rounded-xl px-md py-sm shadow-sm flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <button id="sim-time-switch" type="button" role="switch" aria-checked="true" aria-label="Simulasikan pukul 15.00" class="relative inline-flex items-center w-11 h-6 rounded-full bg-primary p-0.5 transition-colors duration-state-change shrink-0">
+                  <span class="w-5 h-5 rounded-full bg-surface translate-x-5 transition-transform duration-state-change"></span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Simulasikan pukul 15.00</span>
+              </div>
+
+              <span id="sim-time-status" data-design-text-token="label-sm" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-success-text text-on-primary font-label text-label-sm leading-none">Promo berlaku</span>
+            </div>
+
+            <!-- Inner White Receipt Simulation Box -->
+            <div class="bg-surface rounded-xl p-lg shadow-sm flex flex-col gap-md">
+              <div class="flex items-center gap-sm pb-md border-b border-dashed border-outline">
+                <img src="IMG_B64" alt="Es Kopi Susu Aren (Large)" class="w-12 h-12 rounded-md object-cover bg-surface-tile shrink-0">
+                <div class="flex flex-col flex-1 min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Es Kopi Susu Aren (Large)</span>
+                  <span id="sim-qty-price" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">x2 @ Rp 32.000</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Subtotal</span>
+                  <span id="sim-subtotal" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Rp 64.000</span>
+                </div>
+                <div class="flex items-center justify-between gap-sm">
+                  <span id="sim-promo-label" data-design-text-token="body-md" class="font-body text-body-md text-status-success-text">Happy Hour 20%</span>
+                  <span id="sim-promo" data-design-text-token="label-md" class="font-label text-label-md text-status-success-text tabular-nums">-Rp 12.800</span>
+                </div>
+                <div class="flex items-baseline justify-between pt-sm border-t border-dashed border-outline">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dibayar pelanggan</span>
+                  <span id="sim-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Rp 51.200</span>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-surface-canvas px-md py-sm flex flex-col gap-xs text-on-surface-muted">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">inventory</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Pemakaian bahan</span>
+                </div>
+                <div id="sim-ingredients" class="grid grid-cols-2 gap-x-md gap-y-xs">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Biji Kopi</span>
+                    <span data-ing="kopi" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">36 gr</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Susu Segar</span>
+                    <span data-ing="susu" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">240 ml</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Gula Aren</span>
+                    <span data-ing="gula" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">50 ml</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Gelas</span>
+                    <span data-ing="gelas" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">2 pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Es Batu</span>
+                    <span data-ing="es" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">200 gr</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="sim-cycle-btn" type="button" class="w-full min-h-[44px] px-md rounded-md bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Ubah Keranjang Contoh</span>
+          </button>
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var UNIT_PRICE = 32000;
+      var sampleQtys = [2, 3, 4];
+      var sampleIdx = 0;
+      var isHappyHourActive = true;
+
+      var pctInput = document.getElementById('rule-percent');
+      var ruleHelper = document.getElementById('rule-helper');
+
+      var simQtyPrice = document.getElementById('sim-qty-price');
+      var simSubtotal = document.getElementById('sim-subtotal');
+      var simPromoLabel = document.getElementById('sim-promo-label');
+      var simPromo = document.getElementById('sim-promo');
+      var simTotal = document.getElementById('sim-total');
+      var cycleBtn = document.getElementById('sim-cycle-btn');
+      var simTimeSwitch = document.getElementById('sim-time-switch');
+      var simTimeStatus = document.getElementById('sim-time-status');
+
+      function formatRp(n) {
+        return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function updateSim() {
+        var pct = Math.min(100, Math.max(1, Number(pctInput ? pctInput.value : 20) || 20));
+        if (ruleHelper) {
+          ruleHelper.textContent = 'Diskon ' + pct + '% otomatis';
+        }
+
+        var qty = sampleQtys[sampleIdx];
+        var subtotal = qty * UNIT_PRICE;
+        var discount = isHappyHourActive ? Math.round(subtotal * (pct / 100)) : 0;
+        var total = subtotal - discount;
+
+        if (simQtyPrice) simQtyPrice.textContent = 'x' + qty + ' @ ' + formatRp(UNIT_PRICE);
+        if (simSubtotal) simSubtotal.textContent = formatRp(subtotal);
+        if (simPromo) {
+          simPromo.textContent = discount > 0 ? '-' + formatRp(discount) : 'Rp 0';
+          simPromo.classList.toggle('text-status-success-text', discount > 0);
+          simPromo.classList.toggle('text-on-surface-muted', discount === 0);
+        }
+        if (simPromoLabel) {
+          simPromoLabel.textContent = 'Happy Hour ' + pct + '%';
+          simPromoLabel.classList.toggle('text-status-success-text', discount > 0);
+          simPromoLabel.classList.toggle('text-on-surface-muted', discount === 0);
+        }
+        if (simTotal) simTotal.textContent = formatRp(total);
+
+        var ingMap = {
+          kopi: (18 * qty) + ' gr',
+          susu: (120 * qty) + ' ml',
+          gula: (25 * qty) + ' ml',
+          gelas: qty + ' pcs',
+          es: (100 * qty) + ' gr'
+        };
+        Object.keys(ingMap).forEach(function (k) {
+          var el = document.querySelector('[data-ing="' + k + '"]');
+          if (el) el.textContent = ingMap[k];
+        });
+      }
+
+      if (simTimeSwitch) {
+        simTimeSwitch.addEventListener('click', function () {
+          isHappyHourActive = !isHappyHourActive;
+          simTimeSwitch.setAttribute('aria-checked', isHappyHourActive ? 'true' : 'false');
+          simTimeSwitch.classList.toggle('bg-primary', isHappyHourActive);
+          simTimeSwitch.classList.toggle('bg-surface-container-high', !isHappyHourActive);
+          var knob = simTimeSwitch.querySelector('span');
+          if (knob) {
+            knob.classList.toggle('translate-x-5', isHappyHourActive);
+            knob.classList.toggle('translate-x-0', !isHappyHourActive);
+          }
+          if (simTimeStatus) {
+            simTimeStatus.textContent = isHappyHourActive ? 'Promo berlaku' : 'Di luar jam promo';
+            simTimeStatus.classList.toggle('bg-status-success-text', isHappyHourActive);
+            simTimeStatus.classList.toggle('text-on-primary', isHappyHourActive);
+            simTimeStatus.classList.toggle('bg-surface-container-high', !isHappyHourActive);
+            simTimeStatus.classList.toggle('text-on-surface-muted', !isHappyHourActive);
+          }
+          updateSim();
+        });
+      }
+
+      if (pctInput) pctInput.addEventListener('input', updateSim);
+      if (cycleBtn) {
+        cycleBtn.addEventListener('click', function () {
+          sampleIdx = (sampleIdx + 1) % sampleQtys.length;
+          updateSim();
+        });
+      }
+
+      // Interactive day chips
+      document.querySelectorAll('.day-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var isPrimary = chip.classList.contains('bg-primary');
+          chip.classList.toggle('bg-primary', !isPrimary);
+          chip.classList.toggle('text-on-primary', !isPrimary);
+          chip.classList.toggle('bg-surface-tile', isPrimary);
+          chip.classList.toggle('text-on-surface', isPrimary);
+        });
+      });
+
+      // Priority stepper
+      var prio = 10;
+      var prioVal = document.getElementById('prio-val');
+      var prioDec = document.getElementById('prio-dec');
+      var prioInc = document.getElementById('prio-inc');
+      if (prioDec) prioDec.addEventListener('click', function () { prio = Math.max(1, prio - 1); if (prioVal) prioVal.textContent = prio; });
+      if (prioInc) prioInc.addEventListener('click', function () { prio += 1; if (prioVal) prioVal.textContent = prio; });
+
+      // Active switch
+      var activeSwitch = document.getElementById('active-switch');
+      if (activeSwitch) {
+        activeSwitch.addEventListener('click', function () {
+          var checked = activeSwitch.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          activeSwitch.setAttribute('aria-checked', next ? 'true' : 'false');
+          activeSwitch.classList.toggle('bg-primary', next);
+          activeSwitch.classList.toggle('bg-surface-container-high', !next);
+          var knob = activeSwitch.querySelector('span');
+          if (knob) {
+            knob.classList.toggle('translate-x-5', next);
+            knob.classList.toggle('translate-x-0', !next);
+          }
+        });
+      }
+    })();
+  </script>
+
+</body></html>

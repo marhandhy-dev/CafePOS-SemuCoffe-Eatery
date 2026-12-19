@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Selisih Kas — CafePOS</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+      [hidden] { display: none !important; }
+    </style>
+    <link href="css/app.css" rel="stylesheet" />
+  </head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+<div class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-lg items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+<aside aria-label="Navigasi Admin" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg">
+<div class="flex flex-col gap-lg">
+<div class="px-sm pt-xs flex flex-col gap-xs">
+<span class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold" data-design-text-token="headline-lg">CafePOS</span>
+<span class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none" data-design-text-token="editorial-tagline">kopi dan dapur</span>
+</div>
+<nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-dasbor.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">dashboard</span>
+<span data-design-text-token="label-md">Dasbor</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="kasir.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">point_of_sale</span>
+<span data-design-text-token="label-md">Kasir</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-menu.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span data-design-text-token="label-md">Menu &amp; Resep</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-bahan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">shelves</span>
+<span data-design-text-token="label-md">Bahan &amp; Stok</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-promo.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">local_offer</span>
+<span data-design-text-token="label-md">Promo</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-transaksi.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span data-design-text-token="label-md">Transaksi</span>
+</a>
+<a aria-current="page" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md" href="admin-keuangan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span data-design-text-token="label-md">Keuangan</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-laporan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span data-design-text-token="label-md">Laporan</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-pengaturan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span>
+<span data-design-text-token="label-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+<div class="flex items-center gap-sm px-xs">
+<img alt="Pak Budi - Admin" class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0" id="nav-avatar" loading="lazy"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md" id="nav-nama">Pak Budi</span>
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm" id="nav-peran">Admin</span>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change" id="nav-keluar" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span>
+<span data-design-text-token="label-md">Keluar</span>
+</button>
+</div>
+</aside>
+
+<main class="flex flex-col gap-md min-w-0">
+
+<header class="flex flex-wrap items-center justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<div class="flex flex-wrap items-center gap-sm">
+<h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg" id="adm-judul">Selisih Kas</h1>
+<span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface-muted border border-outline-subtle shadow-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Hanya terlihat oleh Admin</span>
+</span>
+</div>
+<p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm" id="adm-tanggal">Senin, 14 Des 2026 - 14.30 WIB</p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm min-h-[44px]">
+<span aria-label="Wi-Fi terhubung" class="material-symbols-outlined text-[18px] text-on-surface">wifi</span>
+<span aria-hidden="true" class="text-outline-subtle">|</span>
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">14.30</span>
+</div>
+<button aria-label="Pengaturan cepat" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm hover:bg-surface-tile transition-colors duration-state-change" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+
+<div class="flex flex-wrap items-center justify-between gap-md">
+<nav aria-label="Sub-menu Keuangan" class="inline-flex items-center gap-xs bg-surface rounded-full p-xs shadow-sm">
+<a class="inline-flex items-center min-h-[40px] px-md rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-tile font-label text-label-md transition-colors duration-state-change" href="../keuangan/Keuangan.html">
+<span data-design-text-token="label-md">Ringkasan &amp; Beban</span>
+</a>
+<a aria-current="page" class="inline-flex items-center min-h-[40px] px-md rounded-full bg-primary text-on-primary font-label text-label-md" href="admin-selisih.html">
+<span data-design-text-token="label-md">Selisih Kas</span>
+</a>
+</nav>
+
+<div class="flex flex-wrap items-center gap-sm">
+<button class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-full bg-surface border border-outline-subtle text-on-surface font-label text-label-md shadow-sm hover:bg-surface-container-low transition-colors duration-state-change tabular-nums" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted">calendar_today</span>
+<span data-design-text-token="label-md">08 Des – 14 Des 2026</span>
+</button>
+<label class="inline-flex items-center gap-xs min-h-[44px] pl-md pr-sm rounded-full bg-surface border border-outline-subtle shadow-sm">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kasir</span>
+<select aria-label="Filter Kasir" class="border-0 bg-transparent py-xs pr-lg pl-xs font-label text-label-md text-on-surface focus:ring-0 focus:outline-none" id="filter-kasir">
+<option value="semua">Semua</option>
+<option value="Rina">Rina</option>
+<option value="Dina">Dina</option>
+</select>
+</label>
+<div aria-label="Filter Status" class="inline-flex items-center gap-xs bg-surface rounded-full p-xs border border-outline-subtle shadow-sm" role="group">
+<button class="status-chip min-h-[36px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" data-status-filter="semua" type="button">Semua</button>
+<button class="status-chip min-h-[36px] px-md rounded-full bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-status-filter="Lebih" type="button">Lebih</button>
+<button class="status-chip min-h-[36px] px-md rounded-full bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-status-filter="Kurang" type="button">Kurang</button>
+<button class="status-chip min-h-[36px] px-md rounded-full bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-status-filter="Pas" type="button">Pas</button>
+</div>
+</div>
+</div>
+
+<section aria-label="Ringkasan Selisih Kas" class="grid grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+<article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Selisih</span>
+<span class="font-headline text-headline-md text-status-error tabular-nums" data-design-text-token="headline-md">-Rp 5.000</span>
+</article>
+<article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Shift Kurang</span>
+<span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1</span>
+</article>
+<article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Shift Lebih</span>
+<span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1</span>
+</article>
+<article class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-xs h-full">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Shift Pas</span>
+<span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">3</span>
+</article>
+</section>
+
+<div class="flex-1 grid grid-cols-1 xl:grid-cols-[1fr_288px] gap-md items-start">
+
+<section aria-label="Daftar Selisih Kas per Shift" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md min-w-0">
+<div class="flex items-center justify-between gap-sm">
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Riwayat Tutup Shift</h2>
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pilih baris untuk melihat rincian</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-subtle text-on-surface-muted">
+<th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Shift</th>
+<th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Kasir</th>
+<th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Dibuka</th>
+<th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Ditutup</th>
+<th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Modal Awal</th>
+<th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Kas Diharapkan</th>
+<th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Kas Dihitung</th>
+<th class="py-sm px-xs font-label text-label-sm text-right whitespace-nowrap">Selisih</th>
+<th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Status</th>
+<th class="py-sm px-xs font-label text-label-sm whitespace-nowrap">Catatan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-subtle" id="shift-table-body">
+<tr class="shift-row bg-surface-container-low cursor-pointer transition-colors duration-state-change" data-kasir="Rina" data-shift-id="5" data-status="Kurang">
+<td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#5</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Rina</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">08.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">404.700</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">399.700</td>
+<td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums whitespace-nowrap">-5.000</td>
+<td class="py-sm px-xs whitespace-nowrap">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Kurang</span>
+</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">salah kembalian</td>
+</tr>
+<tr class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change" data-kasir="Dina" data-shift-id="4" data-status="Lebih">
+<td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#4</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Dina</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">22.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">560.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">562.000</td>
+<td class="py-sm px-xs font-label text-label-md text-on-status-warning text-right tabular-nums whitespace-nowrap">+2.000</td>
+<td class="py-sm px-xs whitespace-nowrap">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-status-warning/20 text-on-status-warning font-label text-label-sm">Lebih</span>
+</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+</tr>
+<tr class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change" data-kasir="Rina" data-shift-id="3" data-status="Pas">
+<td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#3</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Rina</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">08.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">485.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">485.000</td>
+<td class="py-sm px-xs font-label text-label-md text-on-surface-muted text-right tabular-nums whitespace-nowrap">0</td>
+<td class="py-sm px-xs whitespace-nowrap">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface-muted font-label text-label-sm">Pas</span>
+</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+</tr>
+<tr class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change" data-kasir="Dina" data-shift-id="2" data-status="Pas">
+<td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#2</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Dina</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">22.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">610.500</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">610.500</td>
+<td class="py-sm px-xs font-label text-label-md text-on-surface-muted text-right tabular-nums whitespace-nowrap">0</td>
+<td class="py-sm px-xs whitespace-nowrap">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface-muted font-label text-label-sm">Pas</span>
+</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+</tr>
+<tr class="shift-row hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change" data-kasir="Rina" data-shift-id="1" data-status="Pas">
+<td class="py-sm px-xs font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">#1</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface whitespace-nowrap">Rina</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">08.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">16.00</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">300.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">420.000</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap">420.000</td>
+<td class="py-sm px-xs font-label text-label-md text-on-surface-muted text-right tabular-nums whitespace-nowrap">0</td>
+<td class="py-sm px-xs whitespace-nowrap">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface-muted font-label text-label-sm">Pas</span>
+</td>
+<td class="py-sm px-xs font-body text-body-sm text-on-surface-muted whitespace-nowrap">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<aside aria-label="Detail Shift Terpilih" class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md">
+<div class="flex items-start justify-between gap-sm">
+<div class="flex flex-col gap-xs">
+<h2 class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md" id="drawer-title">Shift #5</h2>
+<p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm" id="drawer-meta">Rina • 08.00 – 16.00</p>
+</div>
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm" id="drawer-badge">Kurang</span>
+</div>
+
+<div class="rounded-lg bg-surface-container-low border border-outline-subtle p-md flex flex-col gap-sm">
+<div class="flex items-center justify-between gap-sm">
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Modal awal</span>
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md" id="drawer-modal">Rp 300.000</span>
+</div>
+<div class="flex items-center justify-between gap-sm">
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">+ Penjualan tunai</span>
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md" id="drawer-tunai">Rp 104.700</span>
+</div>
+<div class="border-t border-dashed border-outline pt-sm flex items-center justify-between gap-sm">
+<span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">= Kas diharapkan</span>
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md" id="drawer-diharapkan">Rp 404.700</span>
+</div>
+<div class="flex items-center justify-between gap-sm pt-xs">
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Uang fisik</span>
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md" id="drawer-fisik">Rp 399.700</span>
+</div>
+<div class="border-t border-dashed border-outline pt-sm flex items-center justify-between gap-sm">
+<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Selisih</span>
+<span class="font-title text-title-md text-status-error tabular-nums" data-design-text-token="title-md" id="drawer-selisih">-Rp 5.000</span>
+</div>
+</div>
+
+<div class="flex flex-col gap-xs">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Catatan Kasir</span>
+<p class="font-body text-body-md text-on-surface bg-surface-canvas rounded-md px-md py-sm" data-design-text-token="body-md" id="drawer-catatan">salah kembalian</p>
+</div>
+
+<div class="flex flex-col gap-sm pt-sm border-t border-outline-subtle">
+<div class="flex items-start gap-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-status-info shrink-0 mt-xs">info</span>
+<p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Pesanan QRIS dan kartu tidak dihitung dalam kas laci.</p>
+</div>
+<div class="flex items-start gap-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0 mt-xs">verified_user</span>
+<p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Selisih bersifat informasi pengendalian dan tidak otomatis menjadi beban.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+
+    <script src="js/config.js"></script>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/pages/admin-selisih.js" type="module"></script>
+  </body>
+</html>

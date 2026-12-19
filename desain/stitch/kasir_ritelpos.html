@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-receipt-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] lg:h-[1024px] lg:overflow-hidden w-full p-md lg:p-lg flex flex-col gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-screen">
+
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-md px-xs shrink-0">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-baseline gap-sm">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight font-bold">CafePOS</h1>
+          <span data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted">kopi dan dapur</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+          Hai, Rina. Siap melayani pesanan?
+        </p>
+      </div>
+
+      <!-- Status Bar Top-Right -->
+      <div class="flex flex-wrap items-center gap-sm">
+        <div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-surface" aria-label="Wi-Fi terhubung">wifi</span>
+          <span class="text-outline-subtle" aria-hidden="true">|</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">14.30</span>
+        </div>
+
+        <button type="button" aria-label="Pengaturan kasir" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+
+        <span data-design-text-token="label-md" class="inline-flex items-center min-h-[44px] px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm tabular-nums">Shift terbuka 08.00 - Modal Rp 300.000</span>
+
+        <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Tutup Shift</button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Workspace: Left Catalog (62%) | Right Receipt Cart (38%) | Far-Right Icon Rail -->
+    <main class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1.55fr_0.95fr_60px] gap-md items-stretch">
+
+      <!-- LEFT PANEL: Search, Categories, Scrollable 3-Column Menu Grid -->
+      <section aria-label="Katalog Menu" class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md min-h-0">
+        <!-- Search & Favorite Row -->
+        <div class="flex items-center gap-sm shrink-0">
+          <label class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="product-search" type="search" placeholder="Cari menu" class="w-full min-h-[44px] pl-2xl pr-md py-sm rounded-full bg-surface-canvas border border-transparent font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+          </label>
+          <button type="button" aria-label="Menu favorit" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-canvas text-status-error hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <nav aria-label="Kategori menu" class="flex items-center gap-sm overflow-x-auto pb-xs shrink-0">
+          <button type="button" data-category="Semua" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Semua</span>
+          </button>
+          <button type="button" data-category="Kopi" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Kopi</span>
+          </button>
+          <button type="button" data-category="Non-Kopi" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Non-Kopi</span>
+          </button>
+          <button type="button" data-category="Makanan Berat" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Makanan Berat</span>
+          </button>
+          <button type="button" data-category="Snack" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Snack</span>
+          </button>
+          <button type="button" data-category="Pastry &amp; Roti" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Pastry &amp; Roti</span>
+          </button>
+          <button type="button" data-category="Promo" class="category-chip shrink-0 inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Promo</span>
+          </button>
+        </nav>
+
+        <!-- Section Heading -->
+        <div class="flex items-center justify-between gap-md shrink-0">
+          <h2 id="catalog-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kopi</h2>
+        </div>
+
+        <!-- Menu Grid: 3 Columns (Scrollable independently) -->
+        <div class="flex-1 min-h-0 overflow-y-auto pr-xs">
+          <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-md items-stretch">
+
+          <!-- 1. Americano -->
+          <article data-product-card data-cat="Kopi" data-name="Americano" data-price="24000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="IMG_B64" alt="Americano" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Americano</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Espresso ganda dengan air mineral</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 24.000</span>
+              <button type="button" data-add-item="Americano" aria-label="Tambah Americano" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Es Kopi Susu Aren -->
+          <article data-product-card data-cat="Kopi|Promo" data-name="Es Kopi Susu Aren" data-price="28000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa87TkXLfMy7klRUKSvA-gC0CSdhVPGokvuNlgAspZTMvhlJ7X5QxW5JHjTB9Td3cC3ZwFkLWZoyHX4ReaAPlni4H6z-tzwCcQ9fNkNydmZI1I_leCpBpUF4dlqlzVe4V6xONozvuSgfjG9eA5FrZrq7SDetkGRaB5uPHnR0WAvaM8NDFTdnSr8GnCY-UQ2r7IXODVpjtVYZhE0XXOU0E4uFubC-FHk0g84ym6RVfsbEhrxL-iQ-Ilxg" alt="Es Kopi Susu Aren" class="w-full h-full object-cover">
+                <span data-design-text-token="label-sm" class="absolute top-sm left-sm inline-flex items-center px-sm py-xs rounded-full bg-status-error text-on-status-error font-label text-label-sm leading-none">Happy Hour -20%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Es Kopi Susu Aren</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Espresso, susu segar, gula aren</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 28.000</span>
+              <button type="button" data-add-item="Es Kopi Susu Aren" aria-label="Tambah Es Kopi Susu Aren" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Vanilla Latte -->
+          <article data-product-card data-cat="Kopi" data-name="Vanilla Latte" data-price="30000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWz-EUokKw60iP6HoT1nGarsKQ7jFW_i7bU87mWk_qWlb59bRlMDbm42vXGdpbikHZzaf_PO7Q-8doZXDDL_Y3eaZDuynOS7ajNXkCQ1jPr5WrY6hthYSt38CLvMuh5f4BMCfECq-aipCVLZ4rBKP5ENUVgl_DyT-RWKgDZP2HjLTsx7HLEMmgKU1pG9rlWZfY9KJObo7dv26hEso6FdmJ_9v01O8nCn3MuRR581_TxExyoNFFP7-9MBcoN0o" alt="Vanilla Latte" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Vanilla Latte</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Espresso, susu steamed, sirup vanila</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 30.000</span>
+              <button type="button" data-add-item="Vanilla Latte" aria-label="Tambah Vanilla Latte" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Matcha Latte -->
+          <article data-product-card data-cat="Non-Kopi|Promo" data-name="Matcha Latte" data-price="30000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG2yWTk85wBf_eRJahY6MrsdpWWWKPVog5QcvTaTEiVzOGJ6xT_v-6XQtuFNIue4gt4u1SrvTTS5KhASccyuplYjPJ1MtqLaFs5AvKxc75YRdM0e6dgMMdL0ic-vmSTzWYlhnQrap69EvtvGZ6RssbgLMR4en--D1xt0_9zJob25tKs4Vf4UsbToSvnPw9TbtOMLNrsqtCe-86hUB_yOUhG4KOWnjCNcwGt13kA2KA0P3J4RnEdR3RqbAC" alt="Matcha Latte" class="w-full h-full object-cover">
+                <span data-design-text-token="label-sm" class="absolute top-sm left-sm inline-flex items-center px-sm py-xs rounded-full bg-surface text-on-surface font-label text-label-sm leading-none shadow-sm">Harga Member</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Matcha Latte</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Matcha ceremonial dengan susu</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 30.000</span>
+              <button type="button" data-add-item="Matcha Latte" aria-label="Tambah Matcha Latte" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Cokelat Dingin -->
+          <article data-product-card data-cat="Non-Kopi" data-name="Cokelat Dingin" data-price="27000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy43s-ZwUSaNZYn2ol0s_vF0mhcPpAvt6gECSuQ6_tAtiNfb88IQbr6EofZOgu6ctK0r6iWvlmq0v19Gx8wtIT-AI5E0JdMrpgTss7Q5bM1xAKgO4AxgPhpjj--5nHklfgQWdBbJuyLLnGZd_otIdk2xLlF3uMxr0UgS-XAaKYssWbGEjHLl8FYvtBLG5di2XZY8_edcmP8VWVxjuXJDxbuEgi2secs8K5VYdsH-gjEb7vpGIbwxZYo1A70Y22" alt="Cokelat Dingin" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Cokelat Dingin</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Dark cocoa premium dengan es</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 27.000</span>
+              <button type="button" data-add-item="Cokelat Dingin" aria-label="Tambah Cokelat Dingin" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Croissant Butter -->
+          <article data-product-card data-cat="Pastry &amp; Roti|Promo" data-name="Croissant Butter" data-price="22000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1lRr3_qurW_g8PgkYMpYRGof6e7i1EPbM2cGY_39FtMLDl6Z8gVkDYTHNKI-OSxey4YNQD_nFhG98Gv5nX05Dg6H842CsuJGpgALj3Whr7x-maSuQMw7lhK10ooe_ZP4H6uu0NW6LJTCrRqJSUcCHk-Q73D6w7RZay8aDSaQqPcH9emxoCRz9QvfeObJJZ_0SpB76z7XftTt6ZR6CRIt4x78vjBnS8f4-cRG7f5Us02lDTVry3FiW1g" alt="Croissant Butter" class="w-full h-full object-cover">
+                <span data-design-text-token="label-sm" class="absolute top-sm left-sm inline-flex items-center px-sm py-xs rounded-full bg-status-error text-on-status-error font-label text-label-sm leading-none">Beli 2 Gratis 1</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Croissant Butter</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Croissant panggang mentega renyah</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 22.000</span>
+              <button type="button" data-add-item="Croissant Butter" aria-label="Tambah Croissant Butter" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 7. Roti Bakar Cokelat -->
+          <article data-product-card data-cat="Pastry &amp; Roti|Promo" data-name="Roti Bakar Cokelat" data-price="22000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPlKsAkribxPZBGFA3wce036EIKb9911QdPkuTfKPxNDnJ8JJAit0uLQb1nVYdkv2cFT_RKzXhVEZaqPR6TQfDk7U-ej1ggctKmvtpjrp55gHOVqtZeBSycMkHWHRWyuCMdeaUbl8WhsA3CmjBNNeAlPFwy0u2jblNtByr3pv38gldsacz1QXbnFm4Q6WSiefYtX2Q9fEdEEOoKk-qF8gMGeag7SEFkoe8j5uHuuc-aYBLvi5NQmGxkWM" alt="Roti Bakar Cokelat" class="w-full h-full object-cover">
+                <span data-design-text-token="label-sm" class="absolute top-sm left-sm inline-flex items-center px-sm py-xs rounded-full bg-status-info text-on-status-info font-label text-label-sm leading-none">Paket Hemat</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Roti Bakar Cokelat</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Roti panggang selai cokelat lumer</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 22.000</span>
+              <button type="button" data-add-item="Roti Bakar Cokelat" aria-label="Tambah Roti Bakar Cokelat" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 8. Kentang Goreng -->
+          <article data-product-card data-cat="Snack" data-name="Kentang Goreng" data-price="20000" class="flex flex-col justify-between gap-md rounded-xl p-md bg-surface-container-low hover:bg-surface-canvas transition-colors duration-state-change">
+            <div class="flex flex-col gap-sm">
+              <div class="relative bg-surface-tile rounded-lg aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdkq6EDkTT2rLeTp_gu2p61gJ6hGmdVcEoYldlXPoWrNQD0LQ3Qb7CA1Zy1qWXZFpfsWO9KvOvVymbj4Fw7ZOqaF3EKTxGoD5sfoABPiqI7cVcxn81GibcmyBPjYRdcaKEVUXIQIeRPKxEZb-TKwijkAVRxvM-X6peyzV2Iv9s23bF_LIitUTwJfuwIHFhPxqwxzsXb-zZJQgXaaCrX1_WdVFGSR4wxipAAGaYjChNHUBbTC_abeWu-jtndsA" alt="Kentang Goreng" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug text-balance">Kentang Goreng</h3>
+                <div class="flex items-center gap-xs">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-0.5 rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm leading-none">Sisa 9 porsi</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md h-[44px] rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums">Rp 20.000</span>
+              <button type="button" data-add-item="Kentang Goreng" aria-label="Tambah Kentang Goreng" class="inline-flex items-center justify-center w-[56px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Thermal Paper Receipt Cart Card (38%) -->
+      <aside aria-label="Struk Transaksi" class="flex flex-col min-h-0 filter drop-shadow-[0_12px_28px_rgba(17,17,17,0.08)]">
+        <div class="flex-1 min-h-0 bg-[#FCFBF8] rounded-t-2xl p-lg pb-md flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-md min-h-0 flex-1">
+            <!-- Receipt Header -->
+            <header class="flex flex-col gap-sm pb-md border-b border-dashed border-outline shrink-0">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="title-md" class="font-receipt-mono text-title-md font-semibold text-on-surface tracking-tight">TRX261214-00001</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">[Kasir] Rina</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-receipt-mono text-body-sm text-on-surface-muted">Senin, 14 Des 2026 - 14.30 WIB</p>
+              </div>
+
+              <!-- Order Type Segmented Control & Table Field -->
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div role="group" aria-label="Tipe pesanan" class="inline-flex items-center p-1 rounded-full bg-surface-tile">
+                  <button type="button" data-order-type="Dine-in" aria-pressed="true" class="order-type-btn inline-flex items-center justify-center min-h-[36px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">Dine-in</button>
+                  <button type="button" data-order-type="Take away" aria-pressed="false" class="order-type-btn inline-flex items-center justify-center min-h-[36px] px-md rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Take away</button>
+                </div>
+
+                <label id="table-field-wrap" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-full bg-surface-canvas border border-outline-subtle focus-within:border-primary focus-within:bg-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">table_restaurant</span>
+                  <input id="table-input" type="text" value="Meja A3" aria-label="Nomor meja" class="w-[68px] bg-transparent border-0 p-0 font-label text-label-md text-on-surface focus:ring-0 focus:outline-none">
+                </label>
+              </div>
+
+              <!-- Member Chip Button -->
+              <div>
+                <button id="member-chip-btn" type="button" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span id="member-chip-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                  <span id="member-chip-text" data-design-text-token="label-md" class="font-label text-label-md">+ Tambah Member</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Cart Items List -->
+            <div id="cart-items" class="flex flex-col gap-md flex-1 min-h-0 overflow-y-auto pr-xs">
+
+              <!-- Item 1: Es Kopi Susu Aren x2 -->
+              <div data-cart-row="Es Kopi Susu Aren" class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex-1 min-w-0">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Es Kopi Susu Aren</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Large, Normal</p>
+                  </div>
+                  <div class="flex items-center gap-xs shrink-0">
+                    <button type="button" data-qty-dec="Es Kopi Susu Aren" aria-label="Kurangi Es Kopi Susu Aren" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span data-qty-val data-design-text-token="label-md" class="w-6 text-center font-receipt-mono text-label-md font-medium text-on-surface">2</span>
+                    <button type="button" data-qty-inc="Es Kopi Susu Aren" aria-label="Tambah Es Kopi Susu Aren" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <span data-line-total data-design-text-token="label-md" class="w-24 text-right font-receipt-mono text-label-md font-medium text-on-surface">Rp 64.000</span>
+                  <button type="button" data-remove-item="Es Kopi Susu Aren" aria-label="Hapus Es Kopi Susu Aren" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full text-on-surface-muted hover:text-status-error hover:bg-status-error-surface transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between pr-2xl">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text">Happy Hour 20%</span>
+                  <span data-design-text-token="body-sm" class="font-receipt-mono text-body-sm text-status-success-text">-Rp 12.800</span>
+                </div>
+              </div>
+
+              <!-- Item 2: Croissant Butter x3 -->
+              <div data-cart-row="Croissant Butter" class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex-1 min-w-0">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Croissant Butter</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Original, Hangat</p>
+                  </div>
+                  <div class="flex items-center gap-xs shrink-0">
+                    <button type="button" data-qty-dec="Croissant Butter" aria-label="Kurangi Croissant Butter" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span data-qty-val data-design-text-token="label-md" class="w-6 text-center font-receipt-mono text-label-md font-medium text-on-surface">3</span>
+                    <button type="button" data-qty-inc="Croissant Butter" aria-label="Tambah Croissant Butter" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <span data-line-total data-design-text-token="label-md" class="w-24 text-right font-receipt-mono text-label-md font-medium text-on-surface">Rp 66.000</span>
+                  <button type="button" data-remove-item="Croissant Butter" aria-label="Hapus Croissant Butter" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full text-on-surface-muted hover:text-status-error hover:bg-status-error-surface transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between pr-2xl">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-success-text">Beli 2 Gratis 1</span>
+                  <span data-design-text-token="body-sm" class="font-receipt-mono text-body-sm text-status-success-text">-Rp 22.000</span>
+                </div>
+              </div>
+
+              <!-- Empty Cart State (shown when all items are removed) -->
+              <div id="cart-empty-state" hidden class="flex-1 flex flex-col items-center justify-center text-center gap-md py-xl px-md">
+                <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <circle cx="48" cy="48" r="44" fill="#F3F3F4"></circle>
+                  <path d="M30 38h28v22a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10V38Z" fill="#FFFFFF" stroke="#C6C6C7" stroke-width="2"></path>
+                  <path d="M58 43h5a5 5 0 0 1 0 10h-5" stroke="#C6C6C7" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M38 30c0-3 2-4 2-7M46 28c0-3 2-4 2-7M54 30c0-3 2-4 2-7" stroke="#C6C6C7" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M26 73h44" stroke="#E2E2E3" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[220px] text-pretty">Keranjang kosong. Pilih menu untuk memulai pesanan.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Receipt Summary & Bottom Actions -->
+          <div class="flex flex-col gap-md pt-md border-t border-dashed border-outline">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Subtotal</span>
+                <span id="summary-subtotal" data-design-text-token="label-md" class="font-receipt-mono text-label-md font-medium text-on-surface">Rp 130.000</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-status-success-text">Diskon</span>
+                <span id="summary-discount" data-design-text-token="label-md" class="font-receipt-mono text-label-md font-medium text-status-success-text">-Rp 34.800</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Pajak 10%</span>
+                <span id="summary-tax" data-design-text-token="label-md" class="font-receipt-mono text-label-md font-medium text-on-surface">Rp 9.520</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Pembulatan</span>
+                <span id="summary-rounding" data-design-text-token="label-md" class="font-receipt-mono text-label-md font-medium text-on-surface">-Rp 20</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-sm border-t border-dashed border-outline">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total</span>
+                <span id="summary-total" data-design-text-token="headline-lg" class="font-receipt-mono text-[24px] leading-[30px] font-bold text-on-surface tracking-tight">Rp 104.700</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-sm">
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md bg-surface-tile text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tahan</span>
+              </button>
+              <button id="pay-button" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 active:scale-[0.99] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span id="pay-button-label" data-design-text-token="label-lg" class="font-receipt-mono text-label-lg font-semibold">Bayar Rp 104.700</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thermal Paper Zig-Zag Bottom Edge -->
+        <svg class="w-full h-[12px] shrink-0 block" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true">
+          <polygon fill="#FCFBF8" points="0,0 360,0 350,12 340,0 330,12 320,0 310,12 300,0 290,12 280,0 270,12 260,0 250,12 240,0 230,12 220,0 210,12 200,0 190,12 180,0 170,12 160,0 150,12 140,0 130,12 120,0 110,12 100,0 90,12 80,0 70,12 60,0 50,12 40,0 30,12 20,0 10,12 0,0"></polygon>
+        </svg>
+      </aside>
+
+      <!-- FAR-RIGHT VERTICAL ICON RAIL -->
+      <aside aria-label="Menu cepat kasir" class="hidden lg:flex flex-col items-center justify-end gap-md pb-sm">
+        <div class="bg-surface rounded-2xl p-sm shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col items-center gap-md">
+          <!-- Notification Bell with Red Dot -->
+          <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-canvas text-on-surface hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-status-error"></span>
+          </button>
+
+          <!-- User Avatar + Star Points -->
+          <div class="flex flex-col items-center gap-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdu4X40hN0zADB-PXW0w7CO_QWxpiWWO5HQQhqTvdQHCji47X_judS2lTXqdW2GQKitpzp5GjZhVoQ69HYXD1CO2k9NDJsSXVPysU6w_Txw1AcXV4zFNnRoppeH_ztOY24M3zOaNrY8Dp_L9YPySTYWEKMZ0y6wdpapR7u8A4nqTC7mPKk6rF7LEPT1JTXMyjBiumlm68bTs6BPklcIm_6dQr4Ii1KZKv2ylmklmDVOucehOec" alt="Rina (Kasir)" class="w-[44px] h-[44px] rounded-full object-cover border border-outline-subtle">
+            <div class="flex items-center gap-0.5 text-on-surface">
+              <span class="material-symbols-outlined text-[14px] text-status-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">120</span>
+            </div>
+          </div>
+
+          <!-- Wallet / Cash Drawer -->
+          <button type="button" aria-label="Laci kas dan pembayaran" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-canvas text-on-surface hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          </button>
+
+          <!-- Black Rounded Home Button -->
+          <button type="button" aria-label="Beranda kasir" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-primary text-on-primary hover:opacity-90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </button>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <!-- LOW STOCK WARNING TOAST -->
+  <div id="low-stock-toast" role="status" aria-live="polite" class="fixed bottom-lg left-1/2 -translate-x-1/2 z-30 flex items-center gap-sm bg-primary text-on-primary rounded-full pl-md pr-sm py-xs min-h-[44px] shadow-[0_12px_32px_rgba(17,17,17,0.18)]">
+    <span class="material-symbols-outlined text-[20px] text-status-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+    <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Bahan Croissant tinggal 6 pcs</span>
+    <button type="button" onclick="document.getElementById(&#39;low-stock-toast&#39;).setAttribute(&#39;hidden&#39;,&#39;&#39;)" aria-label="Tutup peringatan bahan" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-full text-on-primary hover:opacity-80 transition-opacity duration-state-change">
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // Category filter chips
+      var chips = document.querySelectorAll('.category-chip');
+      var cards = document.querySelectorAll('[data-product-card]');
+      var heading = document.getElementById('catalog-heading');
+      var searchInput = document.getElementById('product-search');
+      var currentCategory = 'Semua';
+
+      function filterProducts() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-cat') || '').split('|');
+          var name = (card.getAttribute('data-name') || '').toLowerCase();
+          var catMatch = currentCategory === 'Semua' || cats.indexOf(currentCategory) !== -1;
+          var searchMatch = !q || name.indexOf(q) !== -1;
+          card.hidden = !(catMatch && searchMatch);
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentCategory = chip.getAttribute('data-category');
+          chips.forEach(function (c) {
+            var active = c === chip;
+            c.classList.toggle('bg-primary', active);
+            c.classList.toggle('text-on-primary', active);
+            c.classList.toggle('bg-surface-tile', !active);
+            c.classList.toggle('text-on-surface', !active);
+          });
+          if (heading) {
+            heading.textContent = currentCategory === 'Semua' ? 'Semua Menu' : currentCategory;
+          }
+          filterProducts();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterProducts);
+      }
+
+      // Order type segmented control ("Dine-in" / "Take away")
+      var orderTypeBtns = document.querySelectorAll('.order-type-btn');
+      var tableFieldWrap = document.getElementById('table-field-wrap');
+      orderTypeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var type = btn.getAttribute('data-order-type');
+          orderTypeBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-muted', !active);
+          });
+          if (tableFieldWrap) {
+            tableFieldWrap.classList.toggle('opacity-40', type === 'Take away');
+          }
+        });
+      });
+
+      // Member chip toggle ("+ Tambah Member" <-> "Budi Santoso - 120 poin")
+      var memberBtn = document.getElementById('member-chip-btn');
+      var memberText = document.getElementById('member-chip-text');
+      var memberIcon = document.getElementById('member-chip-icon');
+      var memberActive = false;
+
+      if (memberBtn && memberText && memberIcon) {
+        memberBtn.addEventListener('click', function () {
+          memberActive = !memberActive;
+          memberText.textContent = memberActive ? 'Budi Santoso - 120 poin' : '+ Tambah Member';
+          memberIcon.textContent = memberActive ? 'star' : 'person_add';
+          memberBtn.classList.toggle('bg-primary', memberActive);
+          memberBtn.classList.toggle('text-on-primary', memberActive);
+          memberBtn.classList.toggle('bg-surface-tile', !memberActive);
+          memberBtn.classList.toggle('text-on-surface', !memberActive);
+        });
+      }
+
+      // Cart empty state & item removal
+      var cartItemsEl = document.getElementById('cart-items');
+      var emptyStateEl = document.getElementById('cart-empty-state');
+      var payBtnLabel = document.getElementById('pay-button-label');
+
+      function formatRp(n) {
+        return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function syncCartState() {
+        var remaining = cartItemsEl ? cartItemsEl.querySelectorAll('[data-cart-row]') : [];
+        var isEmpty = remaining.length === 0;
+        if (emptyStateEl) emptyStateEl.hidden = !isEmpty;
+        if (isEmpty) {
+          document.getElementById('summary-subtotal').textContent = 'Rp 0';
+          document.getElementById('summary-discount').textContent = 'Rp 0';
+          document.getElementById('summary-tax').textContent = 'Rp 0';
+          document.getElementById('summary-rounding').textContent = 'Rp 0';
+          document.getElementById('summary-total').textContent = 'Rp 0';
+          if (payBtnLabel) payBtnLabel.textContent = 'Bayar Rp 0';
+        }
+      }
+
+      if (cartItemsEl) {
+        cartItemsEl.addEventListener('click', function (e) {
+          var removeBtn = e.target.closest('[data-remove-item]');
+          if (removeBtn) {
+            var row = removeBtn.closest('[data-cart-row]');
+            if (row) row.remove();
+            syncCartState();
+            return;
+          }
+          var decBtn = e.target.closest('[data-qty-dec]');
+          if (decBtn) {
+            var rowDec = decBtn.closest('[data-cart-row]');
+            var qtyEl = rowDec && rowDec.querySelector('[data-qty-val]');
+            if (qtyEl) {
+              var next = parseInt(qtyEl.textContent, 10) - 1;
+              if (next <= 0) {
+                rowDec.remove();
+              } else {
+                qtyEl.textContent = String(next);
+              }
+              syncCartState();
+            }
+            return;
+          }
+          var incBtn = e.target.closest('[data-qty-inc]');
+          if (incBtn) {
+            var rowInc = incBtn.closest('[data-cart-row]');
+            var qtyIncEl = rowInc && rowInc.querySelector('[data-qty-val]');
+            if (qtyIncEl) {
+              qtyIncEl.textContent = String(parseInt(qtyIncEl.textContent, 10) + 1);
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

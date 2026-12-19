@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Pengaturan — CafePOS</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <style>
+      .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+      [hidden] { display: none !important; }
+    </style>
+    <link href="css/app.css" rel="stylesheet" />
+  </head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+<div class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-lg items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+<aside aria-label="Navigasi Admin" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg">
+<div class="flex flex-col gap-lg">
+<div class="px-sm pt-xs flex flex-col gap-xs">
+<span class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold" data-design-text-token="headline-lg">CafePOS</span>
+<span class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none" data-design-text-token="editorial-tagline">kopi dan dapur</span>
+</div>
+<nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-dasbor.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Dasbor</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="kasir.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">point_of_sale</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Kasir</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-menu.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Menu &amp; Resep</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-bahan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">shelves</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Bahan &amp; Stok</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-promo.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">local_offer</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Promo</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-transaksi.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Transaksi</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-keuangan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Keuangan</span>
+</a>
+<a class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change" href="admin-laporan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Laporan</span>
+</a>
+<a aria-current="page" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md" href="admin-pengaturan.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+<div class="flex items-center gap-sm px-xs">
+<img alt="Pak Budi - Admin" class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0" id="nav-avatar" loading="lazy"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md" id="nav-nama">Pak Budi</span>
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm" id="nav-peran">Admin</span>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change" id="nav-keluar" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Keluar</span>
+</button>
+</div>
+</aside>
+
+<main class="flex flex-col gap-lg min-w-0 pb-2xl">
+
+<header class="flex flex-wrap items-center justify-between gap-md">
+<div class="flex flex-col gap-xs">
+<h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg" id="adm-judul">Pengaturan</h1>
+<p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm" id="adm-tanggal">Senin, 14 Des 2026 - 14.30 WIB</p>
+</div>
+<div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm min-h-[44px]">
+<span aria-label="Wi-Fi terhubung" class="material-symbols-outlined text-[18px] text-on-surface">wifi</span>
+<span aria-hidden="true" class="text-outline-subtle">|</span>
+<span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">14.30</span>
+</div>
+</header>
+
+<section aria-label="Daftar pengaturan kafe" class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch">
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">storefront</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Identitas Kafe</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Informasi kafe yang tampil pada struk pesanan</p>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="store-name">Nama kafe</label>
+<input class="w-full min-h-[44px] px-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" id="store-name" type="text" value="CafePOS — Kopi &amp; Dapur"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="store-address">Alamat</label>
+<input class="w-full min-h-[44px] px-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" id="store-address" type="text" value="Jl. Melati Raya No. 18, Jakarta Selatan"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="receipt-footer">Teks footer struk</label>
+<input class="w-full min-h-[44px] px-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" id="receipt-footer" type="text" value="Terima kasih telah berkunjung!"/>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">percent</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pajak Restoran</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pengaturan tarif pajak daerah dan cara perhitungan harga</p>
+</div>
+</div>
+<div class="flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="tax-rate">Tarif pajak</label>
+<div class="relative flex items-center">
+<input class="w-full min-h-[44px] pl-md pr-xl rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="tax-rate" max="100" min="0" type="number" value="10"/>
+<span class="absolute right-md font-label text-label-md text-on-surface-muted pointer-events-none" data-design-text-token="label-md">%</span>
+</div>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Sesuaikan dengan peraturan daerah</p>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Skema harga menu</span>
+<div aria-label="Skema harga pajak" class="grid grid-cols-1 sm:grid-cols-2 gap-xs p-xs rounded-lg bg-surface-tile" role="radiogroup">
+<button aria-checked="false" class="min-h-[44px] px-sm rounded-md text-on-surface font-label text-label-sm transition-colors duration-state-change" data-tax-mode="exclusive" role="radio" type="button">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Harga belum termasuk pajak</span>
+</button>
+<button aria-checked="true" class="min-h-[44px] px-sm rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" data-tax-mode="inclusive" role="radio" type="button">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Harga sudah termasuk pajak</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">calculate</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pembulatan</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Penyesuaian otomatis pecahan uang kembalian</p>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="rounding-rule">Kelipatan pembulatan</label>
+<select class="w-full min-h-[44px] px-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" id="rounding-rule">
+<option value="none">Tidak ada</option>
+<option selected="" value="100">Rp100</option>
+<option value="500">Rp500</option>
+</select>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pembulatan diterapkan otomatis pada pembayaran tunai di kasir.</p>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">loyalty</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Poin Member</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Aturan akumulasi poin belanja pelanggan terdaftar</p>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="points-spend">Perolehan poin</label>
+<div class="flex items-center gap-sm">
+<span class="font-body text-body-md text-on-surface shrink-0" data-design-text-token="body-md">1 poin per</span>
+<div class="relative flex items-center flex-1">
+<span class="absolute left-md font-label text-label-md text-on-surface-muted pointer-events-none" data-design-text-token="label-md">Rp</span>
+<input class="w-full min-h-[44px] pl-2xl pr-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="points-spend" type="text" value="10.000"/>
+</div>
+</div>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Poin dihitung dari total belanja setelah diskon.</p>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">payments</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Saldo Kas Awal</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Nominal modal laci default saat shift kasir dimulai</p>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="initial-cash">Nominal kas awal</label>
+<div class="relative flex items-center">
+<span class="absolute left-md font-label text-label-md text-on-surface-muted pointer-events-none" data-design-text-token="label-md">Rp</span>
+<input class="w-full min-h-[44px] pl-2xl pr-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="initial-cash" type="text" value="0"/>
+</div>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kasir dapat menyesuaikan modal aktual saat membuka shift.</p>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">restaurant</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Target Food Cost</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Batas persentase biaya bahan terhadap harga jual</p>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label text-label-md text-on-surface" data-design-text-token="label-md" for="food-cost-target">Batas target food cost</label>
+<div class="relative flex items-center">
+<input class="w-full min-h-[44px] pl-md pr-xl rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-1 focus:ring-primary" id="food-cost-target" max="100" min="0" type="number" value="35"/>
+<span class="absolute right-md font-label text-label-md text-on-surface-muted pointer-events-none" data-design-text-token="label-md">%</span>
+</div>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dipakai untuk peringatan food cost dan harga disarankan</p>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">schedule</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shift Kasir</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kontrol pembukaan dan penutupan laci kasir</p>
+</div>
+</div>
+<div class="flex items-center justify-between gap-md p-md rounded-lg bg-surface-container-low border border-outline-subtle">
+<div class="flex flex-col gap-xs">
+<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Wajib buka shift sebelum bertransaksi</span>
+<span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kasir harus mencatat modal awal sebelum menerima pesanan.</span>
+</div>
+<button aria-checked="true" aria-label="Wajib buka shift sebelum bertransaksi" class="relative inline-flex items-center w-[48px] h-[28px] rounded-full bg-primary p-xs transition-colors duration-state-change shrink-0" data-user-switch="" role="switch" type="button">
+<span class="w-[20px] h-[20px] rounded-full bg-surface translate-x-[20px] transition-transform duration-state-change"></span>
+</button>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+
+<article class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full" data-component-id="card-elevated" data-component-type="card">
+<div class="flex flex-col gap-md">
+<div class="flex items-center justify-between gap-sm">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface">group</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Akun Kasir</h2>
+<p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kelola akses pengguna kafe</p>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change shrink-0" type="button">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">+ Tambah Kasir</span>
+</button>
+</div>
+<div class="flex flex-col gap-sm">
+
+<div class="flex items-center justify-between gap-sm p-sm rounded-lg bg-surface-container-low border border-outline-subtle">
+<div class="flex items-center gap-sm min-w-0">
+<img alt="Pak Budi" class="w-[36px] h-[36px] rounded-full object-cover shrink-0" loading="lazy"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-xs">
+<span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Pak Budi</span>
+<span class="font-label text-label-sm px-sm py-xs rounded-full bg-primary text-on-primary leading-none" data-design-text-token="label-sm">Admin</span>
+</div>
+<span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">budi@cafepos.id</span>
+</div>
+</div>
+<button aria-checked="true" aria-label="Status aktif Pak Budi" class="relative inline-flex items-center w-[48px] h-[28px] rounded-full bg-primary p-xs transition-colors duration-state-change shrink-0" data-user-switch="" role="switch" type="button">
+<span class="w-[20px] h-[20px] rounded-full bg-surface translate-x-[20px] transition-transform duration-state-change"></span>
+</button>
+</div>
+
+<div class="flex items-center justify-between gap-sm p-sm rounded-lg bg-surface-container-low border border-outline-subtle">
+<div class="flex items-center gap-sm min-w-0">
+<img alt="Rina Sari" class="w-[36px] h-[36px] rounded-full object-cover shrink-0" loading="lazy"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-xs">
+<span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Rina Sari</span>
+<span class="font-label text-label-sm px-sm py-xs rounded-full bg-surface-tile text-on-surface leading-none" data-design-text-token="label-sm">Kasir</span>
+</div>
+<span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">rina@cafepos.id</span>
+</div>
+</div>
+<button aria-checked="true" aria-label="Status aktif Rina Sari" class="relative inline-flex items-center w-[48px] h-[28px] rounded-full bg-primary p-xs transition-colors duration-state-change shrink-0" data-user-switch="" role="switch" type="button">
+<span class="w-[20px] h-[20px] rounded-full bg-surface translate-x-[20px] transition-transform duration-state-change"></span>
+</button>
+</div>
+
+<div class="flex items-center justify-between gap-sm p-sm rounded-lg bg-surface-container-low border border-outline-subtle">
+<div class="flex items-center gap-sm min-w-0">
+<div class="w-[36px] h-[36px] rounded-full bg-surface-tile flex items-center justify-center shrink-0">
+<span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">DP</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-xs">
+<span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Dedi Pratama</span>
+<span class="font-label text-label-sm px-sm py-xs rounded-full bg-surface-tile text-on-surface leading-none" data-design-text-token="label-sm">Kasir</span>
+</div>
+<span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">dedi@cafepos.id</span>
+</div>
+</div>
+<button aria-checked="false" aria-label="Status aktif Dedi Pratama" class="relative inline-flex items-center w-[48px] h-[28px] rounded-full bg-surface-container-high p-xs transition-colors duration-state-change shrink-0" data-user-switch="" role="switch" type="button">
+<span class="w-[20px] h-[20px] rounded-full bg-surface translate-x-0 transition-transform duration-state-change"></span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-sm border-t border-outline-subtle">
+<button class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change" data-component-id="button-primary" data-component-type="button" data-save-btn="" type="button">
+<span class="font-label text-label-md" data-design-text-token="label-md">Simpan</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+</div>
+
+<div aria-live="polite" class="fixed bottom-lg right-lg z-30 flex items-center gap-sm bg-primary text-on-primary rounded-full pl-md pr-sm py-xs min-h-[44px] shadow-[0_12px_32px_rgba(17,17,17,0.18)]" id="save-toast" role="status">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-status-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Pengaturan tersimpan</span>
+<button aria-label="Tutup notifikasi" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-full text-on-primary hover:opacity-80 transition-opacity duration-state-change" id="close-toast" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+
+    <script src="js/config.js"></script>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/pages/admin-pengaturan.js" type="module"></script>
+  </body>
+</html>

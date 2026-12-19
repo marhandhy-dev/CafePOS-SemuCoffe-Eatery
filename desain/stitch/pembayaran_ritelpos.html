@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background: Dimmed Cashier Screen -->
+    <div aria-hidden="true" class="pointer-events-none select-none min-h-[1024px] w-full p-md lg:p-lg flex flex-col gap-md opacity-45" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="flex items-center justify-between gap-md px-xs">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-baseline gap-sm">
+            <span class="font-display text-headline-lg text-on-surface tracking-tight font-bold">CafePOS</span>
+            <span class="font-editorial italic text-editorial-tagline text-on-surface-muted">kopi dan dapur</span>
+          </div>
+          <span class="font-body text-body-md text-on-surface-muted">Hai, Rina. Siap melayani pesanan?</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md">Shift terbuka 08.00 - Modal Rp 300.000</span>
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md tabular-nums">14.30</span>
+        </div>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-[1.55fr_0.95fr_60px] gap-md items-stretch">
+        <div class="bg-surface rounded-2xl p-lg flex flex-col gap-md">
+          <div class="h-[44px] rounded-full bg-surface-canvas"></div>
+          <div class="flex gap-sm">
+            <span class="h-[40px] w-20 rounded-full bg-primary"></span>
+            <span class="h-[40px] w-20 rounded-full bg-surface-tile"></span>
+            <span class="h-[40px] w-24 rounded-full bg-surface-tile"></span>
+            <span class="h-[40px] w-24 rounded-full bg-surface-tile"></span>
+          </div>
+          <div class="grid grid-cols-4 gap-md">
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+            <div class="bg-surface-container-low rounded-xl p-sm aspect-[3/4]"></div>
+          </div>
+        </div>
+        <div class="bg-surface rounded-2xl p-lg flex flex-col justify-between">
+          <div class="flex flex-col gap-sm">
+            <span class="font-title text-title-md text-on-surface">TRX261214-00001</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Senin, 14 Des 2026 - 14.30 WIB</span>
+          </div>
+          <div class="flex items-baseline justify-between pt-md border-t border-dashed border-outline">
+            <span class="font-title text-title-md text-on-surface">Total</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">Rp 104.700</span>
+          </div>
+        </div>
+        <div class="bg-surface rounded-2xl p-sm"></div>
+      </div>
+    </div>
+
+    <!-- Scrim + Centered Payment Modal -->
+    <div class="fixed inset-0 z-20 bg-primary/45 flex items-center justify-center p-md lg:p-lg">
+      <section role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" class="w-full max-w-[720px] bg-surface rounded-2xl p-xl shadow-[0_24px_64px_rgba(17,17,17,0.18)] flex flex-col gap-lg">
+        <!-- Modal Header -->
+        <header class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm flex-wrap">
+              <h1 id="payment-modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Pembayaran</h1>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-warning text-on-status-warning font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                <span>Menunggu</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">
+              TRX261214-00001 • Dine-in - Meja A3 • Senin, 14 Des 2026 - 14.30 WIB
+            </p>
+          </div>
+
+          <button type="button" aria-label="Tutup jendela pembayaran" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Big Total Banner -->
+        <div class="bg-surface-canvas rounded-xl px-lg py-md flex items-center justify-between gap-md">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-muted">Total Tagihan</span>
+          <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums">Rp 104.700</span>
+        </div>
+
+        <!-- Payment Method Segmented Control -->
+        <div role="tablist" aria-label="Metode pembayaran" class="grid grid-cols-4 gap-xs p-xs rounded-xl bg-surface-tile">
+          <button type="button" role="tab" aria-selected="true" data-method="tunai" class="method-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-sm rounded-lg bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-md">Tunai</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-method="kartu" class="method-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-sm rounded-lg text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-md">Kartu</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-method="qris" class="method-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-sm rounded-lg text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-md">QRIS</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-method="ewallet" class="method-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-sm rounded-lg text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-md">E-Wallet</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: TUNAI (Default) -->
+        <div id="panel-tunai" class="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-lg items-start">
+          <!-- Left: Cash Input, Quick Chips, Change Result -->
+          <div class="flex flex-col gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Uang diterima</span>
+              <input id="cash-received-input" type="text" readonly value="Rp 110.000" class="w-full min-h-[52px] px-md py-sm rounded-md bg-surface-container-low border border-outline-subtle font-headline text-headline-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <!-- Quick Amount Chips -->
+            <div class="grid grid-cols-2 gap-sm">
+              <button type="button" data-quick-amount="104700" class="quick-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Uang pas</span>
+              </button>
+              <button type="button" data-quick-amount="105000" class="quick-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums hover:bg-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Rp 105.000</span>
+              </button>
+              <button type="button" data-quick-amount="110000" class="quick-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Rp 110.000</span>
+              </button>
+              <button type="button" data-quick-amount="150000" class="quick-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-md tabular-nums hover:bg-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Rp 150.000</span>
+              </button>
+            </div>
+
+            <!-- Change Result Row -->
+            <div class="rounded-xl bg-surface-canvas px-md py-md flex items-center justify-between gap-md">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-status-success-text">Kembalian</span>
+              <span id="cash-change-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-status-success-text tabular-nums">Rp 5.300</span>
+            </div>
+          </div>
+
+          <!-- Right: On-Screen Numeric Keypad -->
+          <div aria-label="Papan angka nominal" class="grid grid-cols-3 gap-sm">
+            <button type="button" data-key="1" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">1</button>
+            <button type="button" data-key="2" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">2</button>
+            <button type="button" data-key="3" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">3</button>
+            <button type="button" data-key="4" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">4</button>
+            <button type="button" data-key="5" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">5</button>
+            <button type="button" data-key="6" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">6</button>
+            <button type="button" data-key="7" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">7</button>
+            <button type="button" data-key="8" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">8</button>
+            <button type="button" data-key="9" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">9</button>
+            <button type="button" data-key="000" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">000</button>
+            <button type="button" data-key="0" class="keypad-btn min-h-[48px] rounded-md bg-surface-canvas text-on-surface font-title text-title-md hover:bg-surface-tile active:scale-[0.98] transition-colors duration-state-change">0</button>
+            <button type="button" data-key="backspace" aria-label="Hapus digit" class="keypad-btn min-h-[48px] rounded-md bg-surface-tile text-on-surface inline-flex items-center justify-center hover:bg-surface-container-high active:scale-[0.98] transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">backspace</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 2: QRIS Variant -->
+        <div id="panel-qris" hidden class="flex flex-col items-center justify-center gap-md py-md">
+          <div class="p-md rounded-2xl bg-surface-canvas border border-outline-subtle flex items-center justify-center">
+            <!-- Placeholder QR Code Box -->
+            <svg width="168" height="168" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kode QR pembayaran QRIS">
+              <rect width="21" height="21" fill="#FFFFFF"></rect>
+              <path d="M1 1H7V7H1V1ZM2 2V6H6V2H2ZM3 3H5V5H3V3Z" fill="#111111"></path>
+              <path d="M14 1H20V7H14V1ZM15 2V6H19V2H15ZM16 3H18V5H16V3Z" fill="#111111"></path>
+              <path d="M1 14H7V20H1V14ZM2 15V19H6V15H2ZM3 16H5V18H3V16Z" fill="#111111"></path>
+              <rect x="9" y="1" width="1" height="2" fill="#111111"></rect>
+              <rect x="11" y="2" width="2" height="1" fill="#111111"></rect>
+              <rect x="9" y="4" width="2" height="2" fill="#111111"></rect>
+              <rect x="12" y="5" width="1" height="3" fill="#111111"></rect>
+              <rect x="1" y="9" width="2" height="2" fill="#111111"></rect>
+              <rect x="4" y="8" width="2" height="1" fill="#111111"></rect>
+              <rect x="5" y="10" width="3" height="2" fill="#111111"></rect>
+              <rect x="9" y="8" width="3" height="3" fill="#111111"></rect>
+              <rect x="13" y="9" width="2" height="1" fill="#111111"></rect>
+              <rect x="16" y="8" width="4" height="2" fill="#111111"></rect>
+              <rect x="14" y="11" width="3" height="2" fill="#111111"></rect>
+              <rect x="18" y="11" width="2" height="3" fill="#111111"></rect>
+              <rect x="9" y="13" width="2" height="2" fill="#111111"></rect>
+              <rect x="12" y="14" width="2" height="3" fill="#111111"></rect>
+              <rect x="9" y="17" width="3" height="3" fill="#111111"></rect>
+              <rect x="15" y="15" width="3" height="2" fill="#111111"></rect>
+              <rect x="14" y="18" width="2" height="2" fill="#111111"></rect>
+              <rect x="17" y="18" width="3" height="2" fill="#111111"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col items-center gap-xs text-center">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pindai untuk membayar</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">(simulasi)</p>
+          </div>
+        </div>
+
+        <!-- PANEL 3: Kartu / E-Wallet Info -->
+        <div id="panel-other" hidden class="rounded-xl bg-surface-canvas p-lg flex flex-col items-center justify-center gap-sm text-center min-h-[200px]">
+          <span class="material-symbols-outlined text-[32px] text-on-surface-muted" aria-hidden="true">point_of_sale</span>
+          <p id="panel-other-text" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tempelkan atau gesek kartu di mesin EDC</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Pastikan nominal Rp 104.700 sudah sesuai sebelum konfirmasi</p>
+        </div>
+
+        <!-- Modal Footer -->
+        <footer class="flex flex-col gap-md pt-md border-t border-outline-subtle">
+          <div class="flex items-center justify-center gap-xs text-on-surface-muted">
+            <span class="material-symbols-outlined text-[16px] text-status-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Anda akan mendapat 10 poin</span>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[48px] px-xl py-sm rounded-md bg-surface-tile text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Batal</span>
+            </button>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 active:scale-[0.99] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Selesaikan Pembayaran</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var TOTAL = 104700;
+      var cashValue = '110000';
+      var cashInput = document.getElementById('cash-received-input');
+      var changeVal = document.getElementById('cash-change-val');
+      var quickChips = document.querySelectorAll('.quick-chip');
+      var keypadBtns = document.querySelectorAll('.keypad-btn');
+      var methodTabs = document.querySelectorAll('.method-tab');
+      var panelTunai = document.getElementById('panel-tunai');
+      var panelQris = document.getElementById('panel-qris');
+      var panelOther = document.getElementById('panel-other');
+      var panelOtherText = document.getElementById('panel-other-text');
+
+      function formatRp(num) {
+        var n = Math.max(0, Number(num) || 0);
+        return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function syncCashUI() {
+        var num = Number(cashValue) || 0;
+        if (cashInput) cashInput.value = formatRp(num);
+        var diff = num - TOTAL;
+        if (changeVal) {
+          changeVal.textContent = diff >= 0 ? formatRp(diff) : 'Kurang ' + formatRp(Math.abs(diff));
+          changeVal.classList.toggle('text-status-success-text', diff >= 0);
+          changeVal.classList.toggle('text-status-error', diff < 0);
+        }
+        quickChips.forEach(function (chip) {
+          var active = Number(chip.getAttribute('data-quick-amount')) === num;
+          chip.classList.toggle('bg-primary', active);
+          chip.classList.toggle('text-on-primary', active);
+          chip.classList.toggle('bg-surface-tile', !active);
+          chip.classList.toggle('text-on-surface', !active);
+        });
+      }
+
+      quickChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          cashValue = chip.getAttribute('data-quick-amount') || '0';
+          syncCashUI();
+        });
+      });
+
+      keypadBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-key');
+          if (key === 'backspace') {
+            cashValue = cashValue.length > 1 ? cashValue.slice(0, -1) : '0';
+          } else {
+            cashValue = cashValue === '0' ? key : cashValue + key;
+            if (cashValue.length > 9) cashValue = cashValue.slice(0, 9);
+          }
+          syncCashUI();
+        });
+      });
+
+      methodTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var method = tab.getAttribute('data-method');
+          methodTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('hover:bg-surface-container-high', !active);
+          });
+          if (panelTunai) panelTunai.hidden = method !== 'tunai';
+          if (panelQris) panelQris.hidden = method !== 'qris';
+          if (panelOther) {
+            panelOther.hidden = method === 'tunai' || method === 'qris';
+            if (panelOtherText) {
+              panelOtherText.textContent = method === 'kartu'
+                ? 'Tempelkan atau gesek kartu di mesin EDC'
+                : 'Pilih aplikasi E-Wallet pelanggan untuk konfirmasi';
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu &amp; Resep — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-md items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT VERTICAL NAVIGATION (matching Admin shell) -->
+    <aside aria-label="Navigasi Admin" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-lg">
+        <div class="px-sm pt-xs flex flex-col gap-xs">
+          <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold">CafePOS</span>
+          <span data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none">kopi dan dapur</span>
+        </div>
+
+        <nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+          <a href="#dasbor" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dasbor</span>
+          </a>
+          <a href="#kasir" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-md">Kasir</span>
+          </a>
+          <a href="#menu" aria-current="page" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md">Menu &amp; Resep</span>
+          </a>
+          <a href="#bahan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shelves</span>
+            <span data-design-text-token="label-md">Bahan &amp; Stok</span>
+          </a>
+          <a href="#promo" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>
+            <span data-design-text-token="label-md">Promo</span>
+          </a>
+          <a href="#transaksi" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Transaksi</span>
+          </a>
+          <a href="#keuangan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-md">Keuangan</span>
+          </a>
+          <a href="#laporan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Laporan</span>
+          </a>
+          <a href="#pengaturan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+        <div class="flex items-center gap-sm px-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUORz-kgNBNjG4V4cxHQgnt3T9kQQLVHV_xQZGsuyAJYARaWeWgzjhfW33HuY--iUkEEZ1FNPN80tjagYGQEWUkMbr1_laSIvJu9dU0qcGTcTfEKFjcEzRTUTosePAzZliDpGWneL9Pbir-59JqiDqdKM8jytahQ07kuZ0UkRpCnBvumtrFUx542IeYFep__h2w1q8FM_N-cnBPD1rgdYtGQ8_U4f0bMGJCNWkl97xXVaUYviU" alt="Pak Budi - Admin" class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Pak Budi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Admin</span>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex flex-col gap-md min-w-0">
+
+      <!-- Top Header -->
+      <header class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Menu &amp; Resep</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Senin, 14 Des 2026 - 14.30 WIB</p>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm min-h-[44px]">
+            <span class="material-symbols-outlined text-[18px] text-on-surface" aria-label="Wi-Fi terhubung">wifi</span>
+            <span class="text-outline-subtle" aria-hidden="true">|</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">14.30</span>
+          </div>
+          <button type="button" aria-label="Pengaturan cepat" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface shadow-sm hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TWO-CARD WORKSPACE: Left Menu Table | Right Recipe Editor -->
+      <div class="flex-1 grid grid-cols-1 xl:grid-cols-[1.4fr_0.95fr] gap-md items-stretch min-w-0">
+
+        <!-- LEFT CARD: Menu Table -->
+        <section aria-label="Daftar menu kafe" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md min-w-0">
+
+          <!-- Toolbar: Search, Category Filter, + Tambah Menu -->
+          <div class="flex flex-wrap items-center gap-sm">
+            <label class="relative flex-1 min-w-[180px] flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="menu-search" type="search" placeholder="Cari menu atau SKU..." class="w-full min-h-[44px] pl-2xl pr-md py-xs rounded-full bg-surface-canvas border border-transparent font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <select id="menu-cat-filter" aria-label="Filter kategori menu" class="min-h-[44px] pl-md pr-xl py-xs rounded-full bg-surface-canvas border border-transparent font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Kopi">Kopi</option>
+              <option value="Non-Kopi">Non-Kopi</option>
+              <option value="Makanan Berat">Makanan Berat</option>
+              <option value="Snack">Snack</option>
+              <option value="Pastry &amp; Roti">Pastry &amp; Roti</option>
+            </select>
+
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">+ Tambah Menu</span>
+            </button>
+          </div>
+
+          <!-- Menu Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-subtle text-on-surface-muted">
+                  <th class="py-sm px-xs font-label text-label-sm">Foto</th>
+                  <th class="py-sm px-xs font-label text-label-sm">SKU</th>
+                  <th class="py-sm px-xs font-label text-label-sm">Nama Menu</th>
+                  <th class="py-sm px-xs font-label text-label-sm">Kategori</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">Harga Jual</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">Biaya Bahan</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">Food Cost %</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">Porsi Tersedia</th>
+                  <th class="py-sm px-xs font-label text-label-sm">Status</th>
+                </tr>
+              </thead>
+              <tbody id="menu-table-body" class="divide-y divide-outline-subtle">
+
+                <!-- 1. Americano -->
+                <tr data-menu-row data-cat="Kopi" class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="py-sm px-xs"><img src="IMG_B64" alt="Americano" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">KOP-001</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Americano</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Kopi</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 24.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 5.280</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm tabular-nums">22,0%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">45</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aktif</span></td>
+                </tr>
+
+                <!-- 2. Es Kopi Susu Aren (Selected) -->
+                <tr data-menu-row data-cat="Kopi" class="bg-surface-canvas cursor-pointer">
+                  <td class="py-sm px-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAa87TkXLfMy7klRUKSvA-gC0CSdhVPGokvuNlgAspZTMvhlJ7X5QxW5JHjTB9Td3cC3ZwFkLWZoyHX4ReaAPlni4H6z-tzwCcQ9fNkNydmZI1I_leCpBpUF4dlqlzVe4V6xONozvuSgfjG9eA5FrZrq7SDetkGRaB5uPHnR0WAvaM8NDFTdnSr8GnCY-UQ2r7IXODVpjtVYZhE0XXOU0E4uFubC-FHk0g84ym6RVfsbEhrxL-iQ-Ilxg" alt="Es Kopi Susu Aren" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">KOP-002</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Es Kopi Susu Aren</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Kopi</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 28.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 8.725</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-status-success-text font-label text-label-sm tabular-nums">31,2%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">32</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-status-success-text font-label text-label-sm">Aktif</span></td>
+                </tr>
+
+                <!-- 3. Vanilla Latte -->
+                <tr data-menu-row data-cat="Kopi" class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="py-sm px-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBWz-EUokKw60iP6HoT1nGarsKQ7jFW_i7bU87mWk_qWlb59bRlMDbm42vXGdpbikHZzaf_PO7Q-8doZXDDL_Y3eaZDuynOS7ajNXkCQ1jPr5WrY6hthYSt38CLvMuh5f4BMCfECq-aipCVLZ4rBKP5ENUVgl_DyT-RWKgDZP2HjLTsx7HLEMmgKU1pG9rlWZfY9KJObo7dv26hEso6FdmJ_9v01O8nCn3MuRR581_TxExyoNFFP7-9MBcoN0o" alt="Vanilla Latte" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">KOP-003</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Vanilla Latte</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Kopi</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 30.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 9.900</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm tabular-nums">33,0%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">28</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aktif</span></td>
+                </tr>
+
+                <!-- 4. Matcha Latte (Orange 35-45%) -->
+                <tr data-menu-row data-cat="Non-Kopi" class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="py-sm px-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCG2yWTk85wBf_eRJahY6MrsdpWWWKPVog5QcvTaTEiVzOGJ6xT_v-6XQtuFNIue4gt4u1SrvTTS5KhASccyuplYjPJ1MtqLaFs5AvKxc75YRdM0e6dgMMdL0ic-vmSTzWYlhnQrap69EvtvGZ6RssbgLMR4en--D1xt0_9zJob25tKs4Vf4UsbToSvnPw9TbtOMLNrsqtCe-86hUB_yOUhG4KOWnjCNcwGt13kA2KA0P3J4RnEdR3RqbAC" alt="Matcha Latte" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">NKP-004</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Matcha Latte</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Non-Kopi</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 30.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 11.400</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-status-warning/20 text-on-status-warning font-label text-label-sm tabular-nums">38,0%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">12</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Menipis</span></td>
+                </tr>
+
+                <!-- 5. Nasi Goreng Spesial (Orange 35-45%) -->
+                <tr data-menu-row data-cat="Makanan Berat" class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="py-sm px-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAzaIy9GbD_1xLZjrrLl34LQh6ycMQDV51pLxnn5lCgEvKABl4Mg2oRnCfBTQoKkeeA_wEVRIjFhr7qTABHZxn2-cmqfrSilikqrBK-ZXdotrFjFib2Biz9u27diJDXJg5AZMI81-rXdlMtOyx89fInagRU3idLIWEcR3TBfEUvFv5v90nBsk-tnPdjcl9SZ3nnjT3V08et0d3DGKQMTMmPNe3WgbgyURvDR9umX7seDIwNHKPfEZ83chbU" alt="Nasi Goreng Spesial" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">MKN-005</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Nasi Goreng Spesial</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Makanan Berat</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 38.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 15.960</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-status-warning/20 text-on-status-warning font-label text-label-sm tabular-nums">42,0%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">18</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aktif</span></td>
+                </tr>
+
+                <!-- 6. Kentang Goreng -->
+                <tr data-menu-row data-cat="Snack" class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="py-sm px-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCdkq6EDkTT2rLeTp_gu2p61gJ6hGmdVcEoYldlXPoWrNQD0LQ3Qb7CA1Zy1qWXZFpfsWO9KvOvVymbj4Fw7ZOqaF3EKTxGoD5sfoABPiqI7cVcxn81GibcmyBPjYRdcaKEVUXIQIeRPKxEZb-TKwijkAVRxvM-X6peyzV2Iv9s23bF_LIitUTwJfuwIHFhPxqwxzsXb-zZJQgXaaCrX1_WdVFGSR4wxipAAGaYjChNHUBbTC_abeWu-jtndsA" alt="Kentang Goreng" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">SNK-006</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Kentang Goreng</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Snack</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 20.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 6.400</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm tabular-nums">32,0%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">9</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Menipis</span></td>
+                </tr>
+
+                <!-- 7. Croissant Butter (Red > 45%) -->
+                <tr data-menu-row data-cat="Pastry &amp; Roti" class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="py-sm px-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD1lRr3_qurW_g8PgkYMpYRGof6e7i1EPbM2cGY_39FtMLDl6Z8gVkDYTHNKI-OSxey4YNQD_nFhG98Gv5nX05Dg6H842CsuJGpgALj3Whr7x-maSuQMw7lhK10ooe_ZP4H6uu0NW6LJTCrRqJSUcCHk-Q73D6w7RZay8aDSaQqPcH9emxoCRz9QvfeObJJZ_0SpB76z7XftTt6ZR6CRIt4x78vjBnS8f4-cRG7f5Us02lDTVry3FiW1g" alt="Croissant Butter" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">PAS-007</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Croissant Butter</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pastry &amp; Roti</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 22.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 10.560</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm tabular-nums">48,0%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">6</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Menipis</span></td>
+                </tr>
+
+                <!-- 8. Roti Bakar Cokelat -->
+                <tr data-menu-row data-cat="Pastry &amp; Roti" class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="py-sm px-xs"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAPlKsAkribxPZBGFA3wce036EIKb9911QdPkuTfKPxNDnJ8JJAit0uLQb1nVYdkv2cFT_RKzXhVEZaqPR6TQfDk7U-ej1ggctKmvtpjrp55gHOVqtZeBSycMkHWHRWyuCMdeaUbl8WhsA3CmjBNNeAlPFwy0u2jblNtByr3pv38gldsacz1QXbnFm4Q6WSiefYtX2Q9fEdEEOoKk-qF8gMGeag7SEFkoe8j5uHuuc-aYBLvi5NQmGxkWM" alt="Roti Bakar Cokelat" class="w-9 h-9 rounded-sm object-cover bg-surface-tile"></td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums">PAS-008</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface">Roti Bakar Cokelat</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pastry &amp; Roti</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">Rp 22.000</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">Rp 7.040</td>
+                  <td class="py-sm px-xs text-right">
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm tabular-nums">32,0%</span>
+                  </td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">24</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aktif</span></td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RIGHT CARD: Recipe Editor for Selected Menu ("Es Kopi Susu Aren") -->
+        <aside aria-label="Editor resep menu terpilih" class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md min-w-0">
+
+          <div class="flex flex-col gap-md">
+            <!-- Selected Menu Header -->
+            <header class="flex items-center gap-md pb-md border-b border-outline-subtle">
+              <div class="w-14 h-14 rounded-lg bg-surface-tile overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa87TkXLfMy7klRUKSvA-gC0CSdhVPGokvuNlgAspZTMvhlJ7X5QxW5JHjTB9Td3cC3ZwFkLWZoyHX4ReaAPlni4H6z-tzwCcQ9fNkNydmZI1I_leCpBpUF4dlqlzVe4V6xONozvuSgfjG9eA5FrZrq7SDetkGRaB5uPHnR0WAvaM8NDFTdnSr8GnCY-UQ2r7IXODVpjtVYZhE0XXOU0E4uFubC-FHk0g84ym6RVfsbEhrxL-iQ-Ilxg" alt="Es Kopi Susu Aren" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-xs min-w-0">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Es Kopi Susu Aren</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">KOP-002 • Kopi</p>
+              </div>
+            </header>
+
+            <!-- Resep per 1 porsi -->
+            <section class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Resep per 1 porsi</h3>
+                <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-sm rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">+ Tambah Bahan</span>
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-subtle text-on-surface-muted">
+                      <th class="py-xs font-label text-label-sm">Bahan</th>
+                      <th class="py-xs font-label text-label-sm text-right">Takaran</th>
+                      <th class="py-xs font-label text-label-sm text-right">Biaya</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-subtle">
+                    <tr>
+                      <td class="py-sm font-body text-body-md text-on-surface">Biji Kopi Espresso</td>
+                      <td class="py-sm font-body text-body-sm text-on-surface-muted text-right tabular-nums">18 gr</td>
+                      <td class="py-sm font-label text-label-md text-on-surface text-right tabular-nums">Rp 5.040</td>
+                    </tr>
+                    <tr>
+                      <td class="py-sm font-body text-body-md text-on-surface">Susu Segar</td>
+                      <td class="py-sm font-body text-body-sm text-on-surface-muted text-right tabular-nums">120 ml</td>
+                      <td class="py-sm font-label text-label-md text-on-surface text-right tabular-nums">Rp 2.160</td>
+                    </tr>
+                    <tr>
+                      <td class="py-sm font-body text-body-md text-on-surface">Gula Aren Cair</td>
+                      <td class="py-sm font-body text-body-sm text-on-surface-muted text-right tabular-nums">25 ml</td>
+                      <td class="py-sm font-label text-label-md text-on-surface text-right tabular-nums">Rp 625</td>
+                    </tr>
+                    <tr>
+                      <td class="py-sm font-body text-body-md text-on-surface">Gelas Plastik 16 oz</td>
+                      <td class="py-sm font-body text-body-sm text-on-surface-muted text-right tabular-nums">1 pcs</td>
+                      <td class="py-sm font-label text-label-md text-on-surface text-right tabular-nums">Rp 700</td>
+                    </tr>
+                    <tr>
+                      <td class="py-sm font-body text-body-md text-on-surface">Es Batu</td>
+                      <td class="py-sm font-body text-body-sm text-on-surface-muted text-right tabular-nums">100 gr</td>
+                      <td class="py-sm font-label text-label-md text-on-surface text-right tabular-nums">Rp 200</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Summary Box -->
+            <div class="rounded-xl bg-surface-canvas p-md grid grid-cols-2 gap-sm">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Biaya Bahan</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Rp 8.725</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Harga Jual</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Rp 28.000</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Food Cost</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-status-success-text tabular-nums">31,2%</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Margin</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-status-success-text tabular-nums">Rp 19.275</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Varian terpasang -->
+          <section class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Varian terpasang</h3>
+              <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-md rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Kelola Varian</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm">Ukuran</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm">Level Gula</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm">Tambahan</span>
+            </div>
+          </section>
+
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('menu-search');
+      var catFilter = document.getElementById('menu-cat-filter');
+      var rows = document.querySelectorAll('[data-menu-row]');
+
+      function filterMenu() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var cat = catFilter ? catFilter.value : 'Semua';
+        rows.forEach(function (row) {
+          var rowCat = row.getAttribute('data-cat');
+          var text = row.textContent.toLowerCase();
+          var show = (cat === 'Semua' || rowCat === cat) && (!q || text.indexOf(q) !== -1);
+          row.hidden = !show;
+        });
+      }
+
+      if (searchInput) searchInput.addEventListener('input', filterMenu);
+      if (catFilter) catFilter.addEventListener('change', filterMenu);
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <main class="min-h-[1024px] w-full p-lg lg:p-page-margin grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-lg items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left 55%: Brand & Floating Menu Showcase -->
+    <section aria-label="Ringkasan menu CafePOS" class="bg-surface-tile rounded-2xl p-xl lg:p-2xl flex flex-col justify-between gap-xl overflow-hidden">
+      <!-- Brand Header -->
+      <header class="flex flex-wrap items-baseline gap-sm">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight font-bold">CafePOS</h1>
+        <p data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted">kopi dan dapur</p>
+      </header>
+
+      <!-- Soft Illustration Area: 3 Floating Menu Cards -->
+      <div class="relative flex-1 flex items-center justify-center py-md">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md lg:gap-lg w-full max-w-[600px] items-center">
+
+          <!-- Card 1: Es Kopi Susu Aren (Iced Coffee) -->
+          <article data-component-id="card-product-showcase" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl p-md shadow-[0_14px_34px_rgba(17,17,17,0.06)] flex flex-col gap-sm lg:-translate-y-sm">
+            <div class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center">
+              <img src="IMG_B64" alt="Es Kopi Susu Aren" class="w-full h-full object-cover">
+              <span aria-label="Menu promo" class="absolute top-sm right-sm w-2.5 h-2.5 rounded-full bg-status-error"></span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug">Kopi Susu Aren</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Espresso &amp; gula aren</p>
+              <div class="flex items-center justify-between gap-sm pt-xs">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm tabular-nums">Rp 28.000</span>
+                <span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-tile text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">add</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Croissant Butter (elevated center) -->
+          <article data-component-id="card-product-showcase" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl p-md shadow-[0_18px_42px_rgba(17,17,17,0.08)] flex flex-col gap-sm lg:translate-y-md">
+            <div class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1lRr3_qurW_g8PgkYMpYRGof6e7i1EPbM2cGY_39FtMLDl6Z8gVkDYTHNKI-OSxey4YNQD_nFhG98Gv5nX05Dg6H842CsuJGpgALj3Whr7x-maSuQMw7lhK10ooe_ZP4H6uu0NW6LJTCrRqJSUcCHk-Q73D6w7RZay8aDSaQqPcH9emxoCRz9QvfeObJJZ_0SpB76z7XftTt6ZR6CRIt4x78vjBnS8f4-cRG7f5Us02lDTVry3FiW1g" alt="Croissant Butter" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug">Croissant</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Panggang mentega renyah</p>
+              <div class="flex items-center justify-between gap-sm pt-xs">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm tabular-nums">Rp 22.000</span>
+                <span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-tile text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">add</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Roti Bakar Cokelat (Toast) -->
+          <article data-component-id="card-product-showcase" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl p-md shadow-[0_14px_34px_rgba(17,17,17,0.06)] flex flex-col gap-sm lg:-translate-y-xs">
+            <div class="relative bg-surface-canvas rounded-lg aspect-square w-full overflow-hidden flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPlKsAkribxPZBGFA3wce036EIKb9911QdPkuTfKPxNDnJ8JJAit0uLQb1nVYdkv2cFT_RKzXhVEZaqPR6TQfDk7U-ej1ggctKmvtpjrp55gHOVqtZeBSycMkHWHRWyuCMdeaUbl8WhsA3CmjBNNeAlPFwy0u2jblNtByr3pv38gldsacz1QXbnFm4Q6WSiefYtX2Q9fEdEEOoKk-qF8gMGeag7SEFkoe8j5uHuuc-aYBLvi5NQmGxkWM" alt="Roti Bakar Cokelat" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-snug">Roti Bakar</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Selai cokelat lumer</p>
+              <div class="flex items-center justify-between gap-sm pt-xs">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm tabular-nums">Rp 22.000</span>
+                <span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-tile text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">add</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Bottom Subtle Date/Store Context -->
+      <footer class="flex items-center justify-between gap-md text-on-surface-muted">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Senin, 14 Des 2026 - 14.30 WIB</span>
+      </footer>
+    </section>
+
+    <!-- Right 45%: Centered White Login Card -->
+    <section aria-label="Formulir masuk CafePOS" class="flex flex-col items-center justify-center gap-md py-lg">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-[440px] bg-surface rounded-2xl p-xl lg:p-2xl shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-lg">
+        <header class="flex flex-col gap-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Selamat datang kembali</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Masuk untuk mulai melayani pesanan</p>
+        </header>
+
+        <form id="login-form" class="flex flex-col gap-md" novalidate>
+          <!-- Email Field -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</span>
+            <input id="email-input" type="email" name="email" placeholder="kasir@cafepos.id" autocomplete="email" inputmode="email" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change" fdprocessedid="uqed66">
+          </label>
+
+          <!-- Password Field -->
+          <div data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+            <label for="password-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kata sandi</label>
+            <div class="relative flex items-center">
+              <input id="password-input" type="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" class="w-full min-h-[48px] pl-md pr-2xl py-sm rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change" fdprocessedid="mxvdv9">
+              <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" class="absolute right-xs inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" fdprocessedid="le60y">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" fdprocessedid="sksy8i">
+            <span data-design-text-token="label-lg">Masuk</span>
+          </button>
+
+          <!-- Error Message (Hidden by default, shown on invalid submit) -->
+          <div id="form-error" role="alert" hidden class="flex items-center gap-xs text-status-error pt-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-error">Email atau kata sandi salah</span>
+          </div>
+        </form>
+
+        <div class="flex flex-col items-center gap-xs pt-xs">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+            Lupa kata sandi? Hubungi admin
+          </p>
+        </div>
+      </article>
+
+      <!-- Role note below card -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center max-w-[360px] text-pretty">
+        Peran Anda (Kasir/Admin) menentukan menu yang tampil
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('login-form');
+      var emailInput = document.getElementById('email-input');
+      var passwordInput = document.getElementById('password-input');
+      var toggleBtn = document.getElementById('toggle-password');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+      var errorBox = document.getElementById('form-error');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        });
+      }
+
+      if (form && emailInput && passwordInput && errorBox) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var emailVal = emailInput.value.trim();
+          var passVal = passwordInput.value;
+
+          if (!emailVal || !passVal || passVal.length < 6) {
+            errorBox.hidden = false;
+            emailInput.setAttribute('aria-invalid', 'true');
+            passwordInput.setAttribute('aria-invalid', 'true');
+            emailInput.classList.add('border-status-error', 'bg-status-error-surface');
+            passwordInput.classList.add('border-status-error', 'bg-status-error-surface');
+          } else {
+            errorBox.hidden = true;
+            emailInput.removeAttribute('aria-invalid');
+            passwordInput.removeAttribute('aria-invalid');
+            emailInput.classList.remove('border-status-error', 'bg-status-error-surface');
+            passwordInput.classList.remove('border-status-error', 'bg-status-error-surface');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>

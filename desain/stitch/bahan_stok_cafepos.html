@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bahan &amp; Stok — CafePOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1D',
+        'surface-canvas': '#F3F3F4',
+        'surface-tile': '#F3F3F4',
+        'surface-container-low': '#FAFAFB',
+        'surface-container-high': '#EAEAEC',
+        'on-surface-muted': '#5D5E60',
+        'outline': '#C6C6C7',
+        'outline-subtle': '#E2E2E3',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#111111',
+        'status-success': '#16A34A',
+        'on-status-success': '#272727',
+        'status-success-text': '#15803D',
+        'status-error': '#DC2626',
+        'on-status-error': '#FFFFFF',
+        'status-error-surface': '#FFEDEA',
+        'on-status-error-surface': '#93000A',
+        'status-info': '#2563EB',
+        'on-status-info': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'editorial-tagline': ['18px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@700;800&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    tr[data-row] {
+      transition: background-color 180ms ease, box-shadow 180ms ease;
+    }
+    tr[data-row]:hover {
+      background-color: #EFEFF0;
+      box-shadow: inset 3px 0 0 0 #71717A;
+    }
+    tr[data-row][data-selected="true"] {
+      background-color: #EFEFF0;
+      box-shadow: inset 3px 0 0 0 #111111;
+    }
+    #ingredient-table th:first-child,
+    #ingredient-table td:first-child { padding-left: 14px; }
+    #ingredient-table th:last-child,
+    #ingredient-table td:last-child { padding-right: 12px; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div id="page-shell" class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-md items-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT VERTICAL NAVIGATION (matching Admin shell) -->
+    <aside aria-label="Navigasi Admin" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-lg">
+        <div class="px-sm pt-xs flex flex-col gap-xs">
+          <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold">CafePOS</span>
+          <span data-design-text-token="editorial-tagline" class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none">kopi dan dapur</span>
+        </div>
+
+        <nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+          <a href="#dasbor" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dasbor</span>
+          </a>
+          <a href="#kasir" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-md">Kasir</span>
+          </a>
+          <a href="#menu" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md">Menu &amp; Resep</span>
+          </a>
+          <a href="#bahan" aria-current="page" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shelves</span>
+            <span data-design-text-token="label-md">Bahan &amp; Stok</span>
+          </a>
+          <a href="#promo" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>
+            <span data-design-text-token="label-md">Promo</span>
+          </a>
+          <a href="#transaksi" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Transaksi</span>
+          </a>
+          <a href="#keuangan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-md">Keuangan</span>
+          </a>
+          <a href="#laporan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Laporan</span>
+          </a>
+          <a href="#pengaturan" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+        <div class="flex items-center gap-sm px-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUORz-kgNBNjG4V4cxHQgnt3T9kQQLVHV_xQZGsuyAJYARaWeWgzjhfW33HuY--iUkEEZ1FNPN80tjagYGQEWUkMbr1_laSIvJu9dU0qcGTcTfEKFjcEzRTUTosePAzZliDpGWneL9Pbir-59JqiDqdKM8jytahQ07kuZ0UkRpCnBvumtrFUx542IeYFep__h2w1q8FM_N-cnBPD1rgdYtGQ8_U4f0bMGJCNWkl97xXVaUYviU" alt="Pak Budi - Admin" class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Pak Budi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Admin</span>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT: Top Controls + Middle (Table + Drawer) + Bottom Stock Card -->
+    <main class="flex flex-col gap-md min-w-0">
+
+      <!-- Top Header & Controls -->
+      <header class="flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Bahan &amp; Stok</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Senin, 14 Des 2026 - 14.30 WIB</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center min-h-[44px] px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm tabular-nums">
+              Nilai Persediaan Rp 2.847.730
+            </span>
+            <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">+ Tambah Bahan</span>
+            </button>
+            <button id="open-drawer-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">move_to_inbox</span>
+              <span data-design-text-token="label-md">Bahan Masuk</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Bar: Search & Low Stock Toggle -->
+        <div class="bg-surface rounded-2xl p-md shadow-[0_8px_24px_rgba(17,17,17,0.04)] flex flex-wrap items-center gap-md">
+          <label class="relative flex-1 min-w-[220px] flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="table-search" type="search" placeholder="Cari kode atau nama bahan..." class="w-full min-h-[44px] pl-2xl pr-md py-xs rounded-full bg-surface-canvas border border-transparent font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <div class="flex items-center gap-sm">
+            <button id="low-stock-toggle" type="button" role="switch" aria-checked="false" aria-label="Hanya bahan menipis" class="relative inline-flex items-center w-11 h-6 rounded-full bg-surface-container-high p-0.5 transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full bg-surface translate-x-0 transition-transform duration-state-change shadow-sm"></span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Hanya bahan menipis</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- TOP: INGREDIENT TABLE -->
+      <section aria-label="Daftar bahan baku" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md min-w-0">
+        <div class="overflow-x-auto -mx-sm">
+          <table id="ingredient-table" class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-subtle text-on-surface-muted">
+                <th class="py-sm px-xs font-label text-label-sm">Kode</th>
+                <th class="py-sm px-xs font-label text-label-sm">Nama Bahan</th>
+                <th class="py-sm px-xs font-label text-label-sm">Satuan</th>
+                <th class="py-sm px-xs font-label text-label-sm text-right">Stok</th>
+                <th class="py-sm px-xs font-label text-label-sm text-right">Stok Min</th>
+                <th class="py-sm px-xs font-label text-label-sm text-right">Harga Pokok per Satuan</th>
+                <th class="py-sm pl-md pr-xs font-label text-label-sm">Nilai</th>
+                <th class="py-sm px-xs font-label text-label-sm">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ingredient-table-body" class="divide-y divide-outline-subtle">
+              <!-- Row 1: Biji Kopi Espresso -->
+              <tr data-row data-name="Biji Kopi Espresso" data-low="false" class="transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-001</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Biji Kopi Espresso</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">gr</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">3.000</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">1.000</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 320</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 960.000</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aman</span></td>
+              </tr>
+
+              <!-- Row 2: Susu Segar (Active in Kartu Stok) -->
+              <tr data-row data-name="Susu Segar" data-selected="true" data-low="false" class="bg-surface-container-low transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-002</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Susu Segar</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">ml</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">12.000</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">4.000</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 18</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 216.000</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aman</span></td>
+              </tr>
+
+              <!-- Row 3: Gula Aren Cair -->
+              <tr data-row data-name="Gula Aren Cair" data-low="false" class="transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-003</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Gula Aren Cair</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">ml</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">2.000</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">800</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 35</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 70.000</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aman</span></td>
+              </tr>
+
+              <!-- Row 4: Bubuk Matcha (MENIPIS) -->
+              <tr data-row data-name="Bubuk Matcha" data-low="true" class="transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-004</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Bubuk Matcha</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">gr</td>
+                <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">90</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">250</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 950</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 85.500</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Menipis</span></td>
+              </tr>
+
+              <!-- Row 5: Croissant Siap Panggang (MENIPIS) -->
+              <tr data-row data-name="Croissant Siap Panggang" data-low="true" class="transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-005</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Croissant Siap Panggang</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">pcs</td>
+                <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">6</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">12</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 8.500</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 51.000</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Menipis</span></td>
+              </tr>
+
+              <!-- Row 6: Kentang Beku (BATAS) -->
+              <tr data-row data-name="Kentang Beku" data-low="true" class="transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-006</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Kentang Beku</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">gr</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-status-warning text-right tabular-nums">800</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">800</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 42</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 33.600</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-warning/20 text-on-status-warning font-label text-label-sm">Batas</span></td>
+              </tr>
+
+              <!-- Row 7: Nasi Putih -->
+              <tr data-row data-name="Nasi Putih" data-low="false" class="transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-007</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Nasi Putih</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">gr</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">5.000</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">2.000</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 18</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 90.000</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aman</span></td>
+              </tr>
+
+              <!-- Row 8: Telur -->
+              <tr data-row data-name="Telur" data-low="false" class="transition-colors duration-150 ease-out hover:bg-surface-tile cursor-pointer">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">BHN-008</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface">Telur</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">pcs</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">60</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">24</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums whitespace-nowrap">Rp 2.200</td>
+                <td class="py-sm pl-md font-label text-label-md text-on-surface tabular-nums whitespace-nowrap pr-xs">Rp 132.000</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Aman</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-outline-subtle">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Menampilkan 1–8 dari 18 bahan baku</span>
+          <div class="flex items-center gap-xs">
+            <button type="button" aria-label="Halaman sebelumnya" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+            <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-sm">1</button>
+            <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high">2</button>
+            <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface font-label text-label-sm hover:bg-surface-container-high">3</button>
+            <button type="button" aria-label="Halaman berikutnya" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- BOTTOM: KARTU STOK - SUSU SEGAR (same width as table above) -->
+      <section aria-label="Kartu Stok Susu Segar" class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md min-w-0">
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 id="kartu-stok-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kartu Stok - Susu Segar</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Selisih kurang dicatat sebagai beban selisih persediaan</p>
+          </div>
+
+          <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Opname / Penyesuaian Stok</span>
+          </button>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-subtle text-on-surface-muted">
+                <th class="py-sm px-xs font-label text-label-sm">Tanggal</th>
+                <th class="py-sm px-xs font-label text-label-sm">Tipe</th>
+                <th class="py-sm px-xs font-label text-label-sm text-right">Qty</th>
+                <th class="py-sm px-xs font-label text-label-sm text-right">Stok Sebelum</th>
+                <th class="py-sm px-xs font-label text-label-sm text-right">Stok Sesudah</th>
+                <th class="py-sm px-xs font-label text-label-sm">Referensi</th>
+                <th class="py-sm px-xs font-label text-label-sm">Oleh</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-subtle">
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">14 Des 2026 - 14.15</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Keluar</span></td>
+                <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">-240 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">12.240 ml</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">12.000 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">ORD-142</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Rina (Kasir)</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">14 Des 2026 - 11.40</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-warning/20 text-on-status-warning font-label text-label-sm">Void</span></td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">+120 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">12.120 ml</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">12.240 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">VOID-019</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pak Budi (Admin)</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">14 Des 2026 - 08.10</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Masuk</span></td>
+                <td class="py-sm px-xs font-label text-label-md text-status-success-text text-right tabular-nums">+3.000 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">9.120 ml</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">12.120 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">PO-2026-1214</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pak Budi (Admin)</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">13 Des 2026 - 21.30</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm">Penyesuaian</span></td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">-80 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">9.200 ml</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">9.120 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">OPN-2026-1213</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pak Budi (Admin)</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">13 Des 2026 - 16.05</td>
+                <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Keluar</span></td>
+                <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">-360 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">9.560 ml</td>
+                <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">9.200 ml</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">ORD-138</td>
+                <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Rina (Kasir)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    </div>
+
+    <!-- CENTERED MODAL OVERLAY: Catat Bahan Masuk + Kartu Stok - Susu Segar (triggered by "Bahan Masuk") -->
+    <div id="stock-in-modal" hidden class="relative z-20 min-h-[1024px] w-full bg-primary/45 flex flex-col items-center justify-center p-md lg:p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-full max-w-[780px] flex flex-col gap-md">
+
+        <!-- TOP OF MODAL STACK: Catat Bahan Masuk -->
+        <aside id="stock-in-drawer" role="dialog" aria-modal="true" aria-label="Catat Bahan Masuk" class="w-full bg-surface rounded-2xl p-lg shadow-[0_24px_64px_rgba(17,17,17,0.18)] flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Catat Bahan Masuk</h2>
+              <button id="close-drawer-btn" type="button" aria-label="Tutup panel catat bahan masuk" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </header>
+
+            <form id="stock-in-form" class="flex flex-col gap-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Bahan Baku</span>
+                  <select id="stock-in-ingredient" class="w-full min-h-[40px] px-sm py-xs rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="Susu Segar" selected>Susu Segar</option>
+                    <option value="Biji Kopi Espresso">Biji Kopi Espresso</option>
+                    <option value="Gula Aren Cair">Gula Aren Cair</option>
+                    <option value="Bubuk Matcha">Bubuk Matcha</option>
+                    <option value="Croissant Siap Panggang">Croissant Siap Panggang</option>
+                    <option value="Kentang Beku">Kentang Beku</option>
+                    <option value="Nasi Putih">Nasi Putih</option>
+                    <option value="Telur">Telur</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Pemasok</span>
+                  <select class="w-full min-h-[40px] px-sm py-xs rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option selected>PT Susu Segar Nusantara</option>
+                    <option>Koperasi Peternak Lembang</option>
+                    <option>Roastery Kopi Mandiri</option>
+                    <option>Supplier Bahan Kue Jaya</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Jumlah</span>
+                  <input id="stock-in-qty" type="text" value="3.000 ml" class="w-full min-h-[40px] px-sm py-xs rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Total Biaya</span>
+                  <input id="stock-in-cost" type="text" value="Rp 63.000" class="w-full min-h-[40px] px-sm py-xs rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">No. Referensi</span>
+                  <input type="text" value="PO-2026-1214" class="w-full min-h-[40px] px-sm py-xs rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Catatan</span>
+                  <input type="text" value="Pengiriman pagi, suhu dingin terjaga" class="w-full min-h-[40px] px-sm py-xs rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+
+              <!-- Switch: Catat sebagai pembayaran tunai (kas keluar) -->
+              <div class="flex items-center justify-between gap-sm py-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Catat sebagai pembayaran tunai (kas keluar)</span>
+                <button id="cash-out-switch" type="button" role="switch" aria-checked="true" aria-label="Catat sebagai pembayaran tunai (kas keluar)" class="drawer-switch relative inline-flex items-center shrink-0 w-11 h-6 rounded-full bg-primary p-0.5 transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-surface translate-x-5 transition-transform duration-state-change"></span>
+                </button>
+              </div>
+
+              <!-- Live Moving-Average HPP Preview Box -->
+              <div class="rounded-xl bg-surface-canvas border border-outline-subtle p-md flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Rata-rata bergerak</span>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums leading-snug">
+                  Stok 2.000 ml, HPP Rp 18 → Stok 5.000 ml, HPP baru Rp 19,80 per ml
+                </p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Modal Footer Buttons -->
+          <footer class="grid grid-cols-2 gap-sm pt-sm border-t border-outline-subtle">
+            <button id="reset-drawer-btn" type="button" class="min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Reset</span>
+            </button>
+            <button id="save-drawer-btn" type="button" class="min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Simpan</span>
+            </button>
+          </footer>
+        </aside>
+
+        <!-- DIRECTLY BELOW FORM: KARTU STOK - SUSU SEGAR -->
+        <section aria-label="Kartu Stok Susu Segar" class="w-full bg-surface rounded-2xl p-lg shadow-[0_24px_64px_rgba(17,17,17,0.14)] flex flex-col gap-md min-w-0">
+          <header class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kartu Stok - Susu Segar</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Selisih kurang dicatat sebagai beban selisih persediaan</p>
+            </div>
+
+            <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-md">Opname / Penyesuaian Stok</span>
+            </button>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-subtle text-on-surface-muted">
+                  <th class="py-sm px-xs font-label text-label-sm">Tanggal</th>
+                  <th class="py-sm px-xs font-label text-label-sm">Tipe</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">Qty</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">Stok Sebelum</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">Stok Sesudah</th>
+                  <th class="py-sm px-xs font-label text-label-sm">Referensi</th>
+                  <th class="py-sm px-xs font-label text-label-sm">Oleh</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">14 Des 2026 - 14.15</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Keluar</span></td>
+                  <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">-240 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">12.240 ml</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">12.000 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">ORD-142</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Rina (Kasir)</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">14 Des 2026 - 11.40</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-warning/20 text-on-status-warning font-label text-label-sm">Void</span></td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">+120 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">12.120 ml</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">12.240 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">VOID-019</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pak Budi (Admin)</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">14 Des 2026 - 08.10</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-canvas text-status-success-text font-label text-label-sm">Masuk</span></td>
+                  <td class="py-sm px-xs font-label text-label-md text-status-success-text text-right tabular-nums">+3.000 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">9.120 ml</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">12.120 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">PO-2026-1214</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pak Budi (Admin)</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">13 Des 2026 - 21.30</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-sm">Penyesuaian</span></td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">-80 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">9.200 ml</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">9.120 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">OPN-2026-1213</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Pak Budi (Admin)</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">13 Des 2026 - 16.05</td>
+                  <td class="py-sm px-xs"><span class="inline-flex items-center px-sm py-xs rounded-full bg-status-error-surface text-on-status-error-surface font-label text-label-sm">Keluar</span></td>
+                  <td class="py-sm px-xs font-label text-label-md text-status-error text-right tabular-nums">-360 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted text-right tabular-nums">9.560 ml</td>
+                  <td class="py-sm px-xs font-label text-label-md text-on-surface text-right tabular-nums">9.200 ml</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface tabular-nums">ORD-138</td>
+                  <td class="py-sm px-xs font-body text-body-sm text-on-surface-muted">Rina (Kasir)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('stock-in-modal');
+      var pageShell = document.getElementById('page-shell');
+      var openBtn = document.getElementById('open-drawer-btn');
+      var closeBtn = document.getElementById('close-drawer-btn');
+      var resetBtn = document.getElementById('reset-drawer-btn');
+      var form = document.getElementById('stock-in-form');
+      var lowToggle = document.getElementById('low-stock-toggle');
+      var searchInput = document.getElementById('table-search');
+      var rows = document.querySelectorAll('[data-row]');
+      var onlyLow = false;
+      var lockClasses = ['absolute', 'inset-x-0', 'top-0', 'h-full', 'overflow-hidden', 'pointer-events-none', 'select-none'];
+
+      function setModalOpen(isOpen) {
+        if (modal) modal.hidden = !isOpen;
+        if (pageShell) {
+          lockClasses.forEach(function (cls) {
+            pageShell.classList.toggle(cls, isOpen);
+          });
+        }
+      }
+
+      function filterRows() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        rows.forEach(function (row) {
+          var isLow = row.getAttribute('data-low') === 'true';
+          var text = row.textContent.toLowerCase();
+          var show = (!onlyLow || isLow) && (!q || text.indexOf(q) !== -1);
+          row.hidden = !show;
+        });
+      }
+
+      if (lowToggle) {
+        lowToggle.addEventListener('click', function () {
+          onlyLow = !onlyLow;
+          lowToggle.setAttribute('aria-checked', onlyLow ? 'true' : 'false');
+          lowToggle.classList.toggle('bg-primary', onlyLow);
+          lowToggle.classList.toggle('bg-surface-container-high', !onlyLow);
+          var knob = lowToggle.querySelector('span');
+          if (knob) {
+            knob.classList.toggle('translate-x-5', onlyLow);
+            knob.classList.toggle('translate-x-0', !onlyLow);
+          }
+          filterRows();
+        });
+      }
+      if (searchInput) searchInput.addEventListener('input', filterRows);
+
+      var kartuTitle = document.getElementById('kartu-stok-title');
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) {
+            r.classList.remove('bg-surface-container-low');
+            r.removeAttribute('data-selected');
+          });
+          row.classList.add('bg-surface-container-low');
+          row.setAttribute('data-selected', 'true');
+          var name = row.getAttribute('data-name');
+          if (kartuTitle && name) {
+            kartuTitle.textContent = 'Kartu Stok - ' + name;
+          }
+        });
+      });
+
+      if (openBtn) openBtn.addEventListener('click', function () { setModalOpen(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setModalOpen(false); });
+      if (resetBtn && form) resetBtn.addEventListener('click', function () { form.reset(); });
+
+      document.querySelectorAll('.drawer-switch').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var checked = btn.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          btn.setAttribute('aria-checked', next ? 'true' : 'false');
+          btn.classList.toggle('bg-primary', next);
+          btn.classList.toggle('bg-surface-container-high', !next);
+          var knob = btn.querySelector('span');
+          if (knob) {
+            knob.classList.toggle('translate-x-5', next);
+            knob.classList.toggle('translate-x-0', !next);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

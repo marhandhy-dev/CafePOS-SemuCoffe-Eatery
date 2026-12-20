@@ -104,3 +104,41 @@ export function buatKontrolRentang(awal, onTerapkan) {
   return f;
 }
 export const tglPanjang = (iso) => { const [y, m, d] = iso.split('-'); return `${d} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+m - 1]} ${y}`; };
+
+/* ------------------------------------------------------- formulir dan dialog */
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** Angka dengan koma desimal Indonesia, tanpa pembulatan ke bilangan bulat (stok bisa pecahan). */
+export const desimal = (n, d = 3) => (Number(n) || 0).toLocaleString('id-ID', { maximumFractionDigits: d });
+export const rupiahDes = (n) => 'Rp ' + desimal(n, 2);
+export const KELAS_INPUT = 'w-full min-h-[44px] px-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
+export const medan = (label, isi) => `<label class="flex flex-col gap-xs"><span class="font-label text-label-sm text-on-surface">${label}</span>${isi}</label>`;
+
+/** Dialog berisi formulir. kirim(form) dijalankan saat Simpan; error yang dilempar tampil di dialog.
+ *  Mengembalikan Promise<boolean>: true bila tersimpan. siap(form) opsional untuk menyambung perilaku. */
+export function dialogForm({ judul, isi, tombol = 'Simpan', siap, kirim }) {
+  return new Promise((resolve) => {
+    const ov = document.createElement('div');
+    ov.className = 'fixed inset-0 z-50 bg-primary/45 flex items-center justify-center p-md overflow-y-auto';
+    ov.innerHTML = `<form class="w-full max-w-[480px] my-auto bg-surface rounded-2xl p-lg shadow-[0_24px_64px_rgba(17,17,17,0.22)] flex flex-col gap-md" role="dialog" aria-modal="true" aria-labelledby="dlg-judul">
+      <h2 id="dlg-judul" class="font-headline text-headline-md text-on-surface"></h2>
+      <div data-isi class="flex flex-col gap-sm"></div>
+      <p data-galat role="alert" class="font-label text-label-md text-status-error" hidden></p>
+      <div class="flex items-center justify-end gap-sm">
+        <button type="button" data-batal class="min-h-[44px] px-lg rounded-md bg-surface-tile text-on-surface font-label text-label-lg">Batal</button>
+        <button type="submit" class="min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg disabled:opacity-50"></button>
+      </div></form>`;
+    const f = ov.firstElementChild, ok = f.querySelector('[type=submit]'), galat = f.querySelector('[data-galat]');
+    f.querySelector('h2').textContent = judul; f.querySelector('[data-isi]').innerHTML = isi; ok.textContent = tombol;
+    const tutup = (v) => { document.removeEventListener('keydown', esk); ov.remove(); resolve(v); };
+    const esk = (e) => { if (e.key === 'Escape') tutup(false); };
+    document.addEventListener('keydown', esk);
+    f.querySelector('[data-batal]').addEventListener('click', () => tutup(false));
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); ok.disabled = true; galat.hidden = true;
+      try { await kirim(f); tutup(true); } catch (err) { galat.textContent = pesanError(err); galat.hidden = false; ok.disabled = false; }
+    });
+    document.body.appendChild(ov);
+    if (siap) siap(f);
+    (f.querySelector('input,select') || ok).focus();
+  });
+}

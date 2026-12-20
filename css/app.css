@@ -839,9 +839,6 @@ input:where([type="file"]):focus {
 .w-\[20px\] {
   width: 20px;
 }
-.w-\[31\%\] {
-  width: 31%;
-}
 .w-\[32px\] {
   width: 32px;
 }
@@ -860,17 +857,11 @@ input:where([type="file"]):focus {
 .w-\[48px\] {
   width: 48px;
 }
-.w-\[54\%\] {
-  width: 54%;
-}
 .w-\[56px\] {
   width: 56px;
 }
 .w-\[58\%\] {
   width: 58%;
-}
-.w-\[6\%\] {
-  width: 6%;
 }
 .w-\[68px\] {
   width: 68px;
@@ -883,9 +874,6 @@ input:where([type="file"]):focus {
 }
 .w-\[8px\] {
   width: 8px;
-}
-.w-\[9\%\] {
-  width: 9%;
 }
 .w-\[92\%\] {
   width: 92%;

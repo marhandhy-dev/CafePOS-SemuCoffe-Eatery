@@ -982,6 +982,9 @@ input:where([type="file"]):focus {
 .resize-none {
   resize: none;
 }
+.list-decimal {
+  list-style-type: decimal;
+}
 .grid-cols-1 {
   grid-template-columns: repeat(1, minmax(0, 1fr));
 }
@@ -1981,6 +1984,9 @@ input[type="range"] {
   }
 }
 @media (min-width: 1024px) {
+  .lg\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
   .lg\:flex {
     display: flex;
   }

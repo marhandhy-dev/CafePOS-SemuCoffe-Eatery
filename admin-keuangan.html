@@ -387,6 +387,10 @@
                   <span data-design-text-token="label-md">Catat Modal</span>
                 </button>
               </form>
+              <div
+                class="flex flex-col gap-xs pt-sm border-t border-outline-subtle"
+                id="md-riwayat"
+              ></div>
             </section>
           </div>
 
@@ -399,14 +403,41 @@
                 <h2
                   class="font-headline text-headline-md text-on-surface"
                   data-design-text-token="headline-md"
+                  id="bb-judul"
                 >
                   Daftar Beban Bulan Ini
                 </h2>
-                <span
-                  class="px-sm py-xs rounded-full bg-surface-canvas text-on-surface-muted font-label text-label-sm"
-                  data-design-text-token="label-sm"
-                  id="bb-bulan"
-                ></span>
+                <div class="flex items-center gap-xs">
+                  <button
+                    aria-label="Bulan sebelumnya"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high disabled:opacity-40"
+                    id="bb-prev"
+                    type="button"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-[18px]"
+                      >chevron_left</span
+                    >
+                  </button>
+                  <span
+                    class="px-sm py-xs rounded-full bg-surface-canvas text-on-surface-muted font-label text-label-sm min-w-[112px] text-center"
+                    data-design-text-token="label-sm"
+                    id="bb-bulan"
+                  ></span>
+                  <button
+                    aria-label="Bulan berikutnya"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-tile text-on-surface hover:bg-surface-container-high disabled:opacity-40"
+                    id="bb-next"
+                    type="button"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-[18px]"
+                      >chevron_right</span
+                    >
+                  </button>
+                </div>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">

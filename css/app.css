@@ -890,6 +890,9 @@ input:where([type="file"]):focus {
 .min-w-0 {
   min-width: 0;
 }
+.min-w-\[112px\] {
+  min-width: 112px;
+}
 .min-w-\[160px\] {
   min-width: 160px;
 }

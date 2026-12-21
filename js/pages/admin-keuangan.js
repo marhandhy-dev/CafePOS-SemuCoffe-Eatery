@@ -15,6 +15,7 @@ import {
   toast,
   $,
 } from "../lib/admin.js";
+import { bagianJakarta } from "../lib/format.js";
 
 // Tulis lewat fungsi database (record_expense, delete_expense, record_capital): beban kas otomatis ikut tercatat di arus kas.
 const BULAN = [
@@ -39,7 +40,9 @@ const WARNA = [
 ];
 const BADGE =
   "inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap";
-let rows = [];
+let rows = [],
+  modal = [],
+  bulan = awalBulan(hariIni());
 
 function gambar() {
   const total = rows.reduce((s, r) => s + Number(r.nominal), 0);
@@ -56,7 +59,7 @@ function gambar() {
       <td class="py-sm px-xs text-right"><button type="button" data-id="${r.id}" aria-label="Hapus beban ${esc(r.kategori)}" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-muted hover:text-status-error hover:bg-status-error-surface"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">delete</span></button></td></tr>`;
       })
       .join("") ||
-    '<tr><td colspan="6" class="py-lg font-body text-body-md text-on-surface-muted">Belum ada beban bulan ini.</td></tr>';
+    '<tr><td colspan="6" class="py-lg font-body text-body-md text-on-surface-muted">Belum ada beban pada periode ini.</td></tr>';
   $("#bb-total").textContent = rupiah(total);
   // proporsi: 3 kategori terbesar, sisanya digabung
   const per = {};
@@ -84,18 +87,51 @@ function gambar() {
     .join("");
 }
 
+const wib = (tgl) => new Date(`${tgl}T00:00:00+07:00`).toISOString();
+const bulanIni = () => awalBulan(hariIni());
+
+function gambarBulan() {
+  $("#bb-bulan").textContent =
+    `${BULAN[+bulan.slice(5, 7) - 1]} ${bulan.slice(0, 4)}`;
+  $("#bb-judul").textContent =
+    bulan === bulanIni() ? "Daftar Beban Bulan Ini" : "Daftar Beban";
+  $("#bb-next").disabled = bulan >= bulanIni();
+  const total = modal.reduce((s, m) => s + Number(m.nominal), 0);
+  $("#md-riwayat").innerHTML =
+    `<div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface">Riwayat Modal</span><span class="font-label text-label-sm text-on-surface-muted tabular-nums">${rupiah(total)}</span></div>` +
+    (modal
+      .map((m) => {
+        const b = bagianJakarta(new Date(m.tanggal));
+        return `<div class="flex items-center justify-between gap-sm"><span class="font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">${tglPanjang(`${b.y}-${String(b.m).padStart(2, "0")}-${String(b.d).padStart(2, "0")}`)}</span><span class="font-body text-body-sm text-on-surface truncate flex-1">${esc(m.catatan || "–")}</span><span class="font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">${rupiah(m.nominal)}</span></div>`;
+      })
+      .join("") ||
+      '<p class="font-body text-body-sm text-on-surface-muted">Belum ada setoran modal pada bulan ini.</p>');
+}
+
 async function muat() {
-  const awal = awalBulan(hariIni()),
-    depan = awalBulan(geser(awal, 32));
-  rows = await ambil(
-    sb
-      .from("expenses")
-      .select("id,tanggal,kategori,nominal,keterangan,cash_transactions(id)")
-      .gte("tanggal", awal)
-      .lt("tanggal", depan)
-      .order("tanggal", { ascending: false })
-      .order("id", { ascending: false }),
-  );
+  const depan = awalBulan(geser(bulan, 32));
+  [rows, modal] = await Promise.all([
+    ambil(
+      sb
+        .from("expenses")
+        .select("id,tanggal,kategori,nominal,keterangan,cash_transactions(id)")
+        .gte("tanggal", bulan)
+        .lt("tanggal", depan)
+        .order("tanggal", { ascending: false })
+        .order("id", { ascending: false }),
+    ),
+    ambil(
+      sb
+        .from("cash_transactions")
+        .select("id,tanggal,nominal,catatan")
+        .eq("sumber", "modal")
+        .gte("tanggal", wib(bulan))
+        .lt("tanggal", wib(depan))
+        .order("tanggal", { ascending: false })
+        .order("id", { ascending: false }),
+    ),
+  ]);
+  gambarBulan();
   gambar();
 }
 const segarkan = () => muat().catch(tampilGalat);
@@ -118,9 +154,15 @@ async function simpan(tombol, kerja, sukses) {
 
 mulaiAdmin().then(async (p) => {
   if (!p) return;
-  const b = hariIni();
-  $("#bb-bulan").textContent = `${BULAN[+b.slice(5, 7) - 1]} ${b.slice(0, 4)}`;
-  $("#bb-tgl").value = b;
+  $("#bb-tgl").value = hariIni();
+  $("#bb-prev").addEventListener("click", () => {
+    bulan = awalBulan(geser(bulan, -1));
+    segarkan();
+  });
+  $("#bb-next").addEventListener("click", () => {
+    bulan = awalBulan(geser(bulan, 32));
+    segarkan();
+  });
   $("#bb-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const nominal = Number($("#bb-nominal").value);

@@ -3,6 +3,12 @@
 font lokal (css/fonts.css), favicon, css/app.css, tanpa gambar eksternal, dan skrip modul per halaman.
 Menandai elemen dinamis dengan id. Jalankan dari akar proyek:  python3 tools/build_admin.py
 Butuh: pip install beautifulsoup4. Sumber: desain/stitch/*.html (ekspor Stitch yang sudah dibersihkan dari gambar base64).
+
+PERHATIAN: semua halaman di bawah sudah dihubungkan ke database dan diedit tangan. Menjalankan skrip ini akan menimpa
+perubahan itu, jadi secara bawaan semuanya DILEWATI. Pakai --paksa hanya bila Anda mengekspor ulang desain Stitch
+dan siap menghubungkan ulang halamannya (commit ke git lebih dulu):
+    python3 tools/build_admin.py --paksa                      # semua halaman
+    python3 tools/build_admin.py --paksa admin-promo.html     # satu halaman
 """
 import os, re, sys
 from bs4 import BeautifulSoup
@@ -89,8 +95,13 @@ def build(name, out, title, js):
     print('ditulis', out, len(html))
 
 if __name__ == '__main__':
-    only = set(sys.argv[1:])
+    args = sys.argv[1:]
+    paksa = '--paksa' in args
+    only = {a for a in args if a != '--paksa'}
+    terhubung = {out for out, _, _ in PAGES.values()}  # semua halaman admin sudah terhubung ke database
     for name, (out, title, js) in PAGES.items():
         if only and out not in only: continue
+        if out in terhubung and not paksa:
+            print('dilewati (sudah terhubung ke database, pakai --paksa untuk menimpa):', out); continue
         build(name, out, title, js)
     if WARN: print('\nPERINGATAN:\n' + '\n'.join(sorted(set(WARN))))

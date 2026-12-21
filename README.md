@@ -5,18 +5,22 @@ dan Supabase sebagai database dan autentikasi. Tampilan berasal dari desain Stit
 
 ## Status modul
 
-| Modul | Status |
-|---|---|
-| Login (kasir dan admin) | Selesai |
-| Buka shift, tutup shift (selisih kas tidak terlihat kasir) | Selesai |
-| Kasir: menu per kategori, pencarian, lencana promo, stok bahan | Selesai |
-| Pilihan varian (ukuran, level gula, tambahan, catatan) dari database | Selesai |
-| Keranjang, mesin promo otomatis, pajak, pembulatan, member | Selesai |
-| Pembayaran (tunai, kartu, QRIS, e-wallet) dan struk digital | Selesai |
-| Halaman admin (dasbor, menu, bahan, promo, laporan, selisih kas, analisis, simulator) | Belum: tahap berikutnya |
+| Modul                                                                   | Status  |
+| ----------------------------------------------------------------------- | ------- |
+| Login (kasir dan admin)                                                 | Selesai |
+| Buka shift, tutup shift (selisih kas tidak terlihat kasir)              | Selesai |
+| Kasir: menu per kategori, pencarian, lencana promo, stok bahan          | Selesai |
+| Pilihan varian (ukuran, level gula, tambahan, catatan) dari database    | Selesai |
+| Keranjang, mesin promo otomatis, pajak, pembulatan, member              | Selesai |
+| Pembayaran (tunai, kartu, QRIS, e-wallet) dan struk digital             | Selesai |
+| Admin: dasbor, laporan, analisis menu, simulator, selisih kas           | Selesai |
+| Admin: menu dan resep, bahan dan stok (bahan masuk, opname, kartu stok) | Selesai |
+| Admin: beban dan modal (per bulan), riwayat transaksi dan void          | Selesai |
+| Admin: promo (enam jenis, simulasi), pengaturan, akun kasir             | Selesai |
 
-Sementara halaman admin belum dibuat, akun admin diarahkan ke layar kasir (admin boleh bertransaksi tanpa shift).
-Fungsi database untuk halaman admin (laporan, analisis menu, simulator, selisih kas) sudah ada di `CafePOS_schema.sql`.
+Akun dengan peran admin masuk ke dasbor; akun kasir masuk ke layar kasir (kasir yang membuka halaman admin dialihkan ke layar kasir).
+Akun login baru dibuat dari dashboard Supabase (Authentication, Users); profil kasir terbentuk otomatis dan peran serta status aktifnya
+diatur dari halaman Pengaturan.
 
 ## Menjalankan di komputer sendiri
 
@@ -39,10 +43,12 @@ Fungsi database untuk halaman admin (laporan, analisis menu, simulator, selisih 
 ## Mengubah tampilan
 
 CSS sudah dibangun di `css/app.css`. Jika Anda mengubah kelas Tailwind di HTML/JS:
+
 ```
 npm install
 npm run css
 ```
+
 Token desain (warna, font, jarak) ada di `tailwind.config.cjs` dan berasal dari Stitch.
 
 ## Tes
@@ -50,6 +56,7 @@ Token desain (warna, font, jarak) ada di `tailwind.config.cjs` dan berasal dari 
 ```
 npm test        # 11 tes logika: mesin promo dan perhitungan total (termasuk contoh pesanan Rp104.700)
 ```
+
 Pengujian alur lengkap di browser (login, shift, varian, promo, pembayaran, struk, tutup shift) sudah dijalankan terhadap
 database dengan skema CafePOS dan seluruhnya lolos.
 
@@ -81,3 +88,8 @@ js/vendor/supabase.js supabase-js (UMD)
 css/app.css           Hasil build Tailwind
 tests/                Tes logika
 ```
+
+- Halaman admin sudah diedit tangan setelah dibangun dari desain Stitch. `tools/build_admin.py` melewati semuanya kecuali dengan `--paksa`
+  (lihat komentar di awal skrip); jangan menjalankannya dengan `--paksa` tanpa commit ke git lebih dulu.
+- Saldo kas awal di Pengaturan dipakai sebagai saldo awal laporan arus kas, bukan modal laci per shift.
+- Grup varian dan pilihannya (tabel `modifier_groups`, `modifier_options`) belum punya halaman admin; atur lewat Table Editor Supabase.

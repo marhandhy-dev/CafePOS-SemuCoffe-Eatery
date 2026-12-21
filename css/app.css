@@ -662,6 +662,9 @@ input:where([type="file"]):focus {
 .grid {
   display: grid;
 }
+.contents {
+  display: contents;
+}
 .hidden {
   display: none;
 }
@@ -991,6 +994,12 @@ input:where([type="file"]):focus {
 .grid-cols-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.grid-cols-\[1fr_72px\] {
+  grid-template-columns: 1fr 72px;
+}
+.grid-cols-\[1fr_72px_40px\] {
+  grid-template-columns: 1fr 72px 40px;
+}
 .flex-col {
   flex-direction: column;
 }
@@ -1054,6 +1063,9 @@ input:where([type="file"]):focus {
 .divide-outline-subtle > :not([hidden]) ~ :not([hidden]) {
   --tw-divide-opacity: 1;
   border-color: rgb(226 226 227 / var(--tw-divide-opacity, 1));
+}
+.self-start {
+  align-self: flex-start;
 }
 .overflow-hidden {
   overflow: hidden;
@@ -1958,6 +1970,9 @@ input[type="range"] {
   }
 }
 @media (min-width: 768px) {
+  .md\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
   .md\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

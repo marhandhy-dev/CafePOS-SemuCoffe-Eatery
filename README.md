@@ -5,18 +5,18 @@ dan Supabase sebagai database dan autentikasi. Tampilan berasal dari desain Stit
 
 ## Status modul
 
-| Modul                                                                   | Status  |
-| ----------------------------------------------------------------------- | ------- |
-| Login (kasir dan admin)                                                 | Selesai |
-| Buka shift, tutup shift (selisih kas tidak terlihat kasir)              | Selesai |
-| Kasir: menu per kategori, pencarian, lencana promo, stok bahan          | Selesai |
-| Pilihan varian (ukuran, level gula, tambahan, catatan) dari database    | Selesai |
-| Keranjang, mesin promo otomatis, pajak, pembulatan, member              | Selesai |
-| Pembayaran (tunai, kartu, QRIS, e-wallet) dan struk digital             | Selesai |
-| Admin: dasbor, laporan, analisis menu, simulator, selisih kas           | Selesai |
+| Modul | Status |
+|---|---|
+| Login (kasir dan admin) | Selesai |
+| Buka shift, tutup shift (selisih kas tidak terlihat kasir) | Selesai |
+| Kasir: menu per kategori, pencarian, lencana promo, stok bahan | Selesai |
+| Pilihan varian (ukuran, level gula, tambahan, catatan) dari database | Selesai |
+| Keranjang, mesin promo otomatis, pajak, pembulatan, member | Selesai |
+| Pembayaran (tunai, kartu, QRIS, e-wallet) dan struk digital | Selesai |
+| Admin: dasbor, laporan, analisis menu, simulator, selisih kas | Selesai |
 | Admin: menu dan resep, bahan dan stok (bahan masuk, opname, kartu stok) | Selesai |
-| Admin: beban dan modal (per bulan), riwayat transaksi dan void          | Selesai |
-| Admin: promo (enam jenis, simulasi), pengaturan, akun kasir             | Selesai |
+| Admin: beban dan modal (per bulan), riwayat transaksi dan void | Selesai |
+| Admin: promo (enam jenis, simulasi), pengaturan, akun kasir | Selesai |
 
 Akun dengan peran admin masuk ke dasbor; akun kasir masuk ke layar kasir (kasir yang membuka halaman admin dialihkan ke layar kasir).
 Akun login baru dibuat dari dashboard Supabase (Authentication, Users); profil kasir terbentuk otomatis dan peran serta status aktifnya
@@ -43,12 +43,10 @@ diatur dari halaman Pengaturan.
 ## Mengubah tampilan
 
 CSS sudah dibangun di `css/app.css`. Jika Anda mengubah kelas Tailwind di HTML/JS:
-
 ```
 npm install
 npm run css
 ```
-
 Token desain (warna, font, jarak) ada di `tailwind.config.cjs` dan berasal dari Stitch.
 
 ## Tes
@@ -56,15 +54,17 @@ Token desain (warna, font, jarak) ada di `tailwind.config.cjs` dan berasal dari 
 ```
 npm test        # 11 tes logika: mesin promo dan perhitungan total (termasuk contoh pesanan Rp104.700)
 ```
-
 Pengujian alur lengkap di browser (login, shift, varian, promo, pembayaran, struk, tutup shift) sudah dijalankan terhadap
 database dengan skema CafePOS dan seluruhnya lolos.
 
 ## Foto menu
 
-Kolom `foto_url` pada tabel `menu_items` berisi alamat gambar. Jika kosong, kartu menu menampilkan ikon cangkir.
-Cara mengisi: unggah gambar ke Supabase Storage (bucket publik) atau ke folder `assets/foto/` di repositori ini, lalu salin alamatnya ke `foto_url`
-lewat Table Editor.
+Foto diunggah dari halaman Menu & Resep (Tambah atau Ubah Menu, kolom Foto menu). Aplikasi mengubah gambar apa pun (JPG, PNG, WebP) menjadi WebP,
+memperkecilnya hingga sisi terpanjang 800 piksel, lalu menyimpannya di Supabase Storage (bucket `menu-foto`); alamatnya disimpan di kolom `foto_url`.
+Jika kosong, kartu menu menampilkan ikon cangkir.
+
+Sekali saja, jalankan `database/migrasi_foto_menu.sql` di SQL Editor Supabase untuk membuat bucket dan aturan aksesnya
+(publik untuk dibaca, hanya admin yang boleh mengunggah dan menghapus; server hanya menerima WebP sampai 2 MB).
 
 ## Catatan dan batasan
 
@@ -88,7 +88,6 @@ js/vendor/supabase.js supabase-js (UMD)
 css/app.css           Hasil build Tailwind
 tests/                Tes logika
 ```
-
 - Halaman admin sudah diedit tangan setelah dibangun dari desain Stitch. `tools/build_admin.py` melewati semuanya kecuali dengan `--paksa`
   (lihat komentar di awal skrip); jangan menjalankannya dengan `--paksa` tanpa commit ke git lebih dulu.
 - Saldo kas awal di Pengaturan dipakai sebagai saldo awal laporan arus kas, bukan modal laci per shift.

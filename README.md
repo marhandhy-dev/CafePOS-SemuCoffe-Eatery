@@ -21,8 +21,9 @@ dan Supabase sebagai database dan autentikasi. Tampilan berasal dari desain Stit
 | Biaya kemasan per transaksi (nominal dan tipe order diatur di Pengaturan), tampil di keranjang, struk, dan detail transaksi | Selesai |
 
 Akun dengan peran admin masuk ke dasbor; akun kasir masuk ke layar kasir (kasir yang membuka halaman admin dialihkan ke layar kasir).
-Akun login baru dibuat dari dashboard Supabase (Authentication, Users); profil kasir terbentuk otomatis dan peran serta status aktifnya
-diatur dari halaman Pengaturan.
+Kasir baru ditambahkan dari halaman Pengaturan (tombol + Tambah Kasir); peran dan status aktifnya juga diatur di sana.
+Untuk database yang sudah berjalan, jalankan dulu `database/migrasi_tambah_kasir.sql` di SQL Editor Supabase.
+Matikan "Allow new users to sign up" di Authentication supaya orang luar tidak bisa mendaftar sendiri.
 
 ## Menjalankan di komputer sendiri
 

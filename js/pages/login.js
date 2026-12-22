@@ -1,14 +1,8 @@
-import { sb, ambilProfil } from "../lib/api.js";
+import { sb, ambilProfil, keEmail } from "../lib/api.js";
 import { tanggalWib } from "../lib/format.js";
 
 const HALAMAN_AWAL = { kasir: "kasir.html", admin: "admin-dasbor.html" };
 const $ = (s) => document.querySelector(s);
-
-const DOMAIN = "gmail.com"; // harus sama dengan domain email akun di Supabase
-const keEmail = (v) => {
-  v = v.trim().toLowerCase();
-  return v.includes("@") ? v : `${v.replace(/\s+/g, ".")}@${DOMAIN}`; // akun lama berformat email tetap bisa masuk
-};
 
 const err = $("#form-error"),
   errText = $("#form-error-text");

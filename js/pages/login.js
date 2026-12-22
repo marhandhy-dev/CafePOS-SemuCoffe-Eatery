@@ -4,6 +4,12 @@ import { tanggalWib } from "../lib/format.js";
 const HALAMAN_AWAL = { kasir: "kasir.html", admin: "admin-dasbor.html" };
 const $ = (s) => document.querySelector(s);
 
+const DOMAIN = "gmail.com"; // harus sama dengan domain email akun di Supabase
+const keEmail = (v) => {
+  v = v.trim().toLowerCase();
+  return v.includes("@") ? v : `${v.replace(/\s+/g, ".")}@${DOMAIN}`; // akun lama berformat email tetap bisa masuk
+};
+
 const err = $("#form-error"),
   errText = $("#form-error-text");
 err.hidden = true;
@@ -36,7 +42,7 @@ $("#login-form").addEventListener("submit", async (e) => {
   btn.disabled = true;
   try {
     const { error } = await sb.auth.signInWithPassword({
-      email: $("#email-input").value.trim(),
+      email: keEmail($("#email-input").value),
       password: $("#password-input").value,
     });
     if (error) {

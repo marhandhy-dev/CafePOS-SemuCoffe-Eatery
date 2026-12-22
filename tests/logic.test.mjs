@@ -110,13 +110,16 @@ test('ringkasAturan: ringkasan tiap tipe promo', async () => {
 test('biaya kemasan: hanya untuk tipe yang dipilih, ikut kena pajak, tidak terkena diskon', async () => {
   const { biayaKemasan } = await import('../js/lib/cart.js');
   const item = [{ unit: 20000, qty: 1, diskon: 0, kena_pajak: true }];
-  const set = { pajak_rate: 0.1, harga_termasuk_pajak: false, pembulatan: 100, biaya_kemasan: 5000, kemasan_tipe: 'dine_in' };
-  const a = hitungTotal(item, [], set, 'dine_in');
+  const set = { pajak_rate: 0.1, harga_termasuk_pajak: false, pembulatan: 100, biaya_kemasan: 5000, kemasan_tipe: 'take_away' };
+  const a = hitungTotal(item, [], set, 'take_away');
   assert.equal(a.biaya_kemasan, 5000); assert.equal(a.subtotal, 20000); assert.equal(a.dpp, 25000); assert.equal(a.pajak, 2500); assert.equal(a.total, 27500);
-  assert.equal(hitungTotal(item, [], set, 'take_away').total, 22000);                        // tipe lain: tanpa kemasan
-  assert.equal(hitungTotal(item, [], { ...set, kemasan_tipe: 'semua' }, 'take_away').total, 27500);
-  assert.equal(hitungTotal(item, [], { ...set, harga_termasuk_pajak: true }, 'dine_in').total, 25000);  // harga sudah termasuk pajak
-  assert.equal(hitungTotal([], [], set, 'dine_in').total, 0);                                // keranjang kosong: tanpa kemasan
-  assert.equal(biayaKemasan({}, 'dine_in'), 0);                                              // tanpa pengaturan: tidak ada biaya
+  assert.equal(hitungTotal(item, [], set, 'dine_in').total, 22000);                          // tipe lain: tanpa kemasan
+  assert.equal(hitungTotal(item, [], { ...set, kemasan_tipe: 'semua' }, 'dine_in').total, 27500);
+  assert.equal(hitungTotal(item, [], { ...set, kemasan_tipe: 'dine_in' }, 'dine_in').total, 27500);   // bisa dipindah ke dine-in lewat Pengaturan
+  assert.equal(hitungTotal(item, [], { ...set, harga_termasuk_pajak: true }, 'take_away').total, 25000);  // harga sudah termasuk pajak
+  assert.equal(hitungTotal([], [], set, 'take_away').total, 0);                              // keranjang kosong: tanpa kemasan
+  assert.equal(biayaKemasan({ biaya_kemasan: 5000 }, 'take_away'), 5000);                    // tanpa tipe tersimpan: bawaan take away
+  assert.equal(biayaKemasan({}, 'take_away'), 0);                                            // tanpa nominal: tidak ada biaya
   assert.equal(biayaKemasan({ biaya_kemasan: -1000, kemasan_tipe: 'semua' }, 'dine_in'), 0);
 });
+

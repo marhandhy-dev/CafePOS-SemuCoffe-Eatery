@@ -5,19 +5,19 @@ dan Supabase sebagai database dan autentikasi. Tampilan berasal dari desain Stit
 
 ## Status modul
 
-| Modul | Status |
-|---|---|
-| Login (kasir dan admin) | Selesai |
-| Buka shift, tutup shift (selisih kas tidak terlihat kasir) | Selesai |
-| Kasir: menu per kategori, pencarian, lencana promo, stok bahan | Selesai |
-| Pilihan varian (ukuran, level gula, tambahan, catatan) dari database | Selesai |
-| Keranjang, mesin promo otomatis, pajak, pembulatan, member | Selesai |
-| Pembayaran (tunai, kartu, QRIS, e-wallet) dan struk digital | Selesai |
-| Admin: dasbor, laporan, analisis menu, simulator, selisih kas | Selesai |
-| Admin: menu dan resep, bahan dan stok (bahan masuk, opname, kartu stok) | Selesai |
-| Admin: beban dan modal (per bulan), riwayat transaksi dan void | Selesai |
-| Admin: promo (enam jenis, simulasi), pengaturan, akun kasir | Selesai |
-| Admin: halaman Member (daftar, cari, tambah, ubah, ringkasan belanja) dan tombol Member Baru di layar kasir | Selesai |
+| Modul                                                                                                                       | Status  |
+| --------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Login (kasir dan admin)                                                                                                     | Selesai |
+| Buka shift, tutup shift (selisih kas tidak terlihat kasir)                                                                  | Selesai |
+| Kasir: menu per kategori, pencarian, lencana promo, stok bahan                                                              | Selesai |
+| Pilihan varian (ukuran, level gula, tambahan, catatan) dari database                                                        | Selesai |
+| Keranjang, mesin promo otomatis, pajak, pembulatan, member                                                                  | Selesai |
+| Pembayaran (tunai, kartu, QRIS, e-wallet) dan struk digital                                                                 | Selesai |
+| Admin: dasbor, laporan, analisis menu, simulator, selisih kas                                                               | Selesai |
+| Admin: menu dan resep, bahan dan stok (bahan masuk, opname, kartu stok)                                                     | Selesai |
+| Admin: beban dan modal (per bulan), riwayat transaksi dan void                                                              | Selesai |
+| Admin: promo (enam jenis, simulasi), pengaturan, akun kasir                                                                 | Selesai |
+| Admin: halaman Member (daftar, cari, tambah, ubah, ringkasan belanja) dan tombol Member Baru di layar kasir                 | Selesai |
 | Biaya kemasan per transaksi (nominal dan tipe order diatur di Pengaturan), tampil di keranjang, struk, dan detail transaksi | Selesai |
 
 Akun dengan peran admin masuk ke dasbor; akun kasir masuk ke layar kasir (kasir yang membuka halaman admin dialihkan ke layar kasir).
@@ -45,10 +45,12 @@ diatur dari halaman Pengaturan.
 ## Mengubah tampilan
 
 CSS sudah dibangun di `css/app.css`. Jika Anda mengubah kelas Tailwind di HTML/JS:
+
 ```
 npm install
 npm run css
 ```
+
 Token desain (warna, font, jarak) ada di `tailwind.config.cjs` dan berasal dari Stitch.
 
 ## Tes
@@ -56,6 +58,7 @@ Token desain (warna, font, jarak) ada di `tailwind.config.cjs` dan berasal dari 
 ```
 npm test        # 11 tes logika: mesin promo dan perhitungan total (termasuk contoh pesanan Rp104.700)
 ```
+
 Pengujian alur lengkap di browser (login, shift, varian, promo, pembayaran, struk, tutup shift) sudah dijalankan terhadap
 database dengan skema CafePOS dan seluruhnya lolos.
 
@@ -76,7 +79,7 @@ sekali saja dan aman diulang: `migrasi_biaya_kemasan.sql` (kolom `sales.biaya_ke
 
 ## Biaya kemasan
 
-Di Pengaturan, kartu Biaya Kemasan: nominal tetap per transaksi (0 = tidak ada) dan tipe order yang dikenai (Dine-in, Take away, atau keduanya).
+Di Pengaturan, kartu Biaya Kemasan: nominal tetap per transaksi (0 = tidak ada) dan tipe order yang dikenai (bawaan: Take away; bisa diganti ke Dine-in atau keduanya).
 Biaya ditambahkan setelah diskon (promo tidak memotongnya), ikut kena pajak, dan masuk ke subtotal serta penjualan neto, jadi laporan otomatis memuatnya.
 Transaksi lama tidak berubah.
 
@@ -102,6 +105,7 @@ js/vendor/supabase.js supabase-js (UMD)
 css/app.css           Hasil build Tailwind
 tests/                Tes logika
 ```
+
 - Halaman admin sudah diedit tangan setelah dibangun dari desain Stitch. `tools/build_admin.py` melewati semuanya kecuali dengan `--paksa`
   (lihat komentar di awal skrip); jangan menjalankannya dengan `--paksa` tanpa commit ke git lebih dulu.
 - Saldo kas awal di Pengaturan dipakai sebagai saldo awal laporan arus kas, bukan modal laci per shift.

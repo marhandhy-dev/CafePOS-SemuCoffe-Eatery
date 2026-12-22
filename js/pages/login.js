@@ -1,8 +1,16 @@
-import { sb, ambilProfil, keEmail } from "../lib/api.js";
+import { sb, ambilProfil } from "../lib/api.js";
 import { tanggalWib } from "../lib/format.js";
 
 const HALAMAN_AWAL = { kasir: "kasir.html", admin: "admin-dasbor.html" };
 const $ = (s) => document.querySelector(s);
+
+// Ganti dengan bagian depan Gmail ANDA SENDIRI (sebelum @). Surel reset kata sandi akan masuk ke kotak masuk Anda.
+const BASIS = "emailanda";
+const keEmail = (v) => {
+  v = v.trim().toLowerCase();
+  if (v.includes("@")) return v; // akun lama berformat email tetap bisa masuk
+  return `${BASIS}+${v.replace(/\s+/g, ".")}@gmail.com`;
+};
 
 const err = $("#form-error"),
   errText = $("#form-error-text");
@@ -40,7 +48,7 @@ $("#login-form").addEventListener("submit", async (e) => {
       password: $("#password-input").value,
     });
     if (error) {
-      tampilError("Email atau kata sandi salah");
+      tampilError("Nama pengguna atau kata sandi salah");
       return;
     }
     const profil = await ambilProfil();

@@ -103,6 +103,16 @@ const KARTU = {
     },
     baca: () => ({ saldo_kas_awal: angka("#initial-cash", "Saldo kas awal") }),
   },
+  kemasan: {
+    isi: () => {
+      $("#kemasan-nominal").value = set.biaya_kemasan ?? 0;
+      $("#kemasan-tipe").value = set.kemasan_tipe ?? "dine_in";
+    },
+    baca: () => ({
+      biaya_kemasan: angka("#kemasan-nominal", "Biaya kemasan"),
+      kemasan_tipe: v("#kemasan-tipe"),
+    }),
+  },
   foodcost: {
     isi: () => {
       $("#food-cost-target").value = set.target_food_cost ?? 35;

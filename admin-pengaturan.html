@@ -124,6 +124,17 @@
             </a>
             <a
               class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-member.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >loyalty</span
+              >
+              <span data-design-text-token="label-md">Member</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
               href="admin-transaksi.html"
             >
               <span
@@ -874,6 +885,104 @@
             </div>
           </article>
 
+          <article
+            data-kartu="kemasan"
+            class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md h-full"
+            data-component-id="card-elevated"
+            data-component-type="card"
+          >
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center gap-sm">
+                <div
+                  class="w-[40px] h-[40px] rounded-md bg-surface-tile flex items-center justify-center shrink-0"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-[20px] text-on-surface"
+                    >takeout_dining</span
+                  >
+                </div>
+                <div class="flex flex-col">
+                  <h2
+                    class="font-headline text-headline-md text-on-surface"
+                    data-design-text-token="headline-md"
+                  >
+                    Biaya Kemasan
+                  </h2>
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                  >
+                    Biaya tetap per transaksi, tampil di struk
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label
+                  class="font-label text-label-md text-on-surface"
+                  data-design-text-token="label-md"
+                  for="kemasan-nominal"
+                  >Biaya kemasan per transaksi</label
+                >
+                <div class="relative flex items-center">
+                  <span
+                    class="absolute left-md font-label text-label-md text-on-surface-muted pointer-events-none"
+                    data-design-text-token="label-md"
+                    >Rp</span
+                  >
+                  <input
+                    class="w-full min-h-[44px] pl-2xl pr-md rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-1 focus:ring-primary"
+                    id="kemasan-nominal"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                  />
+                </div>
+                <p
+                  class="font-body text-body-sm text-on-surface-muted"
+                  data-design-text-token="body-sm"
+                >
+                  Isi 0 bila tidak ada biaya kemasan. Ikut kena pajak dan tidak
+                  terkena diskon promo.
+                </p>
+                <label
+                  class="font-label text-label-md text-on-surface pt-xs"
+                  for="kemasan-tipe"
+                  >Berlaku untuk</label
+                >
+                <div class="relative flex items-center">
+                  <select
+                    class="w-full min-h-[44px] pl-md pr-10 rounded-md bg-surface-container-low border border-outline-subtle font-body text-body-md text-on-surface appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary"
+                    id="kemasan-tipe"
+                  >
+                    <option value="dine_in">Dine-in</option>
+                    <option value="take_away">Take away</option>
+                    <option value="semua">Dine-in dan Take away</option></select
+                  ><span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-[18px] text-on-surface-muted absolute right-3 pointer-events-none"
+                    >expand_more</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-end pt-sm border-t border-outline-subtle">
+              <button
+                class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-save-btn=""
+                type="button"
+              >
+                <span
+                  class="font-label text-label-md"
+                  data-design-text-token="label-md"
+                  >Simpan</span
+                >
+              </button>
+            </div>
+          </article>
           <article
             data-kartu="akun"
             class="bg-surface rounded-2xl p-lg shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col gap-md h-full lg:col-span-2"

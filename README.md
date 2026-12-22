@@ -17,6 +17,8 @@ dan Supabase sebagai database dan autentikasi. Tampilan berasal dari desain Stit
 | Admin: menu dan resep, bahan dan stok (bahan masuk, opname, kartu stok) | Selesai |
 | Admin: beban dan modal (per bulan), riwayat transaksi dan void | Selesai |
 | Admin: promo (enam jenis, simulasi), pengaturan, akun kasir | Selesai |
+| Admin: halaman Member (daftar, cari, tambah, ubah, ringkasan belanja) dan tombol Member Baru di layar kasir | Selesai |
+| Biaya kemasan per transaksi (nominal dan tipe order diatur di Pengaturan), tampil di keranjang, struk, dan detail transaksi | Selesai |
 
 Akun dengan peran admin masuk ke dasbor; akun kasir masuk ke layar kasir (kasir yang membuka halaman admin dialihkan ke layar kasir).
 Akun login baru dibuat dari dashboard Supabase (Authentication, Users); profil kasir terbentuk otomatis dan peran serta status aktifnya
@@ -65,6 +67,18 @@ Jika kosong, kartu menu menampilkan ikon cangkir.
 
 Sekali saja, jalankan `database/migrasi_foto_menu.sql` di SQL Editor Supabase untuk membuat bucket dan aturan aksesnya
 (publik untuk dibaca, hanya admin yang boleh mengunggah dan menghapus; server hanya menerima WebP sampai 2 MB).
+
+## Migrasi database (untuk database yang sudah berjalan)
+
+Instalasi baru cukup menjalankan `database/CafePOS_schema.sql` (sudah memuat semuanya). Untuk database yang sudah berjalan, jalankan di SQL Editor Supabase,
+sekali saja dan aman diulang: `migrasi_biaya_kemasan.sql` (kolom `sales.biaya_kemasan`, dua pengaturan baru, `create_sale` yang baru),
+`migrasi_member.sql` (`tambah_member`, `member_ringkasan`), dan `migrasi_foto_menu.sql` (bucket foto).
+
+## Biaya kemasan
+
+Di Pengaturan, kartu Biaya Kemasan: nominal tetap per transaksi (0 = tidak ada) dan tipe order yang dikenai (Dine-in, Take away, atau keduanya).
+Biaya ditambahkan setelah diskon (promo tidak memotongnya), ikut kena pajak, dan masuk ke subtotal serta penjualan neto, jadi laporan otomatis memuatnya.
+Transaksi lama tidak berubah.
 
 ## Catatan dan batasan
 

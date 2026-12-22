@@ -223,6 +223,7 @@ create table sales (
   penjualan_neto  numeric(14,2) not null default 0,   -- selalu TANPA pajak
   dpp             numeric(14,2) not null default 0,
   pajak           numeric(14,2) not null default 0,   -- pajak restoran (PBJT), kewajiban bukan pendapatan
+  biaya_kemasan   numeric(14,2) not null default 0,   -- sudah termasuk di subtotal, penjualan_neto, dan dpp
   pembulatan      numeric(14,2) not null default 0,
   total           numeric(14,2) not null default 0,
   metode_bayar    text not null check (metode_bayar in ('tunai','kartu','qris','ewallet')),
@@ -412,6 +413,7 @@ declare
   v_kembali    numeric := 0;
   v_dibayar    numeric;
   v_poin       integer := 0;
+  v_kemasan    numeric := 0;
 begin
   if not is_staff() then raise exception 'Akses ditolak'; end if;
   select id into v_shift from cash_shifts where kasir_id = v_uid and status = 'buka';
@@ -421,6 +423,10 @@ begin
   end if;
   if p_metode not in ('tunai','kartu','qris','ewallet') then raise exception 'Metode bayar tidak valid'; end if;
   if p_tipe_order not in ('dine_in','take_away') then raise exception 'Tipe order tidak valid'; end if;
+  -- Biaya kemasan: nominal tetap per transaksi, berlaku untuk tipe order yang dipilih di Pengaturan
+  if (get_setting('kemasan_tipe', '"dine_in"'::jsonb) #>> '{}') in ('semua', p_tipe_order) then
+    v_kemasan := greatest(coalesce((get_setting('biaya_kemasan', '0'::jsonb) #>> '{}')::numeric, 0), 0);
+  end if;
   if p_items is null or jsonb_typeof(p_items) <> 'array' then raise exception 'Daftar item tidak valid'; end if;
 
   select count(*) into v_n from jsonb_to_recordset(p_items) as x(menu_item_id bigint);
@@ -554,6 +560,10 @@ begin
   v_cart_tax  := case when v_net_total > 0 then round(v_cart_disc * v_net_tax / v_net_total, 2) else 0 end;
   v_tax_after := v_net_tax - v_cart_tax;
 
+  -- Biaya kemasan ditambahkan setelah diskon (promo tidak memotongnya) dan ikut kena pajak
+  v_net_after := v_net_after + v_kemasan;
+  v_tax_after := v_tax_after + v_kemasan;
+
   if v_inclusive then          -- harga menu sudah termasuk pajak
     v_pajak  := round(v_tax_after * v_rate / (1 + v_rate), 0);
     v_dpp    := v_tax_after - v_pajak;
@@ -584,7 +594,7 @@ begin
   end if;
 
   update sales set
-    subtotal = v_subtotal, total_diskon = v_item_disc + v_cart_disc, penjualan_neto = v_neto,
+    subtotal = v_subtotal + v_kemasan, biaya_kemasan = v_kemasan, total_diskon = v_item_disc + v_cart_disc, penjualan_neto = v_neto,
     dpp = v_dpp, pajak = v_pajak, pembulatan = v_pemb, total = v_total,
     dibayar = v_dibayar, kembalian = v_kembali, poin_didapat = v_poin
   where id = v_sale_id;
@@ -593,7 +603,7 @@ begin
   values ('masuk', 'penjualan', v_total, v_no, v_sale_id, v_uid);
 
   return jsonb_build_object(
-    'sale_id', v_sale_id, 'no_struk', v_no, 'subtotal', v_subtotal,
+    'sale_id', v_sale_id, 'no_struk', v_no, 'subtotal', v_subtotal + v_kemasan, 'biaya_kemasan', v_kemasan,
     'total_diskon', v_item_disc + v_cart_disc, 'dpp', v_dpp, 'pajak', v_pajak,
     'pembulatan', v_pemb, 'total', v_total, 'dibayar', v_dibayar,
     'kembalian', v_kembali, 'poin', v_poin);
@@ -636,6 +646,41 @@ begin
     update members set poin = greatest(poin - s.poin_didapat, 0) where id = s.member_id;
   end if;
 end $$;
+
+-- 2.2b Member: kasir boleh mendaftarkan member baru; admin melihat ringkasan belanja per member.
+create or replace function tambah_member(p_nama text, p_telepon text default null) returns members
+language plpgsql security definer set search_path = public as $$
+declare
+  v_nama text := trim(coalesce(p_nama, ''));
+  v_tel  text := nullif(regexp_replace(coalesce(p_telepon, ''), '[^0-9+]', '', 'g'), '');
+  v_ada  members%rowtype;
+  v_no   text;
+  r      members%rowtype;
+begin
+  if not is_staff() then raise exception 'Akses ditolak'; end if;
+  if v_nama = '' then raise exception 'Nama member wajib diisi'; end if;
+  perform pg_advisory_xact_lock(727001);   -- nomor berurutan tanpa bentrok antar kasir
+  if v_tel is not null then
+    select * into v_ada from members where telepon = v_tel limit 1;
+    if found then raise exception 'Nomor telepon sudah terdaftar atas nama % (%)', v_ada.nama, v_ada.no_member; end if;
+  end if;
+  select 'M' || lpad((coalesce(max(substring(no_member from '^M(\d+)$')::int), 0) + 1)::text, 4, '0') into v_no from members;
+  insert into members (no_member, nama, telepon) values (v_no, v_nama, v_tel) returning * into r;
+  return r;
+end $$;
+
+create or replace function member_ringkasan()
+returns table (id bigint, no_member text, nama text, telepon text, poin integer, created_at timestamptz,
+               jumlah_transaksi bigint, total_belanja numeric, terakhir_belanja timestamptz)
+language sql stable security definer set search_path = public as $$
+  select m.id, m.no_member, m.nama, m.telepon, m.poin, m.created_at,
+         count(s.id), coalesce(sum(s.total), 0), max(s.created_at)
+    from members m
+    left join sales s on s.member_id = m.id and s.status = 'selesai'
+   where is_admin()
+   group by m.id
+   order by m.created_at desc, m.id desc;
+$$;
 
 -- 2.3 Bahan masuk (admin). Harga pokok baru = rata-rata bergerak.
 --   p_total_biaya = total yang dibayar untuk p_qty (satuan stok), mis. 3000 ml seharga 63000
@@ -1221,6 +1266,8 @@ insert into settings (kunci, nilai) values
   ('saldo_kas_awal',       '0'),
   ('target_food_cost',     '35'),     -- target food cost % (ubah sesuai kebijakan kafe)
   ('wajib_shift',          'true'),   -- kasir wajib membuka shift sebelum bertransaksi
+  ('biaya_kemasan',        '0'),      -- biaya kemasan per transaksi (Rp); 0 = tidak ada
+  ('kemasan_tipe',         '"dine_in"'),  -- berlaku untuk: dine_in, take_away, atau semua
   ('nama_toko',            '"CafePOS Kopi & Kitchen"'),
   ('alamat_toko',          '"Isi alamat kafe"'),
   ('footer_struk',         '"Terima kasih, sampai jumpa lagi"');

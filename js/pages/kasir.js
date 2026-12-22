@@ -32,6 +32,7 @@ import {
 } from "../lib/ui.js";
 
 import { animasi, denyut, goyang, kedip, getar } from "../lib/ui.js";
+import { dialogForm, medan, KELAS_INPUT } from "../lib/admin.js";
 
 const S = {
   profil: null,
@@ -59,6 +60,8 @@ const KUNCI_SET = [
   "poin_kelipatan",
   "wajib_shift",
   "nama_toko",
+  "biaya_kemasan",
+  "kemasan_tipe",
 ];
 
 /* ------------------------------------------------------------------ data */
@@ -116,6 +119,7 @@ function hitungSemua() {
     lines.map((l, i) => ({ ...l, diskon: pr.lines[i].diskon })),
     pr.cart,
     S.set,
+    S.tipe,
   );
   return { pr, tot };
 }
@@ -302,6 +306,8 @@ function renderKeranjang() {
   $("#summary-discount").textContent = tot.total_diskon
     ? `-${rupiah(tot.total_diskon)}`
     : rupiah(0);
+  $("#summary-kemasan-row").hidden = !tot.biaya_kemasan;
+  $("#summary-kemasan").textContent = rupiah(tot.biaya_kemasan);
   $("#summary-tax-label").textContent =
     `Pajak ${Math.round(Number(S.set.pajak_rate ?? 0.1) * 100)}%` +
     (S.set.harga_termasuk_pajak ? " (termasuk)" : "");
@@ -910,6 +916,7 @@ function pasangUmum() {
         x.setAttribute("aria-pressed", a);
       });
       $("#table-field-wrap").hidden = S.tipe !== "dine_in";
+      renderKeranjang(); // biaya kemasan bergantung pada tipe order
     }),
   );
   $("#member-chip-btn").addEventListener("click", async () => {
@@ -939,6 +946,40 @@ function pasangUmum() {
     renderMember();
     renderKeranjang();
     toast(`Member: ${data.nama}`);
+  });
+  $("#member-new-btn").addEventListener("click", async () => {
+    const ok = await dialogForm({
+      judul: "Member Baru",
+      tombol: "Daftarkan",
+      isi:
+        medan(
+          "Nama",
+          `<input name="nama" required maxlength="60" autocomplete="off" class="${KELAS_INPUT}"/>`,
+        ) +
+        medan(
+          "Nomor telepon (opsional)",
+          `<input name="telepon" type="tel" inputmode="tel" maxlength="20" autocomplete="off" class="${KELAS_INPUT}"/>`,
+        ),
+      kirim: async (f) => {
+        const nama = f.elements.nama.value.trim();
+        if (!nama) throw new Error("Nama member wajib diisi");
+        const { data, error } = await sb.rpc("tambah_member", {
+          p_nama: nama,
+          p_telepon: f.elements.telepon.value.trim() || null,
+        });
+        if (error) throw error;
+        S.member = {
+          id: data.id,
+          no_member: data.no_member,
+          nama: data.nama,
+          poin: data.poin,
+        };
+      },
+    });
+    if (!ok) return;
+    renderMember();
+    renderKeranjang();
+    toast(`Member baru: ${S.member.nama} (${S.member.no_member})`);
   });
   $("#btn-hold").addEventListener("click", () =>
     toast("Fitur Tahan pesanan belum tersedia"),
@@ -980,6 +1021,7 @@ async function mulai() {
   ambilTemplate();
   $("#low-stock-toast").hidden = true;
   avatarInisial($("#rail-avatar"), S.profil.nama);
+  $("#back-admin").hidden = S.profil.role !== "admin"; // admin yang membuka layar kasir bisa kembali ke dasbor
   $("#greeting").textContent = `Hai, ${S.profil.nama}. Siap melayani pesanan?`;
   $("#rcpt-kasir").textContent =
     `[${S.profil.role === "admin" ? "Admin" : "Kasir"}] ${S.profil.nama}`;

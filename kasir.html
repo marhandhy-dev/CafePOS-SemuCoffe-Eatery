@@ -70,6 +70,19 @@
         </div>
         <!-- Status Bar Top-Right -->
         <div class="flex flex-wrap items-center gap-sm">
+          <a
+            class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-tile transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            hidden
+            href="admin-dasbor.html"
+            id="back-admin"
+          >
+            <span
+              aria-hidden="true"
+              class="material-symbols-outlined text-[18px]"
+              >arrow_back</span
+            >
+            <span data-design-text-token="label-md">Kembali ke Admin</span>
+          </a>
           <div
             class="flex items-center gap-sm bg-surface rounded-full px-md py-xs shadow-sm"
           >
@@ -748,7 +761,7 @@
                   </label>
                 </div>
                 <!-- Member Chip Button -->
-                <div>
+                <div class="flex flex-wrap items-center gap-xs">
                   <button
                     class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     id="member-chip-btn"
@@ -765,6 +778,22 @@
                       data-design-text-token="label-md"
                       id="member-chip-text"
                       >Tambah Member</span
+                    >
+                  </button>
+                  <button
+                    class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    id="member-new-btn"
+                    type="button"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-[18px]"
+                      >add</span
+                    >
+                    <span
+                      class="font-label text-label-md"
+                      data-design-text-token="label-md"
+                      >Member Baru</span
                     >
                   </button>
                 </div>
@@ -1020,6 +1049,22 @@
                     id="summary-discount"
                     >-Rp 34.800</span
                   >
+                </div>
+                <div
+                  class="flex items-center justify-between"
+                  hidden
+                  id="summary-kemasan-row"
+                >
+                  <span
+                    class="font-body text-body-md text-on-surface-muted"
+                    data-design-text-token="body-md"
+                    >Biaya kemasan</span
+                  >
+                  <span
+                    class="font-receipt-mono text-label-md font-medium text-on-surface"
+                    data-design-text-token="label-md"
+                    id="summary-kemasan"
+                  ></span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span

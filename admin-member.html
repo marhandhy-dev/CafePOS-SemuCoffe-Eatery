@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Member - CafePOS</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <link href="css/app.css" rel="stylesheet" />
+  </head>
+  <body class="bg-surface-canvas text-on-surface font-body antialiased">
+    <div
+      class="min-h-[1024px] w-full p-md lg:p-lg grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-lg items-stretch"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        aria-label="Navigasi Admin"
+        class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-lg"
+      >
+        <div class="flex flex-col gap-lg">
+          <div class="px-sm pt-xs flex flex-col gap-xs">
+            <span
+              class="font-display text-headline-lg text-on-surface tracking-tight leading-none font-bold"
+              data-design-text-token="headline-lg"
+              >CafePOS</span
+            >
+            <span
+              class="font-editorial italic text-editorial-tagline text-on-surface-muted leading-none"
+              data-design-text-token="editorial-tagline"
+              >kopi dan dapur</span
+            >
+          </div>
+          <nav aria-label="Menu utama admin" class="flex flex-col gap-xs">
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-dasbor.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >dashboard</span
+              >
+              <span data-design-text-token="label-md">Dasbor</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="kasir.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >point_of_sale</span
+              >
+              <span data-design-text-token="label-md">Kasir</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-menu.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >inventory_2</span
+              >
+              <span data-design-text-token="label-md">Menu &amp; Resep</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-bahan.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >shelves</span
+              >
+              <span data-design-text-token="label-md">Bahan &amp; Stok</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-promo.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >local_offer</span
+              >
+              <span data-design-text-token="label-md">Promo</span>
+            </a>
+            <a
+              aria-current="page"
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md"
+              href="admin-member.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >loyalty</span
+              >
+              <span data-design-text-token="label-md">Member</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-transaksi.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >receipt_long</span
+              >
+              <span data-design-text-token="label-md">Transaksi</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-keuangan.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >account_balance_wallet</span
+              >
+              <span data-design-text-token="label-md">Keuangan</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-laporan.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >bar_chart</span
+              >
+              <span data-design-text-token="label-md">Laporan</span>
+            </a>
+            <a
+              class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-surface hover:bg-surface-canvas font-label text-label-md transition-colors duration-state-change"
+              href="admin-pengaturan.html"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+                >settings</span
+              >
+              <span data-design-text-token="label-md">Pengaturan</span>
+            </a>
+          </nav>
+        </div>
+        <div class="flex flex-col gap-sm pt-md border-t border-outline-subtle">
+          <div class="flex items-center gap-sm px-xs">
+            <img
+              alt="Pak Budi - Admin"
+              class="w-[40px] h-[40px] rounded-full object-cover border border-outline-subtle shrink-0"
+              id="nav-avatar"
+              loading="lazy"
+            />
+            <div class="flex flex-col min-w-0">
+              <span
+                class="font-label text-label-md text-on-surface truncate"
+                data-design-text-token="label-md"
+                id="nav-nama"
+                >Pak Budi</span
+              >
+              <span
+                class="font-body text-body-sm text-on-surface-muted"
+                data-design-text-token="body-sm"
+                id="nav-peran"
+                >Admin</span
+              >
+            </div>
+          </div>
+          <button
+            class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-surface-tile text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change"
+            id="nav-keluar"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="material-symbols-outlined text-[18px]"
+              >logout</span
+            >
+            <span data-design-text-token="label-md">Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="flex flex-col gap-md min-w-0">
+        <header class="flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h1
+                class="font-headline text-headline-lg text-on-surface"
+                data-design-text-token="headline-lg"
+                id="adm-judul"
+              >
+                Member
+              </h1>
+              <p
+                class="font-body text-body-sm text-on-surface-muted tabular-nums"
+                data-design-text-token="body-sm"
+                id="adm-tanggal"
+              ></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span
+                class="inline-flex items-center min-h-[44px] px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm tabular-nums"
+                data-design-text-token="label-md"
+                id="mb-jumlah"
+                >0 member</span
+              >
+              <button
+                class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                id="mb-tambah"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-[18px]"
+                  >person_add</span
+                >
+                <span data-design-text-token="label-md">Tambah Member</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-surface rounded-2xl p-md shadow-[0_8px_24px_rgba(17,17,17,0.04)] flex flex-wrap items-center gap-md"
+          >
+            <label class="relative flex-1 min-w-[220px] flex items-center">
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-md pointer-events-none"
+                >search</span
+              >
+              <input
+                class="w-full min-h-[44px] pl-2xl pr-md py-xs rounded-full bg-surface-canvas border border-transparent font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                id="mb-cari"
+                placeholder="Cari nama, nomor member, atau telepon..."
+                type="search"
+              />
+            </label>
+          </div>
+        </header>
+
+        <section
+          aria-label="Daftar member"
+          class="bg-surface rounded-2xl p-md shadow-[0_12px_36px_rgba(17,17,17,0.05)] flex flex-col justify-between gap-md min-w-0"
+        >
+          <div class="overflow-x-auto -mx-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="border-b border-outline-subtle text-on-surface-muted"
+                >
+                  <th class="py-sm px-xs font-label text-label-sm">
+                    No. Member
+                  </th>
+                  <th class="py-sm px-xs font-label text-label-sm">Nama</th>
+                  <th class="py-sm px-xs font-label text-label-sm">Telepon</th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">
+                    Poin
+                  </th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">
+                    Transaksi
+                  </th>
+                  <th class="py-sm px-xs font-label text-label-sm text-right">
+                    Total Belanja
+                  </th>
+                  <th class="py-sm px-xs font-label text-label-sm">
+                    Terakhir Belanja
+                  </th>
+                  <th class="py-sm px-xs font-label text-label-sm">
+                    Bergabung
+                  </th>
+                  <th class="py-sm px-xs"><span class="sr-only">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody
+                class="divide-y divide-outline-subtle"
+                id="mb-body"
+              ></tbody>
+            </table>
+          </div>
+          <footer
+            class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-outline-subtle"
+          >
+            <span
+              class="font-body text-body-sm text-on-surface-muted tabular-nums"
+              data-design-text-token="body-sm"
+              id="mb-ringkas"
+            ></span>
+            <div class="flex items-center gap-xs" id="mb-halaman"></div>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/pages/admin-member.js" type="module"></script>
+  </body>
+</html>

@@ -591,6 +591,9 @@ input:where([type="file"]):focus {
 .right-2 {
   right: 0.5rem;
 }
+.right-3 {
+  right: 0.75rem;
+}
 .right-lg {
   right: 24px;
 }
@@ -987,6 +990,11 @@ input:where([type="file"]):focus {
 }
 .list-decimal {
   list-style-type: decimal;
+}
+.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 .grid-cols-1 {
   grid-template-columns: repeat(1, minmax(0, 1fr));

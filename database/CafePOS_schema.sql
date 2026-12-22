@@ -424,7 +424,7 @@ begin
   if p_metode not in ('tunai','kartu','qris','ewallet') then raise exception 'Metode bayar tidak valid'; end if;
   if p_tipe_order not in ('dine_in','take_away') then raise exception 'Tipe order tidak valid'; end if;
   -- Biaya kemasan: nominal tetap per transaksi, berlaku untuk tipe order yang dipilih di Pengaturan
-  if (get_setting('kemasan_tipe', '"dine_in"'::jsonb) #>> '{}') in ('semua', p_tipe_order) then
+  if (get_setting('kemasan_tipe', '"take_away"'::jsonb) #>> '{}') in ('semua', p_tipe_order) then
     v_kemasan := greatest(coalesce((get_setting('biaya_kemasan', '0'::jsonb) #>> '{}')::numeric, 0), 0);
   end if;
   if p_items is null or jsonb_typeof(p_items) <> 'array' then raise exception 'Daftar item tidak valid'; end if;
@@ -1267,7 +1267,7 @@ insert into settings (kunci, nilai) values
   ('target_food_cost',     '35'),     -- target food cost % (ubah sesuai kebijakan kafe)
   ('wajib_shift',          'true'),   -- kasir wajib membuka shift sebelum bertransaksi
   ('biaya_kemasan',        '0'),      -- biaya kemasan per transaksi (Rp); 0 = tidak ada
-  ('kemasan_tipe',         '"dine_in"'),  -- berlaku untuk: dine_in, take_away, atau semua
+  ('kemasan_tipe',         '"take_away"'),  -- berlaku untuk: dine_in, take_away, atau semua
   ('nama_toko',            '"CafePOS Kopi & Kitchen"'),
   ('alamat_toko',          '"Isi alamat kafe"'),
   ('footer_struk',         '"Terima kasih, sampai jumpa lagi"');

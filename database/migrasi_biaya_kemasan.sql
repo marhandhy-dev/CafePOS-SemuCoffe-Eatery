@@ -3,7 +3,7 @@
 -- diskon promo tidak memotongnya. Transaksi lama tidak berubah (biaya_kemasan = 0).
 alter table sales add column if not exists biaya_kemasan numeric(14,2) not null default 0;
 
-insert into settings (kunci, nilai) values ('biaya_kemasan', '0'), ('kemasan_tipe', '"dine_in"')
+insert into settings (kunci, nilai) values ('biaya_kemasan', '0'), ('kemasan_tipe', '"take_away"')
 on conflict (kunci) do nothing;
 
 create or replace function create_sale(
@@ -75,7 +75,7 @@ begin
   if p_metode not in ('tunai','kartu','qris','ewallet') then raise exception 'Metode bayar tidak valid'; end if;
   if p_tipe_order not in ('dine_in','take_away') then raise exception 'Tipe order tidak valid'; end if;
   -- Biaya kemasan: nominal tetap per transaksi, berlaku untuk tipe order yang dipilih di Pengaturan
-  if (get_setting('kemasan_tipe', '"dine_in"'::jsonb) #>> '{}') in ('semua', p_tipe_order) then
+  if (get_setting('kemasan_tipe', '"take_away"'::jsonb) #>> '{}') in ('semua', p_tipe_order) then
     v_kemasan := greatest(coalesce((get_setting('biaya_kemasan', '0'::jsonb) #>> '{}')::numeric, 0), 0);
   end if;
   if p_items is null or jsonb_typeof(p_items) <> 'array' then raise exception 'Daftar item tidak valid'; end if;

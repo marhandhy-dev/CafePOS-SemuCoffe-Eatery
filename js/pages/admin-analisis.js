@@ -3,6 +3,8 @@ import { angka } from '../lib/format.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const WARNA = { 'Bintang': '#16A34A', 'Sapi Perah': '#2563EB', 'Teka-teki': '#B45309', 'Beban': '#DC2626' };
+// Nama tampilan. Kunci = nilai kelas dari database (report_menu_engineering), jangan diubah.
+const NAMA = { 'Bintang': 'Best Seller', 'Sapi Perah': 'Laris (Margin Tipis)', 'Teka-teki': 'Potensial', 'Beban': 'Beban' };
 const BELI = (n) => Math.ceil(n);
 let P = { dari: awalBulan(hariIni()), sampai: hariIni() };
 let T = 35, tpl = {};
@@ -31,10 +33,10 @@ function gambarKuadran(rows) {
   const f = { 'font-family': 'Inter, sans-serif' };
   el('text', { ...f, x: xb + 4, y: 324, fill: '#5D5E60', 'font-size': 10, 'font-weight': 600 }, persen(batasPop));
   el('text', { ...f, x: X0 + 4, y: yb - 6, fill: '#5D5E60', 'font-size': 10, 'font-weight': 600 }, rupiah(rataMargin));
-  el('text', { ...f, x: X0 + 10, y: Y1 + 17, fill: WARNA['Teka-teki'], 'font-size': 11, 'font-weight': 700 }, 'Teka-teki');
-  el('text', { ...f, x: X1 - 10, y: Y1 + 17, fill: '#15803D', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'end' }, '★ Bintang');
-  el('text', { ...f, x: X0 + 10, y: Y0 - 10, fill: WARNA['Beban'], 'font-size': 11, 'font-weight': 700 }, 'Beban');
-  el('text', { ...f, x: X1 - 10, y: Y0 - 10, fill: WARNA['Sapi Perah'], 'font-size': 11, 'font-weight': 700, 'text-anchor': 'end' }, 'Sapi Perah');
+  el('text', { ...f, x: X0 + 10, y: Y1 + 17, fill: WARNA['Teka-teki'], 'font-size': 11, 'font-weight': 700 }, NAMA['Teka-teki']);
+  el('text', { ...f, x: X1 - 10, y: Y1 + 17, fill: '#15803D', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'end' }, `★ ${NAMA['Bintang']}`);
+  el('text', { ...f, x: X0 + 10, y: Y0 - 10, fill: WARNA['Beban'], 'font-size': 11, 'font-weight': 700 }, NAMA['Beban']);
+  el('text', { ...f, x: X1 - 10, y: Y0 - 10, fill: WARNA['Sapi Perah'], 'font-size': 11, 'font-weight': 700, 'text-anchor': 'end' }, NAMA['Sapi Perah']);
   [0, 0.5, 1].forEach(q => {
     el('text', { ...f, x: 56, y: py(maksY * q) + 3, fill: '#5D5E60', 'font-size': 10, 'text-anchor': 'end' }, q === 0 ? '0' : rupiahPendek(maksY * q).replace('Rp ', ''));
     el('text', { ...f, x: px(maksX * q), y: 324, fill: '#5D5E60', 'font-size': 10, 'text-anchor': q === 0 ? 'start' : q === 1 ? 'end' : 'middle', 'data-skip': q === 0 ? '' : null }, `${Math.round(maksX * q)}%`);
@@ -45,7 +47,7 @@ function gambarKuadran(rows) {
   [...rows].sort((a, b) => Number(b.qty) - Number(a.qty)).forEach(r => {
     const cx = px(Number(r.popularitas_pct)), cy = py(Number(r.margin_per_porsi));
     const c = el('circle', { cx, cy, r: 6, fill: WARNA[r.kelas], stroke: '#FFFFFF', 'stroke-width': 2 });
-    const t = document.createElementNS(SVGNS, 'title'); t.textContent = `${r.nama}: ${angka(r.qty)} porsi, margin ${rupiah(r.margin_per_porsi)}, food cost ${persen(r.food_cost_pct)} (${r.kelas})`; c.appendChild(t);
+    const t = document.createElementNS(SVGNS, 'title'); t.textContent = `${r.nama}: ${angka(r.qty)} porsi, margin ${rupiah(r.margin_per_porsi)}, food cost ${persen(r.food_cost_pct)} (${NAMA[r.kelas]})`; c.appendChild(t);
     const nama = r.nama.length > 16 ? r.nama.slice(0, 15) + '…' : r.nama, lebar = nama.length * 5.6;
     const kiri = cx + 9 + lebar > X1;
     const kotak = { x1: kiri ? cx - 9 - lebar : cx + 9, x2: kiri ? cx - 9 : cx + 9 + lebar, y1: cy - 14, y2: cy };
@@ -58,9 +60,10 @@ function gambarKuadran(rows) {
 
 /* ---------------------------------------------------------------- engineering */
 function isiEngineering(rows) {
-  const hitung = (k) => rows.filter(r => r.kelas === k).length;
-  $$('span').filter(s => /^\d+ (Bintang|Sapi Perah|Teka-teki|Beban)$/.test(s.textContent.trim())).forEach(s => {
-    const k = s.textContent.trim().replace(/^\d+ /, ''); s.textContent = `${hitung(k)} ${k}`; });
+  const sandi = Object.entries(NAMA).flatMap(([k, v]) => [[k, k], [v, k]]); // teks lama di HTML atau nama baru -> kelas
+  $$('span').forEach(s => {
+    const m = /^\d+ (.+)$/.exec(s.textContent.trim()), k = m && sandi.find(x => x[0] === m[1])?.[1];
+    if (k) s.textContent = `${rows.filter(r => r.kelas === k).length} ${NAMA[k]}`; });
   $$('span').find(s => /menu aktif|menu terjual/.test(s.textContent)).textContent = `${rows.length} menu terjual`;
   $$('span').find(s => /^\d{2} \w{3} – \d{2} \w{3} \d{4}$/.test(s.textContent.trim()) || /–/.test(s.textContent) && /\d{4}/.test(s.textContent)).textContent = `${tglPanjang(P.dari)} – ${tglPanjang(P.sampai)}`;
   const rata = gambarKuadran(rows);
@@ -71,7 +74,7 @@ function isiEngineering(rows) {
   rows.forEach(m => {
     const r = tpl.baris.cloneNode(true), td = r.children;
     td[0].textContent = m.nama; td[1].textContent = angka(m.qty); td[2].textContent = persen(m.popularitas_pct); td[3].textContent = persen(m.food_cost_pct); td[4].textContent = angka(m.margin_per_porsi);
-    const sp = td[5].querySelector('span'); sp.textContent = m.kelas; sp.className = tpl.kelas[m.kelas]; td[6].textContent = m.saran; tb.appendChild(r);
+    const sp = td[5].querySelector('span'); sp.textContent = NAMA[m.kelas]; sp.className = tpl.kelas[m.kelas]; td[6].textContent = m.saran; tb.appendChild(r);
   });
   const rm = $$('span', art).find(s => /^Rata-rata margin/.test(s.textContent.trim())); if (rm && rata != null) rm.textContent = `Rata-rata margin ${rupiah(rata)}`;
 }

@@ -122,63 +122,42 @@
   }
 }
 
-/* Cetak struk: kertas termal 80 mm (area cetak 72 mm; kertas 58 mm: ganti 80mm jadi 58mm dan 72mm jadi 48mm) */
-@page {
-  size: 80mm auto;
-  margin: 0;
-}
+/* Cetak struk: hanya kartu struk yang tercetak */
 @media print {
-  html,
-  body.halaman-struk {
+  body * {
+    visibility: hidden !important;
+  }
+  #receipt,
+  #receipt * {
+    visibility: visible !important;
+  }
+  #receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
     width: 80mm;
-    margin: 0;
-    padding: 0;
-    background: #fff !important;
-  }
-  /* sembunyikan semua selain kartu struk (display:none agar tidak ada halaman kosong) */
-  body.halaman-struk > div > :not(main),
-  body.halaman-struk main > :not(#receipt) {
-    display: none !important;
-  }
-  body.halaman-struk > div {
-    display: block;
-    min-height: 0 !important;
-    padding: 0 !important;
-  }
-  body.halaman-struk main {
-    display: block;
-    padding: 0;
-  }
-  body.halaman-struk #receipt {
-    display: block !important;
-    width: 72mm;
-    margin: 0 auto;
-    padding: 3mm 0;
-    border-radius: 0;
-    background: #fff;
     box-shadow: none !important;
-    color: #000;
-    font-size: 11px;
-  }
-  body.halaman-struk #receipt * {
-    color: #000 !important;
-  }
-  body.halaman-struk #receipt footer svg {
-    display: none; /* barcode contoh bukan barcode asli */
-  }
-  body.halaman-struk #receipt,
-  body.halaman-struk #receipt * {
-    break-inside: avoid;
   }
 }
 
 /* Cetak laporan admin: sembunyikan navigasi dan kontrol */
 @media print {
-  body[data-profil] aside,
+  body aside,
   #adm-tools {
     display: none !important;
   }
 }
 input[type="range"] {
   accent-color: #111111;
+}
+
+/* Sidebar admin tetap di tempat saat halaman digulir; profil dan tombol Keluar menempel di dasar layar */
+@media (min-width: 1024px) {
+  aside[aria-label="Navigasi Admin"] {
+    position: sticky;
+    top: theme("spacing.lg");
+    align-self: start;
+    height: calc(100vh - 2 * theme("spacing.lg"));
+    overflow-y: auto;
+  }
 }

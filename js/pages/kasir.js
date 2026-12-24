@@ -232,15 +232,23 @@ function renderGrid() {
       lb.textContent = len;
       kotak.appendChild(lb);
     }
-    const sisa = m.porsi_tersedia;
-    if (sisa != null && sisa <= 10) {
+    const sisa = m.porsi_tersedia; // null = menu tanpa resep, tidak ada batas stok
+    if (sisa != null) {
       const t = S.tpl.sisa.cloneNode(true);
-      t.querySelector("span").textContent =
-        sisa <= 0 ? "Habis" : `Sisa ${sisa} porsi`;
+      const lbl = t.querySelector("span");
+      lbl.textContent = sisa <= 0 ? "Habis" : `Sisa ${sisa} porsi`;
+      if (sisa > 10) {
+        // stok aman: label netral, bukan merah
+        lbl.classList.remove(
+          "bg-status-error-surface",
+          "text-on-status-error-surface",
+        );
+        lbl.classList.add("bg-surface-tile", "text-on-surface-muted");
+      }
       p.after(t);
       if (sisa <= 0) {
         btn.disabled = true;
-        c.classList.add("opacity-60");
+        c.classList.add("opacity-60", "grayscale");
       }
     }
     grid.appendChild(c);

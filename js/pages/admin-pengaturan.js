@@ -211,10 +211,21 @@ function formAkun(a) {
         aku ? "Peran (tidak bisa diubah pada akun sendiri)" : "Peran",
         `<select name="role" ${aku ? "disabled" : ""} class="${KELAS_INPUT}"><option value="kasir" ${a.role === "kasir" ? "selected" : ""}>Kasir</option><option value="admin" ${a.role === "admin" ? "selected" : ""}>Admin</option></select>`,
       ) +
-      '<p class="font-body text-body-sm text-on-surface-muted">Admin dapat membuka semua halaman admin dan mengubah data.</p>',
+      '<p class="font-body text-body-sm text-on-surface-muted">Admin dapat membuka semua halaman admin dan mengubah data.</p>' +
+      // kata sandi lama tidak bisa dilihat (hanya disimpan sebagai hash); admin hanya bisa menggantinya
+      (a.role === "kasir"
+        ? medan(
+            "Kata sandi baru (kosongkan bila tidak diganti)",
+            `<input name="sandi" type="password" minlength="8" maxlength="72" autocomplete="new-password" class="${KELAS_INPUT}"/>`,
+          ) +
+          '<p class="font-body text-body-sm text-on-surface-muted">Beri tahu kasir kata sandi barunya secara langsung. Kasir yang sedang masuk akan keluar otomatis.</p>'
+        : ""),
     kirim: async (f) => {
       const nama = f.elements.nama.value.trim();
       if (!nama) throw new Error("Nama wajib diisi");
+      const sandi = f.elements.sandi?.value;
+      if (sandi)
+        await rpc("atur_ulang_sandi", { p_id: a.id, p_password: sandi });
       const { error } = await sb
         .from("profiles")
         .update({ nama, role: aku ? a.role : f.elements.role.value })

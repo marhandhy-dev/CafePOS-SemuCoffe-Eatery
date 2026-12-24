@@ -10,6 +10,7 @@ export async function konfirmasiKeluar() {
   const ya = await dialogForm({
     judul: "Keluar dari akun?",
     tombol: "Keluar",
+    bahaya: true,
     kirim: async () => {},
     isi: '<p class="font-body text-body-md text-on-surface-muted">Anda perlu masuk lagi untuk memakai CafePOS.</p>',
   });
@@ -221,7 +222,14 @@ export const medan = (label, isi) =>
 
 /** Dialog berisi formulir. kirim(form) dijalankan saat Simpan; error yang dilempar tampil di dialog.
  *  Mengembalikan Promise<boolean>: true bila tersimpan. siap(form) opsional untuk menyambung perilaku. */
-export function dialogForm({ judul, isi, tombol = "Simpan", siap, kirim }) {
+export function dialogForm({
+  judul,
+  isi,
+  tombol = "Simpan",
+  bahaya = false,
+  siap,
+  kirim,
+}) {
   return new Promise((resolve) => {
     const ov = document.createElement("div");
     ov.className =
@@ -232,7 +240,7 @@ export function dialogForm({ judul, isi, tombol = "Simpan", siap, kirim }) {
       <p data-galat role="alert" class="font-label text-label-md text-status-error" hidden></p>
       <div class="flex items-center justify-end gap-sm">
         <button type="button" data-batal class="min-h-[44px] px-lg rounded-md bg-surface-tile text-on-surface font-label text-label-lg">Batal</button>
-        <button type="submit" class="min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg disabled:opacity-50"></button>
+        <button type="submit" class="min-h-[44px] px-lg rounded-md ${bahaya ? "bg-status-error text-on-status-error" : "bg-primary text-on-primary"} font-label text-label-lg disabled:opacity-50"></button>
       </div></form>`;
     const f = ov.firstElementChild,
       ok = f.querySelector("[type=submit]"),

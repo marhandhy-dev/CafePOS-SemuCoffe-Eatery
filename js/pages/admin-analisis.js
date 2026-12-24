@@ -26,6 +26,13 @@ const WARNA = {
   "Teka-teki": "#B45309",
   Beban: "#DC2626",
 };
+// Nama tampilan. Kunci = nilai kelas dari database (report_menu_engineering), jangan diubah.
+const NAMA = {
+  Bintang: "Best Seller",
+  "Sapi Perah": "Laris (Margin Tipis)",
+  "Teka-teki": "Potensial",
+  Beban: "Beban",
+};
 const BELI = (n) => Math.ceil(n);
 let P = { dari: awalBulan(hariIni()), sampai: hariIni() };
 let T = 35,
@@ -182,7 +189,7 @@ function gambarKuadran(rows) {
       "font-size": 11,
       "font-weight": 700,
     },
-    "Teka-teki",
+    NAMA["Teka-teki"],
   );
   el(
     "text",
@@ -195,7 +202,7 @@ function gambarKuadran(rows) {
       "font-weight": 700,
       "text-anchor": "end",
     },
-    "★ Bintang",
+    `★ ${NAMA["Bintang"]}`,
   );
   el(
     "text",
@@ -207,7 +214,7 @@ function gambarKuadran(rows) {
       "font-size": 11,
       "font-weight": 700,
     },
-    "Beban",
+    NAMA["Beban"],
   );
   el(
     "text",
@@ -220,7 +227,7 @@ function gambarKuadran(rows) {
       "font-weight": 700,
       "text-anchor": "end",
     },
-    "Sapi Perah",
+    NAMA["Sapi Perah"],
   );
   [0, 0.5, 1].forEach((q) => {
     el(
@@ -291,7 +298,7 @@ function gambarKuadran(rows) {
         "stroke-width": 2,
       });
       const t = document.createElementNS(SVGNS, "title");
-      t.textContent = `${r.nama}: ${angka(r.qty)} porsi, margin ${rupiah(r.margin_per_porsi)}, food cost ${persen(r.food_cost_pct)} (${r.kelas})`;
+      t.textContent = `${r.nama}: ${angka(r.qty)} porsi, margin ${rupiah(r.margin_per_porsi)}, food cost ${persen(r.food_cost_pct)} (${NAMA[r.kelas]})`;
       c.appendChild(t);
       const nama = r.nama.length > 16 ? r.nama.slice(0, 15) + "…" : r.nama,
         lebar = nama.length * 5.6;
@@ -332,15 +339,16 @@ function gambarKuadran(rows) {
 
 /* ---------------------------------------------------------------- engineering */
 function isiEngineering(rows) {
-  const hitung = (k) => rows.filter((r) => r.kelas === k).length;
-  $$("span")
-    .filter((s) =>
-      /^\d+ (Bintang|Sapi Perah|Teka-teki|Beban)$/.test(s.textContent.trim()),
-    )
-    .forEach((s) => {
-      const k = s.textContent.trim().replace(/^\d+ /, "");
-      s.textContent = `${hitung(k)} ${k}`;
-    });
+  const sandi = Object.entries(NAMA).flatMap(([k, v]) => [
+    [k, k],
+    [v, k],
+  ]); // teks lama di HTML atau nama baru -> kelas
+  $$("span").forEach((s) => {
+    const m = /^\d+ (.+)$/.exec(s.textContent.trim()),
+      k = m && sandi.find((x) => x[0] === m[1])?.[1];
+    if (k)
+      s.textContent = `${rows.filter((r) => r.kelas === k).length} ${NAMA[k]}`;
+  });
   $$("span").find((s) =>
     /menu aktif|menu terjual/.test(s.textContent),
   ).textContent = `${rows.length} menu terjual`;
@@ -376,7 +384,7 @@ function isiEngineering(rows) {
     td[3].textContent = persen(m.food_cost_pct);
     td[4].textContent = angka(m.margin_per_porsi);
     const sp = td[5].querySelector("span");
-    sp.textContent = m.kelas;
+    sp.textContent = NAMA[m.kelas];
     sp.className = tpl.kelas[m.kelas];
     td[6].textContent = m.saran;
     tb.appendChild(r);
@@ -488,11 +496,13 @@ function ubahTarget(d) {
   muatFoodCost().catch(tampilGalat);
   clearTimeout(timerSimpan);
   timerSimpan = setTimeout(async () => {
-    const { error } = await sb.from("settings").upsert({
-      kunci: "target_food_cost",
-      nilai: T,
-      updated_at: new Date().toISOString(),
-    });
+    const { error } = await sb
+      .from("settings")
+      .upsert({
+        kunci: "target_food_cost",
+        nilai: T,
+        updated_at: new Date().toISOString(),
+      });
     if (error) tampilGalat(error);
     else toast(`Target food cost ${T}% disimpan`);
   }, 700);

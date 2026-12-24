@@ -32,7 +32,12 @@ import {
 } from "../lib/ui.js";
 
 import { animasi, denyut, goyang, kedip, getar } from "../lib/ui.js";
-import { dialogForm, medan, KELAS_INPUT } from "../lib/admin.js";
+import {
+  dialogForm,
+  medan,
+  KELAS_INPUT,
+  konfirmasiKeluar,
+} from "../lib/admin.js";
 
 const S = {
   profil: null,
@@ -984,9 +989,7 @@ function pasangUmum() {
   $("#btn-hold").addEventListener("click", () =>
     toast("Fitur Tahan pesanan belum tersedia"),
   );
-  $("#btn-settings").addEventListener("click", () => {
-    if (confirm("Keluar dari akun?")) keluar();
-  });
+  $("#btn-settings").addEventListener("click", konfirmasiKeluar);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     tutupVarian();

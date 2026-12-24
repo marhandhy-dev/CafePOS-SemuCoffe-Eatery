@@ -1668,6 +1668,14 @@ input:where([type="file"]):focus {
   --tw-drop-shadow: drop-shadow(0 12px 28px hsla(0, 0%, 7%, 0.08));
 }
 .drop-shadow-\[0_12px_28px_rgba\(17\2c 17\2c 17\2c 0\.08\)\],
+.grayscale {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast)
+    var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate)
+    var(--tw-sepia) var(--tw-drop-shadow);
+}
+.grayscale {
+  --tw-grayscale: grayscale(100%);
+}
 .filter {
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast)
     var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate)

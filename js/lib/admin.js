@@ -114,6 +114,15 @@ export function rupiahPendek(n) {
   if (v >= 1e3) return `${s}Rp ${koma(v / 1e3, 0)} rb`;
   return `${s}Rp ${Math.round(v)}`;
 }
+/** Food cost dalam kategori: Aman sampai target, Waspada sampai target + 5 poin, di atasnya Melebihi (sama dengan report_peringatan_food_cost). */
+export const fcKategori = (pct, target) =>
+  pct == null
+    ? "–"
+    : pct <= target
+      ? "Aman"
+      : pct <= target + 5
+        ? "Waspada"
+        : "Melebihi";
 export const persen = (n, d = 1) =>
   `${(Number(n) || 0).toFixed(d).replace(".", ",")}%`;
 export const bertanda = (n) =>

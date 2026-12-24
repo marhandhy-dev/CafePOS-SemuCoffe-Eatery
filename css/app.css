@@ -1811,23 +1811,55 @@ input:where([type="file"]):focus {
     animation: none;
   }
 }
+@page {
+  size: 80mm auto;
+  margin: 0;
+}
 @media print {
-  body * {
-    visibility: hidden !important;
-  }
-  #receipt,
-  #receipt * {
-    visibility: visible !important;
-  }
-  #receipt {
-    position: absolute;
-    left: 0;
-    top: 0;
+  body.halaman-struk,
+  html {
     width: 80mm;
+    margin: 0;
+    padding: 0;
+    background: #fff !important;
+  }
+  body.halaman-struk main > :not(#receipt),
+  body.halaman-struk > div > :not(main) {
+    display: none !important;
+  }
+  body.halaman-struk > div {
+    display: block;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  body.halaman-struk main {
+    display: block;
+    padding: 0;
+  }
+  body.halaman-struk #receipt {
+    display: block !important;
+    width: 72mm;
+    margin: 0 auto;
+    padding: 3mm 0;
+    border-radius: 0;
+    background: #fff;
     box-shadow: none !important;
+    color: #000;
+    font-size: 11px;
+  }
+  body.halaman-struk #receipt * {
+    color: #000 !important;
+  }
+  body.halaman-struk #receipt footer svg {
+    display: none;
+  }
+  body.halaman-struk #receipt,
+  body.halaman-struk #receipt * {
+    -moz-column-break-inside: avoid;
+    break-inside: avoid;
   }
   #adm-tools,
-  body aside {
+  body[data-profil] aside {
     display: none !important;
   }
 }

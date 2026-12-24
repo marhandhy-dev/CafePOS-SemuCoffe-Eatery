@@ -274,6 +274,28 @@ async function hapusFoto(url) {
   }
 }
 
+/** Saran SKU: awalan dari menu lain di kategori yang sama + nomor berikutnya (mis. KOP-004). Kategori kosong: 3 huruf pertama nama kategori. */
+function saranSku(catId) {
+  const kat = S.kat.find((c) => c.id === Number(catId));
+  if (!kat) return "";
+  const pola = /^(.*?)(\d+)$/;
+  const ada = S.menu
+    .filter((m) => m.category_id === kat.id)
+    .map((m) => pola.exec(m.sku))
+    .filter(Boolean);
+  const awalan = ada.length
+    ? ada[0][1]
+    : kat.nama
+        .replace(/[^A-Za-z]/g, "")
+        .slice(0, 3)
+        .toUpperCase() + "-";
+  const noMaks = Math.max(
+    0,
+    ...ada.filter((x) => x[1] === awalan).map((x) => Number(x[2])),
+  );
+  return awalan + String(noMaks + 1).padStart(3, "0");
+}
+
 /* ------------------------------------------------------------------ dialog */
 function formMenu(m) {
   const v = m || {
@@ -293,16 +315,16 @@ function formMenu(m) {
     tombol: m ? "Simpan" : "Tambah",
     isi:
       medan(
-        "SKU",
-        `<input name="sku" required maxlength="30" value="${esc(v.sku)}" class="${KELAS_INPUT}"/>`,
-      ) +
-      medan(
         "Nama menu",
         `<input name="nama" required maxlength="80" value="${esc(v.nama)}" class="${KELAS_INPUT}"/>`,
       ) +
       medan(
         "Kategori",
         `<select name="category_id" class="${KELAS_INPUT}"><option value="">Tanpa kategori</option>${S.kat.map((c) => `<option value="${c.id}" ${c.id === v.category_id ? "selected" : ""}>${esc(c.nama)}</option>`).join("")}</select>`,
+      ) +
+      medan(
+        "SKU",
+        `<input name="sku" required maxlength="30" value="${esc(v.sku)}" class="${KELAS_INPUT}"/>`,
       ) +
       medan(
         "Harga jual (Rp)",
@@ -320,6 +342,17 @@ function formMenu(m) {
       cek("kena_pajak", "Kena pajak", v.kena_pajak) +
       cek("aktif", "Tampil di layar kasir (aktif)", v.aktif),
     siap: (f) => {
+      // SKU diisi otomatis saat kategori dipilih, selama admin belum mengetik sendiri (menu baru saja)
+      if (!m) {
+        let manual = false;
+        f.elements.sku.addEventListener("input", () => (manual = true));
+        const isi = () => {
+          if (!manual)
+            f.elements.sku.value = saranSku(f.elements.category_id.value);
+        };
+        f.elements.category_id.addEventListener("change", isi);
+        isi();
+      }
       const w = f.querySelector("[data-prev]");
       pasangFoto(w, v, "w-16 h-16 object-cover");
       f.elements.foto.addEventListener("change", () => {

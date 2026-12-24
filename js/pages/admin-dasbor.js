@@ -1,6 +1,8 @@
 import {
   mulaiAdmin,
   rentang,
+  geser,
+  tglPanjang,
   rpc,
   ambil,
   sb,
@@ -31,19 +33,17 @@ function badge(idKpi, teks, naik) {
 }
 const selisihPersen = (a, b) => (b > 0 ? ((a - b) / b) * 100 : null);
 
-function gambarGrafik(rows) {
+/** per: nilai tiap titik; label(i): teks sumbu X; ket(i): teks puncak. Hari ini = 24 jam, 7 hari / bulan = satu titik per tanggal. */
+function gambarGrafik(per, label, ket, satuan) {
   const svg = $('svg[aria-label="Grafik penjualan per jam"]');
   [...svg.children].forEach((c) => {
     if (c.tagName.toLowerCase() !== "defs") c.remove();
   });
-  const per = Array(24).fill(0);
-  rows.forEach((r) => {
-    per[r.jam] = Number(r.penjualan_neto);
-  });
+  const n = per.length;
   const maks = Math.max(...per, 1),
     langkah = 10 ** Math.floor(Math.log10(maks)),
     atas = Math.ceil(maks / langkah) * langkah;
-  const X = (i) => 56 + (i + 0.5) * (448 / 24),
+  const X = (i) => 56 + (i + 0.5) * (448 / n),
     Y = (v) => 150 - (v / atas) * 126;
   const el = (t, a, txt) => {
     const e = document.createElementNS(SVGNS, t);
@@ -77,7 +77,7 @@ function gambarGrafik(rows) {
   el("line", { x1: 56, x2: 504, y1: 150, y2: 150, stroke: "#E2E2E3" });
   const pts = per.map((v, i) => [X(i), Y(v)]);
   el("path", {
-    d: `M ${pts.map((p) => p.join(" ")).join(" L ")} L ${X(23)} 150 L ${X(0)} 150 Z`,
+    d: `M ${pts.map((p) => p.join(" ")).join(" L ")} L ${X(n - 1)} 150 L ${X(0)} 150 Z`,
     fill: "url(#salesGrad)",
   });
   el("path", {
@@ -93,13 +93,17 @@ function gambarGrafik(rows) {
       el("circle", {
         cx: X(i),
         cy: Y(v),
-        r: 3.5,
+        r: n > 24 ? 2.5 : 3.5,
         fill: "#FFFFFF",
         stroke: "#111111",
         "stroke-width": 2,
       });
   });
-  [0, 6, 12, 18, 23].forEach((i) =>
+  const tanda =
+    n <= 7
+      ? per.map((_, i) => i)
+      : [0, 1, 2, 3, 4].map((k) => Math.round((k * (n - 1)) / 4));
+  [...new Set(tanda)].forEach((i) =>
     el(
       "text",
       {
@@ -110,26 +114,30 @@ function gambarGrafik(rows) {
         "font-size": 11,
         "text-anchor": "middle",
       },
-      `${String(i).padStart(2, "0")}.00`,
+      label(i),
     ),
   );
   const puncak = per.indexOf(Math.max(...per));
-  $('svg[aria-label="Grafik penjualan per jam"]')
-    .closest("article")
-    .querySelector("div > span").textContent =
+  const kartu = svg.closest("article");
+  kartu.querySelector("h2").textContent =
+    `Penjualan per ${satuan === "jam" ? "Jam" : "Hari"}`;
+  kartu.querySelector("div > span").textContent =
     Math.max(...per) > 0
-      ? `Puncak ${String(puncak).padStart(2, "0")}.00 • ${rupiah(per[puncak])}/jam`
+      ? `Puncak ${ket(puncak)} • ${rupiah(per[puncak])}/${satuan}`
       : "Belum ada penjualan";
 }
 
 let urutan = 0;
 async function muat() {
   const saya = ++urutan;
+  const harian = R.hari > 1;
   const [lr, lrPrev, kas, jam, menu, bahan, promo, set] = await Promise.all([
     rpc("report_laba_rugi", { p_from: R.dari, p_to: R.sampai }),
     rpc("report_laba_rugi", { p_from: R.dariPrev, p_to: R.sampaiPrev }),
     rpc("report_arus_kas", { p_from: R.dari, p_to: R.sampai }),
-    rpc("report_jam_sibuk", { p_from: R.dari, p_to: R.sampai }),
+    harian
+      ? rpc("report_penjualan_harian", { p_from: R.dari, p_to: R.sampai })
+      : rpc("report_jam_sibuk", { p_from: R.dari, p_to: R.sampai }),
     rpc("report_kinerja_menu", { p_from: R.dari, p_to: R.sampai, p_limit: 5 }),
     ambil(sb.from("v_bahan_menipis").select("*").order("nama")),
     ambil(
@@ -170,7 +178,26 @@ async function muat() {
     bertanda(Number(k.kas_masuk) - Number(k.kas_keluar)),
     Number(k.kas_masuk) >= Number(k.kas_keluar),
   );
-  gambarGrafik(jam);
+  if (harian) {
+    const nilai = new Map(
+      jam.map((r) => [r.tanggal, Number(r.penjualan_neto)]),
+    );
+    const tgl = Array.from({ length: R.hari }, (_, i) => geser(R.dari, i));
+    const pendek = (i) => tglPanjang(tgl[i]).slice(0, 6);
+    gambarGrafik(
+      tgl.map((t) => nilai.get(t) || 0),
+      pendek,
+      pendek,
+      "hari",
+    );
+  } else {
+    const per = Array(24).fill(0);
+    jam.forEach((r) => {
+      per[r.jam] = Number(r.penjualan_neto);
+    });
+    const j = (i) => `${String(i).padStart(2, "0")}.00`;
+    gambarGrafik(per, j, j, "jam");
+  }
 
   // menu terlaris
   const wadah = $$("h2")

@@ -1851,6 +1851,25 @@ input[type="range"] {
     overflow-y: auto;
   }
 }
+@keyframes tampil-paksa {
+  to {
+    visibility: visible;
+  }
+}
+body:not([data-siap]) main {
+  visibility: hidden;
+  animation: tampil-paksa 0s 4s forwards;
+}
+body:not([data-profil]) :is(#nav-avatar, #nav-nama, #nav-peran) {
+  visibility: hidden;
+  animation: tampil-paksa 0s 4s forwards;
+}
+select.appearance-none {
+  background-image: none;
+  field-sizing: content;
+  max-width: 14rem;
+  text-overflow: ellipsis;
+}
 .placeholder\:text-on-surface-muted::-moz-placeholder {
   --tw-text-opacity: 1;
   color: rgb(93 94 96 / var(--tw-text-opacity, 1));

@@ -193,3 +193,31 @@ input[type="range"] {
     overflow-y: auto;
   }
 }
+
+/* Sembunyikan isi contoh bawaan desain sampai JS selesai memuat data (tiap halaman memasang body[data-siap]).
+   shortcut: jika JS gagal, isi tampil sendiri setelah 4 detik. */
+@keyframes tampil-paksa {
+  to {
+    visibility: visible;
+  }
+}
+body:not([data-siap]) main {
+  visibility: hidden;
+  animation: tampil-paksa 0s 4s forwards;
+}
+body:not([data-profil]) :is(#nav-avatar, #nav-nama, #nav-peran) {
+  visibility: hidden;
+  animation: tampil-paksa 0s 4s forwards;
+}
+
+/* Select yang punya ikon panah sendiri (class appearance-none): matikan panah bawaan plugin forms, supaya tidak dobel. */
+select.appearance-none {
+  background-image: none;
+}
+
+/* Filter dengan ikon sendiri: lebar mengikuti pilihan yang tampil, bukan nama terpanjang di daftar. */
+select.appearance-none {
+  field-sizing: content;
+  max-width: 14rem;
+  text-overflow: ellipsis;
+}

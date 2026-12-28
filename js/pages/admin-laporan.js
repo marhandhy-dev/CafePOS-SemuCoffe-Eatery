@@ -39,9 +39,9 @@ const warnaNilai = (el, negatif) => {
   el.classList.toggle("text-status-error", negatif);
 };
 
-/* ---------------------------------------------------------------- laba rugi */
+/* ---------------------------------------------------------------- Penjualan */
 function isiLabaRugi(lr, beban, target) {
-  const sec = artikel("Laporan Laba Rugi");
+  const sec = artikel("Laporan Penjualan");
   baris(sec, "Penjualan Bruto").textContent = rupiah(lr.penjualan_bruto);
   baris(sec, "Diskon").textContent = kurung(lr.diskon);
   baris(sec, "Penjualan Neto").textContent = rupiah(lr.penjualan_neto);
@@ -368,7 +368,7 @@ function ekspor() {
   const L = [
     ["Laporan CafePOS", `${P.dari} s.d. ${P.sampai}`],
     [],
-    ["LABA RUGI"],
+    ["Penjualan"],
     ...Object.entries(D.lr).map(([k, v]) => [k, v]),
     [],
     ["ARUS KAS"],
@@ -474,7 +474,7 @@ async function mulai() {
   pasangKontrol();
   const tabs = $$(".report-tab");
   const sasaran = () => [
-    artikel("Laporan Laba Rugi"),
+    artikel("Laporan Penjualan"),
     artikel("Arus Kas"),
     $("#section-kinerja-menu"),
     $("#section-penjualan"),

@@ -1,17 +1,7 @@
-// Intro animasi SEMU. Tampil sekali per browser; buka index.html?intro=1 untuk memutar ulang.
+// Intro animasi SEMU. Tampil setiap halaman login dimuat.
 (async () => {
   const logo = document.getElementById("brand-logo");
-  const replay = new URLSearchParams(location.search).has("intro");
-  let seen = false;
-  try {
-    seen = localStorage.getItem("semuIntro") === "1";
-  } catch {}
-  if (
-    !logo ||
-    (!replay &&
-      (seen || matchMedia("(prefers-reduced-motion: reduce)").matches))
-  )
-    return;
+  if (!logo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const main = document.querySelector("main");
   const box = document.createElement("div");
@@ -38,9 +28,6 @@
     box.remove();
     logo.style.visibility = "";
     if (main) main.inert = false;
-    try {
-      localStorage.setItem("semuIntro", "1");
-    } catch {}
   };
   box.querySelector("button").onclick = done;
 
